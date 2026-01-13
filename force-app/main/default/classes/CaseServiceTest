@@ -1,0 +1,104 @@
+@IsTest
+private class CaseServiceTest {
+
+    /* =====================================================
+       Test Data Factory
+       ===================================================== */
+    private static Account createAccount() {
+        Account acc = new Account(Name = 'Test Account');
+        insert acc;
+        return acc;
+    }
+
+    private static Case createCase(Id accountId, String status) {
+        Case c = new Case(
+            Subject = 'Test Case',
+            Status = status,
+            Origin = 'Phone',
+            AccountId = accountId
+        );
+        insert c;
+        return c;
+    }
+
+    /* =====================================================
+       Shared Setup
+       ===================================================== */
+    @TestSetup
+    static void setupData() {
+        Account acc = createAccount();
+
+        createCase(acc.Id, 'New');
+        createCase(acc.Id, 'Working');
+        createCase(acc.Id, 'Closed');
+    }
+
+    /* =====================================================
+       Positive Test: Query Open Cases
+       ===================================================== */
+    @IsTest
+    static void testGetOpenCasesByAccount() {
+        Account acc = [SELECT Id FROM Account LIMIT 1];
+
+        Test.startTest();
+        List<Case> openCases = CaseService.getOpenCasesByAccount(acc.Id);
+        Test.stopTest();
+
+        System.assertEquals(
+            2,
+            openCases.size(),
+            'Only open cases should be returned'
+        );
+
+        for (Case c : openCases) {
+            System.assertEquals(false, c.IsClosed);
+        }
+    }
+
+    /* =====================================================
+       Positive Test: Close Case
+       ===================================================== */
+    @IsTest
+    static void testCloseCase_success() {
+        Case c = [
+            SELECT Id, Status
+            FROM Case
+            WHERE Status != 'Closed'
+            LIMIT 1
+        ];
+
+        Test.startTest();
+        CaseService.closeCase(c.Id);
+        Test.stopTest();
+
+        Case updated = [
+            SELECT Status, IsClosed
+            FROM Case
+            WHERE Id = :c.Id
+        ];
+
+        System.assertEquals('Closed', updated.Status);
+        System.assertEquals(true, updated.IsClosed);
+    }
+
+    /* =====================================================
+       Negative Test: Null Account
+       ===================================================== */
+    @IsTest
+    static void testGetOpenCasesByAccount_nullAccount() {
+        Boolean exceptionThrown = false;
+
+        Test.startTest();
+        try {
+            CaseService.getOpenCasesByAccount(null);
+        } catch (IllegalArgumentException ex) {
+            exceptionThrown = true;
+        }
+        Test.stopTest();
+
+        System.assert(
+            exceptionThrown,
+            'Exception should be thrown when AccountId is null'
+        );
+    }
+}
