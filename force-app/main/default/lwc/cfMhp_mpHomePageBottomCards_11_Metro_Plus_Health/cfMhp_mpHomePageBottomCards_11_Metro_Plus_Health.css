@@ -1,0 +1,16 @@
+.homeFourSmallCardsInnerBox {
+    min-height: 300px !important;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+.homePageCardsBottom{
+    width: 23.5%;
+}
+
+@media screen and (max-width: 1200px) {
+    .homeFourSmallCardsInnerBox{
+        min-height: 320px !important;
+    }
+   
+}

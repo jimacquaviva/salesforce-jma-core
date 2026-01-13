@@ -1,0 +1,85 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-top_x-large slds-m-around_none " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_4-of-12 slds-medium-size_4-of-12 slds-small-size_4-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element0_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"Facility Type","type":"combobox","value":"","options":[{"label":"Behavioral Health Facilities","value":"Behaviorial Health Facilities","group":"","id":8},{"label":"Hospital","value":"Hospitals","group":"","id":9},{"label":" Urgent Care","value":"Urgent Care Centers","group":"","id":11},{"label":"Lab & Other Services","value":"Lab Services","group":"","id":12},{"label":"Radiology Services","value":"Radiology Services","group":"","id":13},{"label":" Federally Qualified Health Centers","value":"Federally Qualified Health Centers","group":"","id":14}],"placeholder":"Select","fieldBinding":"{Facility}"}'  styles='\{"label":{"fontSize":"14px","color":"#3C3C3E"},"value":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element1_child"   card={card}  record={record}  type="text"  property-obj='\{"fieldBinding":"{ZipCode}","label":"Zip Code"}'  styles='\{"label":{"color":"#3C3C3E","fontSize":"14px"},"value":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element2" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element2_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"Distance from Zip Code","type":"combobox","value":"","options":[{"label":"Any distance from","value":"0","group":"","id":0},{"label":"Within 1.5 Miles of","value":"2","group":"","id":1},{"label":"Within 5 Miles of","value":"8","group":"","id":2},{"label":"Within 10 Miles of","value":"16","group":"","id":3},{"label":"Within 20 Miles of","value":"32","group":"","id":4}],"fieldBinding":"{Distance}","placeholder":"Select"}'  styles='\{"label":{"fontSize":"14px","color":"#3C3C3E"},"value":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element3" class="slds-col   slds-p-around_x-small buttonsWrapper slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+      min-height:350px;   " >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col  find-care__link-button slds-large-size_2-of-12 slds-medium-size_6-of-12 slds-small-size_6-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element3block_element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1639982834679","type":"cardAction","displayName":"Reset Search","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"reload"}'  hide-action-icon="true"  display-as-button="true"  styles='\{"label":{"color":"#0C2172","textAlign":"center","fontSize":"14px"}}'  theme="slds"   onselectcards={updateSelectedCards} onsetvalue={updateAction} ></vlocity_ins-action>
+        </div><div data-style-id="state0element3block_element1" class="slds-col  slds-border_top slds-border_right slds-border_bottom slds-border_left find-care__brand-button findcarePrimaryButtons slds-large-size_2-of-12 slds-medium-size_6-of-12 slds-small-size_6-of-12 slds-size_12-of-12  " data-rindex={rindex} style="background-color:#0C2172;     border-top: #cccccc 1px solid;border-right: #cccccc 1px solid;border-bottom: #cccccc 1px solid;border-left: #cccccc 1px solid; 
+    border-radius:4px;     font-weight:bold;" ><vlocity_ins-flex-action data-style-id="state0element3block_element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element3block_element1_child flexActionElement" 
+        data-action-element-class="state0element3block_element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionsearch"   record={record}  card={card}  state-obj={record}  hide-action-icon="true"  display-as-button="true"  styles='\{"label":{"color":"#FFFFFF","textAlign":"center","fontSize":"14px"}}'  action-list='\[{"stateObj":"{record}","card":"{card}","record":"{record}","stateAction":{"id":"flex-action-1660915844357","type":"Event","displayName":"Search","vlocityIcon":"standard-default","openUrlIn":"Current Window","eventName":"channelfacilitysearch","subType":"PubSub","message":"eventfacilitysearch","actionConditions":{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-4","field":"Params.c__isFindCare360","operator":"!=","value":"true","type":"custom","hasMergeField":false}]}},"hideActionIcon":true,"displayAsButton":true,"styles":{"label":{"color":"#FFFFFF","textAlign":"center","fontSize":"14px"}},"key":"1660915841631-vao3vygl0","label":"Action","draggable":false,"isOpen":true,"actionIndex":0},{"key":"1660916241146-re7haddvt","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1660916447344","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","eventName":"channelsearchFacility360","message":"eventsearchFacility360","hasExtraParams":true,"extraParams":{"LOB":"{LinsOfBusines}","ZipCode":"{ZipCode}","Distance":"{Distance}","Language":"{Language}","searchType":"{Facility}"},"actionConditions":{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-11","field":"Params.c__isFindCare360","operator":"==","value":"true","type":"custom","hasMergeField":false}]}},"actionIndex":1}]'  label="Search"  icon-name="standard-default"  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-top_x-large slds-m-around_none " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_4-of-12 slds-medium-size_4-of-12 slds-small-size_4-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element0_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"Facility Type","type":"combobox","value":"","options":[{"label":"Behavioral Health Facilities","value":"Behaviorial Health Facilities","group":"","id":8},{"label":"Hospital","value":"Hospitals","group":"","id":9},{"label":" Urgent Care","value":"Urgent Care Centers","group":"","id":11},{"label":"Lab & Other Services","value":"Lab Services","group":"","id":12},{"label":"Radiology Services","value":"Radiology Services","group":"","id":13},{"label":" Federally Qualified Health Centers","value":"Federally Qualified Health Centers","group":"","id":14}],"placeholder":"Select","fieldBinding":"{Facility}"}'  styles='\{"label":{"fontSize":"14px","color":"#3C3C3E"},"value":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element1_child"   card={card}  record={record}  type="text"  property-obj='\{"fieldBinding":"{ZipCode}","label":"Zip Code"}'  styles='\{"label":{"color":"#3C3C3E","fontSize":"14px"},"value":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element2" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element2_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"Distance from Zip Code","type":"combobox","value":"","options":[{"label":"Any distance from","value":"0","group":"","id":0},{"label":"Within 1.5 Miles of","value":"2","group":"","id":1},{"label":"Within 5 Miles of","value":"8","group":"","id":2},{"label":"Within 10 Miles of","value":"16","group":"","id":3},{"label":"Within 20 Miles of","value":"32","group":"","id":4}],"fieldBinding":"{Distance}","placeholder":"Select"}'  styles='\{"label":{"fontSize":"14px","color":"#3C3C3E"},"value":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element3" class="slds-col   slds-p-around_x-small buttonsWrapper slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+      min-height:350px;   " >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col  find-care__link-button slds-large-size_2-of-12 slds-medium-size_6-of-12 slds-small-size_6-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element3block_element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1639982834679","type":"cardAction","displayName":"Reset Search","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"reload"}'  hide-action-icon="true"  display-as-button="true"  styles='\{"label":{"color":"#0C2172","textAlign":"center","fontSize":"14px"}}'  theme="slds"   onselectcards={updateSelectedCards} onsetvalue={updateAction} ></vlocity_ins-action>
+        </div><div data-style-id="state0element3block_element1" class="slds-col  slds-border_top slds-border_right slds-border_bottom slds-border_left find-care__brand-button findcarePrimaryButtons slds-large-size_2-of-12 slds-medium-size_6-of-12 slds-small-size_6-of-12 slds-size_12-of-12  " data-rindex={rindex} style="background-color:#0C2172;     border-top: #cccccc 1px solid;border-right: #cccccc 1px solid;border-bottom: #cccccc 1px solid;border-left: #cccccc 1px solid; 
+    border-radius:4px;     font-weight:bold;" ><vlocity_ins-flex-action data-style-id="state0element3block_element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element3block_element1_child flexActionElement" 
+        data-action-element-class="state0element3block_element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionsearch"   record={record}  card={card}  state-obj={record}  hide-action-icon="true"  display-as-button="true"  styles='\{"label":{"color":"#FFFFFF","textAlign":"center","fontSize":"14px"}}'  action-list='\[{"stateObj":"{record}","card":"{card}","record":"{record}","stateAction":{"id":"flex-action-1660915844357","type":"Event","displayName":"Search","vlocityIcon":"standard-default","openUrlIn":"Current Window","eventName":"channelfacilitysearch","subType":"PubSub","message":"eventfacilitysearch","actionConditions":{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-4","field":"Params.c__isFindCare360","operator":"!=","value":"true","type":"custom","hasMergeField":false}]}},"hideActionIcon":true,"displayAsButton":true,"styles":{"label":{"color":"#FFFFFF","textAlign":"center","fontSize":"14px"}},"key":"1660915841631-vao3vygl0","label":"Action","draggable":false,"isOpen":true,"actionIndex":0},{"key":"1660916241146-re7haddvt","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1660916447344","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","eventName":"channelsearchFacility360","message":"eventsearchFacility360","hasExtraParams":true,"extraParams":{"LOB":"{LinsOfBusines}","ZipCode":"{ZipCode}","Distance":"{Distance}","Language":"{Language}","searchType":"{Facility}"},"actionConditions":{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-11","field":"Params.c__isFindCare360","operator":"==","value":"true","type":"custom","hasMergeField":false}]}},"actionIndex":1}]'  label="Search"  icon-name="standard-default"  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

@@ -1,0 +1,3 @@
+let styleDefinition =
+      {"state0element0block_element0":[{"conditions":"default","styleObject":{"class":"slds-col  condition-element slds-text-align_center slds-p-bottom_small  slds-size_1-of-12  ","style":"      \n         ","styleProperties":{"color":"#0070D2"}}}],"state0element0block_element1":[{"conditions":"default","styleObject":{"class":"slds-col  condition-element slds-text-align_center slds-p-bottom_small  slds-size_1-of-12  ","style":"      \n         ","styleProperties":{"color":"#0070D2"}}}],"state0element1":[{"conditions":"default","styleObject":{"class":"slds-col  condition-element  slds-size_12-of-12  ","style":"      \n         ","styleProperties":{}}}]};
+  export default styleDefinition

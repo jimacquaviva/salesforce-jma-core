@@ -1,0 +1,7 @@
+.pendingActionApplicationSVG svg{
+    fill: #000000CC;
+}
+.centerAlign{
+    display: flex;
+    align-items: center;
+}

@@ -1,0 +1,173 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-22","field":"Parent.isInteractionAvailable","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-22","field":"Parent.isInteractionAvailable","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col  slds-m-bottom_x-small  slds-size_3-of-12  " data-rindex={rindex} style="      
+        color:#AAAAAA; font-weight: bold;
+font-size: 14px;
+line-height: 19px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ENAME%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element1" class="slds-col  slds-m-bottom_x-small  slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%7BParent.ProviderName%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element2" class="slds-col   slds-size_4-of-12 " data-rindex={rindex} style="" ><vlocity_ins-flex-toggle data-style-id="state0element0block_element0block_element2_child"  card={card}  record={record}  type="toggle"  label="Verify Name"  name="Verify Name"  required=""  toggle-enabled-label="Verified"  toggle-disabled-label="Click to verify"  action='\{"label":"Action","iconName":"standard-default","eventType":"onchange","actionList":[{"key":"1672657586250-z8yjgkqs0","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1672658368277","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","eventName":"checkButton","message":"checkButtonEnabled","hasExtraParams":true,"extraParams":{"providerNameVerified":"{Parent.nameVerified}","NPIVerified":"{Parent.npiVerified}","npiVerifiedByInteraction":"{Parent.npiVerifiedByInteraction}"}},"actionIndex":0}],"showSpinner":"false"}'  checked="\{Parent.nameVerified}"  styles='\{"label":{"textAlign":""}}'  checked-label-color="#1FC71F"  unchecked-label-color="#4622C7"  extraclass=" slds-text-link_reset"  theme="slds" data-onchange='setValue' data-fieldname='Parent.nameVerified' onchange={executeAction} data-element-label="nameverify" ></vlocity_ins-flex-toggle>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element1block_element0" class="slds-col  slds-m-bottom_x-small  slds-size_3-of-12  " data-rindex={rindex} style="      
+        color:#AAAAAA; font-weight: bold;
+font-size: 14px;
+line-height: 19px;" ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ENPI%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1block_element1" class="slds-col  slds-m-bottom_x-small  slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%7BParent.NPI%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1block_element2" class="slds-col   slds-size_2-of-12  condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-23","field":"Parent.npiVerifiedByInteraction","operator":"!=","value":"true","type":"custom","hasMergeField":false}]}' ><vlocity_ins-flex-toggle data-style-id="state0element0block_element1block_element2_child"  card={card}  record={record}  type="toggle"  label="Verify NPI"  name="Verify NPI"  toggle-enabled-label="Verified"  toggle-disabled-label="Click to verify"  action='\{"label":"Action","iconName":"standard-default","eventType":"onchange","actionList":[{"key":"1672657712830-4w8i6v890","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1672658410451","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","hasExtraParams":true,"extraParams":{"NPIVerified":"{Parent.npiVerified}","npiVerifiedByInteraction":"{Parent.npiVerifiedByInteraction}","providerNameVerified":"{Parent.nameVerified}"},"eventName":"checkButton","message":"checkButtonEnabled"},"actionIndex":0}],"showSpinner":"false"}'  checked="\{Parent.npiVerified}"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-23","field":"Parent.npiVerifiedByInteraction","operator":"!=","value":"true","type":"custom","hasMergeField":false}]}'  extraclass=" slds-text-link_reset"  theme="slds" data-onchange='setValue' data-fieldname='Parent.npiVerified' onchange={executeAction} data-element-label="blocknpiverificationtoggle2clone0" ></vlocity_ins-flex-toggle>
+      </div><div data-style-id="state0element0block_element1block_element3" class="slds-col  slds-m-bottom_x-small  slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#1FC71F; font-weight:bold"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"Parent.npiVerifiedByInteraction","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element3_child"   card={card}  record={record}  merge-field="%3Cdiv%3EVERIFIED%20BY%20IVA%3C/div%3E"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"Parent.npiVerifiedByInteraction","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col  slds-border_top slds-border_right slds-border_bottom slds-border_left  slds-size_12-of-12  condition-element" data-rindex={rindex} style="     border-top: #cccccc 0px solid;border-right: #cccccc 0px solid;border-bottom: #cccccc 0px solid;border-left: #cccccc 0px solid; 
+    border-radius:2px;     "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-92","field":"Parent.isInteractionAvailable","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' ><c-cf-mhp_-m360-verify-member-provider data-style-id="state0element1_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node=""  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-92","field":"Parent.isInteractionAvailable","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  object-api-name={objectApiName}  theme="slds"  omni-json-def={omniJsonDef} omni-script-header-def={omniScriptHeaderDef} omni-custom-state={omniCustomState} omni-json-data={omniJsonData} omni-support-key={record._flex.uniqueKey}   onupdateparent={updateParentData}></c-cf-mhp_-m360-verify-member-provider>
+    </div><div data-style-id="state0element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-27","field":"Parent.isInteractionAvailable","operator":"!=","value":"true","type":"custom","hasMergeField":false}]}' >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-27","field":"Parent.isInteractionAvailable","operator":"!=","value":"true","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element0" class="slds-col  slds-m-bottom_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+        color:#AAAAAA; font-weight: bold;
+font-size: 14px;
+line-height: 19px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ENAME%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1" class="slds-col  slds-m-bottom_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%7BParent.ProviderName%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element2" class="slds-col   slds-size_4-of-12 " data-rindex={rindex} style="" ><vlocity_ins-flex-toggle data-style-id="state0element2block_element0block_element2_child"  card={card}  record={record}  type="toggle"  label="Verify Name"  name="Verify Name"  required=""  toggle-enabled-label="Verified"  toggle-disabled-label="Click to verify"  action='\{"label":"Action","iconName":"standard-default","eventType":"onchange","actionList":[{"key":"1672657586250-z8yjgkqs0","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1672658368277","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","eventName":"checkButton","message":"checkButtonEnabled","hasExtraParams":true,"extraParams":{"providerNameVerified":"{Parent.nameVerified}","NPIVerified":"{Parent.npiVerified}","npiVerifiedByInteraction":"{Parent.npiVerifiedByInteraction}"}},"actionIndex":0}],"showSpinner":"false"}'  checked="\{Parent.nameVerified}"  checked-label-color="#1FC71F"  unchecked-label-color="#B61111"  extraclass=" slds-text-link_reset"  theme="slds" data-onchange='setValue' data-fieldname='Parent.nameVerified' onchange={executeAction} data-element-label="nameverify" ></vlocity_ins-flex-toggle>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element2block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element1block_element0" class="slds-col  slds-m-bottom_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+        color:#AAAAAA; font-weight: bold;
+font-size: 14px;
+line-height: 19px;" ><vlocity_ins-output-field data-style-id="state0element2block_element1block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ENPI%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1block_element1" class="slds-col  slds-m-bottom_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element1block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%7BParent.NPI%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1block_element2" class="slds-col   slds-size_4-of-12 " data-rindex={rindex} style="" ><vlocity_ins-flex-toggle data-style-id="state0element2block_element1block_element2_child"  card={card}  record={record}  type="toggle"  label="Verify NPI"  name="Verify NPI"  toggle-enabled-label="Verified"  toggle-disabled-label="Click to verify"  action='\{"label":"Action","iconName":"standard-default","eventType":"onchange","actionList":[{"key":"1672657712830-4w8i6v890","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1672658410451","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","hasExtraParams":true,"extraParams":{"NPIVerified":"{Parent.npiVerified}","npiVerifiedByInteraction":"{Parent.npiVerifiedByInteraction}","providerNameVerified":"{Parent.nameVerified}"},"eventName":"checkButton","message":"checkButtonEnabled"},"actionIndex":0}],"showSpinner":"false"}'  checked="\{Parent.npiVerified}"  extraclass=" slds-text-link_reset"  theme="slds" data-onchange='setValue' data-fieldname='Parent.npiVerified' onchange={executeAction} data-element-label="npiverify" ></vlocity_ins-flex-toggle>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element2" class="slds-col  slds-border_top slds-border_right slds-border_bottom slds-border_left slds-m-top_x-small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="background-color:#F5F5F5;     border-top: #5A5A5A 1px solid;border-right: #5A5A5A 1px solid;border-bottom: #5A5A5A 1px solid;border-left: #5A5A5A 1px solid; 
+    border-radius:2px;    color:#5A5A5A; font-weight: bold;
+font-size: 18px;
+line-height: 19px;"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}' ><vlocity_ins-output-field data-style-id="state0element2block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%20class=%22slds-text-align_center%22%3ENO%20INTERACTION%20INFORMATION%20FOUND%3C/div%3E"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}'  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-22","field":"Parent.isInteractionAvailable","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-22","field":"Parent.isInteractionAvailable","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col  slds-m-bottom_x-small  slds-size_3-of-12  " data-rindex={rindex} style="      
+        color:#AAAAAA; font-weight: bold;
+font-size: 14px;
+line-height: 19px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ENAME%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element1" class="slds-col  slds-m-bottom_x-small  slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%7BParent.ProviderName%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element2" class="slds-col   slds-size_4-of-12 " data-rindex={rindex} style="" ><vlocity_ins-flex-toggle data-style-id="state0element0block_element0block_element2_child"  card={card}  record={record}  type="toggle"  label="Verify Name"  name="Verify Name"  required=""  toggle-enabled-label="Verified"  toggle-disabled-label="Click to verify"  action='\{"label":"Action","iconName":"standard-default","eventType":"onchange","actionList":[{"key":"1672657586250-z8yjgkqs0","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1672658368277","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","eventName":"checkButton","message":"checkButtonEnabled","hasExtraParams":true,"extraParams":{"providerNameVerified":"{Parent.nameVerified}","NPIVerified":"{Parent.npiVerified}","npiVerifiedByInteraction":"{Parent.npiVerifiedByInteraction}"}},"actionIndex":0}],"showSpinner":"false"}'  checked="\{Parent.nameVerified}"  styles='\{"label":{"textAlign":""}}'  checked-label-color="#1FC71F"  unchecked-label-color="#4622C7"  extraclass=" slds-text-link_reset"  theme="slds" data-onchange='setValue' data-fieldname='Parent.nameVerified' onchange={executeAction} data-element-label="nameverify" ></vlocity_ins-flex-toggle>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element1block_element0" class="slds-col  slds-m-bottom_x-small  slds-size_3-of-12  " data-rindex={rindex} style="      
+        color:#AAAAAA; font-weight: bold;
+font-size: 14px;
+line-height: 19px;" ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ENPI%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1block_element1" class="slds-col  slds-m-bottom_x-small  slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%7BParent.NPI%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1block_element2" class="slds-col   slds-size_2-of-12  condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-23","field":"Parent.npiVerifiedByInteraction","operator":"!=","value":"true","type":"custom","hasMergeField":false}]}' ><vlocity_ins-flex-toggle data-style-id="state0element0block_element1block_element2_child"  card={card}  record={record}  type="toggle"  label="Verify NPI"  name="Verify NPI"  toggle-enabled-label="Verified"  toggle-disabled-label="Click to verify"  action='\{"label":"Action","iconName":"standard-default","eventType":"onchange","actionList":[{"key":"1672657712830-4w8i6v890","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1672658410451","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","hasExtraParams":true,"extraParams":{"NPIVerified":"{Parent.npiVerified}","npiVerifiedByInteraction":"{Parent.npiVerifiedByInteraction}","providerNameVerified":"{Parent.nameVerified}"},"eventName":"checkButton","message":"checkButtonEnabled"},"actionIndex":0}],"showSpinner":"false"}'  checked="\{Parent.npiVerified}"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-23","field":"Parent.npiVerifiedByInteraction","operator":"!=","value":"true","type":"custom","hasMergeField":false}]}'  extraclass=" slds-text-link_reset"  theme="slds" data-onchange='setValue' data-fieldname='Parent.npiVerified' onchange={executeAction} data-element-label="blocknpiverificationtoggle2clone0" ></vlocity_ins-flex-toggle>
+      </div><div data-style-id="state0element0block_element1block_element3" class="slds-col  slds-m-bottom_x-small  slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#1FC71F; font-weight:bold"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"Parent.npiVerifiedByInteraction","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element3_child"   card={card}  record={record}  merge-field="%3Cdiv%3EVERIFIED%20BY%20IVA%3C/div%3E"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-7","field":"Parent.npiVerifiedByInteraction","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col  slds-border_top slds-border_right slds-border_bottom slds-border_left  slds-size_12-of-12  condition-element" data-rindex={rindex} style="     border-top: #cccccc 0px solid;border-right: #cccccc 0px solid;border-bottom: #cccccc 0px solid;border-left: #cccccc 0px solid; 
+    border-radius:2px;     "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-92","field":"Parent.isInteractionAvailable","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' ><c-cf-mhp_-m360-verify-member-provider data-style-id="state0element1_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node=""  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-92","field":"Parent.isInteractionAvailable","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-mhp_-m360-verify-member-provider>
+    </div><div data-style-id="state0element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-27","field":"Parent.isInteractionAvailable","operator":"!=","value":"true","type":"custom","hasMergeField":false}]}' >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-27","field":"Parent.isInteractionAvailable","operator":"!=","value":"true","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element0" class="slds-col  slds-m-bottom_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+        color:#AAAAAA; font-weight: bold;
+font-size: 14px;
+line-height: 19px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ENAME%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1" class="slds-col  slds-m-bottom_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%7BParent.ProviderName%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element2" class="slds-col   slds-size_4-of-12 " data-rindex={rindex} style="" ><vlocity_ins-flex-toggle data-style-id="state0element2block_element0block_element2_child"  card={card}  record={record}  type="toggle"  label="Verify Name"  name="Verify Name"  required=""  toggle-enabled-label="Verified"  toggle-disabled-label="Click to verify"  action='\{"label":"Action","iconName":"standard-default","eventType":"onchange","actionList":[{"key":"1672657586250-z8yjgkqs0","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1672658368277","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","eventName":"checkButton","message":"checkButtonEnabled","hasExtraParams":true,"extraParams":{"providerNameVerified":"{Parent.nameVerified}","NPIVerified":"{Parent.npiVerified}","npiVerifiedByInteraction":"{Parent.npiVerifiedByInteraction}"}},"actionIndex":0}],"showSpinner":"false"}'  checked="\{Parent.nameVerified}"  checked-label-color="#1FC71F"  unchecked-label-color="#B61111"  extraclass=" slds-text-link_reset"  theme="slds" data-onchange='setValue' data-fieldname='Parent.nameVerified' onchange={executeAction} data-element-label="nameverify" ></vlocity_ins-flex-toggle>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element2block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element1block_element0" class="slds-col  slds-m-bottom_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+        color:#AAAAAA; font-weight: bold;
+font-size: 14px;
+line-height: 19px;" ><vlocity_ins-output-field data-style-id="state0element2block_element1block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ENPI%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1block_element1" class="slds-col  slds-m-bottom_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element1block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%7BParent.NPI%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1block_element2" class="slds-col   slds-size_4-of-12 " data-rindex={rindex} style="" ><vlocity_ins-flex-toggle data-style-id="state0element2block_element1block_element2_child"  card={card}  record={record}  type="toggle"  label="Verify NPI"  name="Verify NPI"  toggle-enabled-label="Verified"  toggle-disabled-label="Click to verify"  action='\{"label":"Action","iconName":"standard-default","eventType":"onchange","actionList":[{"key":"1672657712830-4w8i6v890","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1672658410451","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","hasExtraParams":true,"extraParams":{"NPIVerified":"{Parent.npiVerified}","npiVerifiedByInteraction":"{Parent.npiVerifiedByInteraction}","providerNameVerified":"{Parent.nameVerified}"},"eventName":"checkButton","message":"checkButtonEnabled"},"actionIndex":0}],"showSpinner":"false"}'  checked="\{Parent.npiVerified}"  extraclass=" slds-text-link_reset"  theme="slds" data-onchange='setValue' data-fieldname='Parent.npiVerified' onchange={executeAction} data-element-label="npiverify" ></vlocity_ins-flex-toggle>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element2" class="slds-col  slds-border_top slds-border_right slds-border_bottom slds-border_left slds-m-top_x-small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="background-color:#F5F5F5;     border-top: #5A5A5A 1px solid;border-right: #5A5A5A 1px solid;border-bottom: #5A5A5A 1px solid;border-left: #5A5A5A 1px solid; 
+    border-radius:2px;    color:#5A5A5A; font-weight: bold;
+font-size: 18px;
+line-height: 19px;"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}' ><vlocity_ins-output-field data-style-id="state0element2block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%20class=%22slds-text-align_center%22%3ENO%20INTERACTION%20INFORMATION%20FOUND%3C/div%3E"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}'  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

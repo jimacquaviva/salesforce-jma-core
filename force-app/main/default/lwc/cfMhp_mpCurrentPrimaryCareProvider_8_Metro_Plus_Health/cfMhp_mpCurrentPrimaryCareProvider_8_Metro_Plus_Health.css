@@ -1,0 +1,20 @@
+@media only screen and (max-width: 767px) {
+    .primarycareprovider-name{
+        padding: 0px;
+        margin-bottom: 23px;
+         border: none !important;
+
+    }
+    .primarycareprovider-map{
+        padding: 0px;
+        margin-bottom: 23px;
+    }
+    .primarycareprovider-phone{
+        padding: 0px;
+        margin-bottom: 23px;
+    }
+
+    .primarycareprovider-card{
+        padding: 16px;
+    }
+}

@@ -1,0 +1,121 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                      <vlocity_ins-flex-card-state   data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_small BillingTabContainer" style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px;     min-height:200px;">
+          <div data-style-id="state0element0" class="slds-col   slds-p-vertical_x-small BillingTabBlockBalance slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Billing"  collapsible="true"  collapsed-by-default="true"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col  slds-scrollable_x billingInvoicePayments slds-size_12-of-12 " data-rindex={rindex} style="      
+         font-size: 13px;
+line-height: 16px;" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-ins-data-table-wrapper" property='\{"ipInputMap":"{\"recordId\": \"recordIdValue\"}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-ins-data-table-wrapper   record-id={recordId}  ip-remote-class="IntegrationProcedureService"  ip-remote-method="MHP_IPM360getMembersGlanceRecordsFromApis"  pagesize="10" ></c-ins-data-table-wrapper></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-p-vertical_x-small BillingTabBlock slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Invoices"  collapsible="true"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col  slds-p-top_medium billingInvoicePayments  billingTable slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 " data-rindex={rindex} style="      
+         font-size: 13px;
+line-height: 16px;" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-ins-data-table-wrapper" property='\{"ipInputMap":"{\"recordId\": \"recordIdValue\"}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-ins-data-table-wrapper   record-id={recordId}  ip-remote-class="IntegrationProcedureService"  ip-remote-method="mhp_IP_getMemberInvoiceRecordsMP"  pagesize="20" ></c-ins-data-table-wrapper></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-p-vertical_x-small BillingTabBlock slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Refunds"  collapsible="true"  collapsed-by-default="true"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col  slds-p-top_small billingInvoicePayments billingTable  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 " data-rindex={rindex} style="      
+         font-size: 13px;
+line-height: 16px;" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-ins-data-table-wrapper" property='\{"ipInputMap":"{\"recordId\": \"recordIdValue\"}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-ins-data-table-wrapper   record-id={recordId}  ip-remote-class="IntegrationProcedureService"  ip-remote-method="MHP_IPM360getMemberRefundsApi"  pagesize="20" ></c-ins-data-table-wrapper></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3" class="slds-col   slds-p-vertical_x-small BillingTabBlock slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"lob","operator":"==","value":"MLTC","type":"custom","hasMergeField":false}]}' >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label="Remittance"  collapsible="true"  collapsed-by-default="true"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"lob","operator":"==","value":"MLTC","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col  slds-scrollable_x slds-p-top_small billingInvoicePayments  billingTable slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 " data-rindex={rindex} style="      
+         font-size: 13px;
+line-height: 16px;" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-ins-data-table-wrapper" property='\{"ipInputMap":"{\"recordId\": \"recordIdValue\"}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-ins-data-table-wrapper   record-id={recordId}  ip-remote-class="IntegrationProcedureService"  ip-remote-method="MHP_IPM360RemittanceRecordsApi"  pagesize="20" ></c-ins-data-table-wrapper></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                </template>
+                <template if:false={hasRecords}>
+                      <vlocity_ins-flex-card-state   data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_small BillingTabContainer" style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px;     min-height:200px;">
+          <div data-style-id="state0element0" class="slds-col   slds-p-vertical_x-small BillingTabBlockBalance slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Billing"  collapsible="true"  collapsed-by-default="true"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col  slds-scrollable_x billingInvoicePayments slds-size_12-of-12 " data-rindex={rindex} style="      
+         font-size: 13px;
+line-height: 16px;" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-ins-data-table-wrapper" property='\{"ipInputMap":"{\"recordId\": \"recordIdValue\"}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-ins-data-table-wrapper   record-id={recordId}  ip-remote-class="IntegrationProcedureService"  ip-remote-method="MHP_IPM360getMembersGlanceRecordsFromApis"  pagesize="10" ></c-ins-data-table-wrapper></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-p-vertical_x-small BillingTabBlock slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Invoices"  collapsible="true"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col  slds-p-top_medium billingInvoicePayments  billingTable slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 " data-rindex={rindex} style="      
+         font-size: 13px;
+line-height: 16px;" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-ins-data-table-wrapper" property='\{"ipInputMap":"{\"recordId\": \"recordIdValue\"}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-ins-data-table-wrapper   record-id={recordId}  ip-remote-class="IntegrationProcedureService"  ip-remote-method="mhp_IP_getMemberInvoiceRecordsMP"  pagesize="20" ></c-ins-data-table-wrapper></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-p-vertical_x-small BillingTabBlock slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Refunds"  collapsible="true"  collapsed-by-default="true"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col  slds-p-top_small billingInvoicePayments billingTable  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 " data-rindex={rindex} style="      
+         font-size: 13px;
+line-height: 16px;" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-ins-data-table-wrapper" property='\{"ipInputMap":"{\"recordId\": \"recordIdValue\"}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-ins-data-table-wrapper   record-id={recordId}  ip-remote-class="IntegrationProcedureService"  ip-remote-method="MHP_IPM360getMemberRefundsApi"  pagesize="20" ></c-ins-data-table-wrapper></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3" class="slds-col   slds-p-vertical_x-small BillingTabBlock slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"lob","operator":"==","value":"MLTC","type":"custom","hasMergeField":false}]}' >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label="Remittance"  collapsible="true"  collapsed-by-default="true"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"lob","operator":"==","value":"MLTC","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col  slds-scrollable_x slds-p-top_small billingInvoicePayments  billingTable slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 " data-rindex={rindex} style="      
+         font-size: 13px;
+line-height: 16px;" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-ins-data-table-wrapper" property='\{"ipInputMap":"{\"recordId\": \"recordIdValue\"}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-ins-data-table-wrapper   record-id={recordId}  ip-remote-class="IntegrationProcedureService"  ip-remote-method="MHP_IPM360RemittanceRecordsApi"  pagesize="20" ></c-ins-data-table-wrapper></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

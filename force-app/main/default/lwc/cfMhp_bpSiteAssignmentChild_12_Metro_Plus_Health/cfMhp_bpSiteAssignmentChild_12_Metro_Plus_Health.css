@@ -1,0 +1,11 @@
+.vlocity_ins-flex-card-state {
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgb(204,204,204);
+    margin-bottom: 1rem;
+}
+
+.vlocity_ins-flex-card-state:last-of-type {
+    padding-bottom: 0;
+    border-bottom: none;
+    margin-bottom: .5rem;
+}

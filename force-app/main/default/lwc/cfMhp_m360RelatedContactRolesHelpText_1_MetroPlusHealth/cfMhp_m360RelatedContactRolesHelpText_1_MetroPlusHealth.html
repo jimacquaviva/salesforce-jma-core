@@ -1,0 +1,53 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-left_x-small slds-p-right_x-small slds-p-top_x-small " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EPlease%20refer%20to%20following%20definitions%20when%20creating%20a%20related%20contact%20to%20members:%3C/strong%3E%3C/span%3E%3Cbr%20/%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#000000;%22%3EHIPAA:%3C/span%3E%20%3C/strong%3EHIPAA%20Release%20form%20allows%20the%20member%20to%20assign%20a%20representative%20who%20can%20request%20a%20copy%20of%20the%20member's%20record%20containing%20Protected%20Health%20Information%20(PHI)%20and%20Personal%20Identifying%20Information%20(PII)%20and%20may%20allow%20us%20to%20discuss%20PHI%20and%20PII%20with%20that%20representative.%3Cbr%20/%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#000000;%22%3EProxy:%3C/span%3E%20%3C/strong%3EHealth%20Care%20Proxy%20names%20someone%20the%20member%20trusts%20to%20express%20their%20wishes%20and%20make%20health%20care%20decisions%20for%20them%20if%20they%20are%20unable%20to%20speak%20for%20themselves.&nbsp;%3Cbr%20/%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EPOA:%3C/strong%3E%20%3C/span%3EPower%20Of%20Attorney%20(POA)%20allows%20a%20member%20to%20assign%20someone%20they%20trusts%20to%20access%20records%20and%20information,%20and/or%20it%20allows%20them%20to%20assign%20someone%20to%20express%20their%20wishes%20and%20make%20health%20care%20decisions%20for%20them%20if%20they%20are%20unable%20to%20speak%20for%20themselves.!%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-left_x-small slds-p-right_x-small slds-p-top_x-small " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EPlease%20refer%20to%20following%20definitions%20when%20creating%20a%20related%20contact%20to%20members:%3C/strong%3E%3C/span%3E%3Cbr%20/%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#000000;%22%3EHIPAA:%3C/span%3E%20%3C/strong%3EHIPAA%20Release%20form%20allows%20the%20member%20to%20assign%20a%20representative%20who%20can%20request%20a%20copy%20of%20the%20member's%20record%20containing%20Protected%20Health%20Information%20(PHI)%20and%20Personal%20Identifying%20Information%20(PII)%20and%20may%20allow%20us%20to%20discuss%20PHI%20and%20PII%20with%20that%20representative.%3Cbr%20/%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#000000;%22%3EProxy:%3C/span%3E%20%3C/strong%3EHealth%20Care%20Proxy%20names%20someone%20the%20member%20trusts%20to%20express%20their%20wishes%20and%20make%20health%20care%20decisions%20for%20them%20if%20they%20are%20unable%20to%20speak%20for%20themselves.&nbsp;%3Cbr%20/%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EPOA:%3C/strong%3E%20%3C/span%3EPower%20Of%20Attorney%20(POA)%20allows%20a%20member%20to%20assign%20someone%20they%20trusts%20to%20access%20records%20and%20information,%20and/or%20it%20allows%20them%20to%20assign%20someone%20to%20express%20their%20wishes%20and%20make%20health%20care%20decisions%20for%20them%20if%20they%20are%20unable%20to%20speak%20for%20themselves.!%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

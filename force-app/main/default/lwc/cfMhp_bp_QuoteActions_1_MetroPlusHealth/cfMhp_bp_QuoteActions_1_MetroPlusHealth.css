@@ -1,0 +1,7 @@
+.menu-item-label {
+    text-align: left;
+    color:#3C3C3C;
+}
+.menu-item-label:hover{
+    color:#248ABB !important;
+}

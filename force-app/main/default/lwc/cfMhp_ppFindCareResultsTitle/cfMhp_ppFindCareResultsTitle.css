@@ -1,0 +1,43 @@
+.submitButton button{
+    border: 2px solid #0C2172;
+    border-radius: 4px;
+}
+
+.newSearchButton{
+    margin-top: -10px;
+    width: auto;
+}
+input[readonly][role=combobox] {
+    font-size: 14px;
+}
+.slds-listbox__option-text_entity[vlocity_ins-combobox_combobox_slds]{
+    font-size: 14px;
+}
+
+.viewProvidersWrapper slot[vlocity_ins-block_block_slds] .slds-grid.slds-wrap{
+    justify-content: space-between;
+}
+
+.findCareResetBtn button{
+    width: 100%;
+}
+.findcareUpdateButtons button {
+    width: 100%;
+    text-align: center;
+}
+.findcareUpdateButtons button span {
+    width: 100%;
+}
+@media screen and (max-width: 480px) {
+    .find-care__brand-button {
+        margin: 0 !important;
+        position: relative !important;
+        right: -47px !important;
+        top: 22px !important;
+        left: auto;
+
+    }
+    .newSearchButton{
+        margin-bottom: 10px;
+    }
+}

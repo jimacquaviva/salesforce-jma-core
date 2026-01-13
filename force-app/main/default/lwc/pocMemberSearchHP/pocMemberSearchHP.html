@@ -1,0 +1,29 @@
+<template>
+    <div class="slds-m-top_large">
+        <div class="slds-col slds-size_4-of-12">
+            <lightning-combobox
+                name="search"
+                label="Search By"
+                value={value}
+                placeholder="Search By"
+                options={options}
+                required
+                onchange={handleChange} class="slds-m-bottom_medium"></lightning-combobox>
+        </div>
+        <lightning-input
+            type="text"
+            name=""
+            label="Member ID"
+            required value="00009898767-00"
+            class="slds-col slds-size_4-of-12 slds-m-bottom_medium"></lightning-input>
+        
+        <div class="slds-grid slds-gutters slds-grid_align-end slds-m-top_large">
+            <div class="slds-col slds-size_3-of-12">
+                <button class="slds-button commonBtn">Reset Search</button>
+            </div>
+            <div class="slds-col slds-size_3-of-12 slds-grid_align-center">
+                <button class="slds-button slds-button_brand commonBtnFilled">Search</button>
+            </div>
+        </div>
+    </div>
+</template>

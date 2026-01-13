@@ -1,0 +1,61 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:false={cardLoaded} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: white; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                      <vlocity_ins-flex-card-state   data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-border_bottom slds-p-around_x-small slds-m-around_none cardBorderClass" style="     border-bottom: #F40362 6px solid; 
+    border-radius:4px; height:365px;    ">
+          <div data-style-id="state0element0" class="slds-col   slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-flex-chart data-style-id="state0element0_child"   record={record}  card={card}  type="bar"  hide-header="true"  records={records}  title="Inpatient"  channel="flexcarddesigner:chart"  cutout-percentage="0"  color-palette='\["#96F2EE","#68CEEE","#2D9CED","#0E6ECE","#073E92","#051C61"]'  label-node="label"  value-node="value"  maintain-aspect-ratio="false"  aspect-ratio=""  chart-height="275px"  styles='\{"chartTitle":{"position":"bottom","fontColor":"#3E3E3C","fontSize":"18px","fontStyle":"bold","fontFamily":"Myriad Pro"}}'  has-accessibility-support="false"  theme="slds"  ></vlocity_ins-flex-chart>
+      </div><div data-style-id="state0element1" class="slds-col  slds-text-align_center  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#3E3E3C; font-weight: bold;
+font-size: 18px;
+line-height: 18px;" ><vlocity_ins-output-field data-style-id="state0element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EInpatient%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                </template>
+                <template if:false={hasRecords}>
+                      <vlocity_ins-flex-card-state   data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-border_bottom slds-p-around_x-small slds-m-around_none cardBorderClass" style="     border-bottom: #F40362 6px solid; 
+    border-radius:4px; height:365px;    ">
+          <div data-style-id="state0element0" class="slds-col   slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-flex-chart data-style-id="state0element0_child"   record={record}  card={card}  type="bar"  hide-header="true"  records={records}  title="Inpatient"  channel="flexcarddesigner:chart"  cutout-percentage="0"  color-palette='\["#96F2EE","#68CEEE","#2D9CED","#0E6ECE","#073E92","#051C61"]'  label-node="label"  value-node="value"  maintain-aspect-ratio="false"  aspect-ratio=""  chart-height="275px"  styles='\{"chartTitle":{"position":"bottom","fontColor":"#3E3E3C","fontSize":"18px","fontStyle":"bold","fontFamily":"Myriad Pro"}}'  has-accessibility-support="false"  theme="slds"  ></vlocity_ins-flex-chart>
+      </div><div data-style-id="state0element1" class="slds-col  slds-text-align_center  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#3E3E3C; font-weight: bold;
+font-size: 18px;
+line-height: 18px;" ><vlocity_ins-output-field data-style-id="state0element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EInpatient%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

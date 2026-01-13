@@ -1,0 +1,295 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small CasesTabContainer" style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small slds-m-top_small  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Health Assessment"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"fontSize":"18px","color":"#0C2172","textDecoration":""}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col  slds-m-bottom_small  slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-small-size_6-of-12 slds-size_6-of-12  " data-rindex={rindex} style="      
+         font-size:14px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Date of Health Assessment Completion:"  labelclass=""  styles='\{"label":{"color":"","fontSize":"14px","textDecoration":""},"value":{"fontFamily":""}}'  valueclass="slds-text-title_bold"  field-name="\{DateOfHRACompletion}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         font-size:14px" ><vlocity_ins-output-field data-style-id="state0element0block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Preferred Language"  mask="#,##0.###"  styles='\{"label":{"color":"","fontSize":"14px"}}'  labelclass=""  valueclass="slds-text-title_bold"  field-name="\{PreferredLang}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element2_child"   card={card}  record={record}  placeholder="--"  type="number"  label="Height (ft)"  mask="#,##0.###"  styles='\{"label":{"color":"","fontSize":"14px"}}'  labelclass=""  field-name="\{Height(ft.)}"  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element3" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Other Language"  styles='\{"label":{"color":"","fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{OtherLang}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element4" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element4_child"   card={card}  record={record}  placeholder="--"  type="number"  label="Height (in)"  mask="#,##0.###"  styles='\{"label":{"color":"","fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{Height(in.)}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element5" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element5_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Call to help with health problems?"  styles='\{"label":{"color":"","fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{call}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element6" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element6_child"   card={card}  record={record}  placeholder="--"  type="number"  label="Weight (lbs)"  mask="#,##0.###"  styles='\{"label":{"color":"","fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{Weight(lbs.)}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element7" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element7_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Assessment Origin?"  styles='\{"label":{"color":"","fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{Origin}"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="General Health"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#0C2172","fontSize":"18px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="In General, Health Condition is:"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{healthIs}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element1" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Member have any of these Conditions?"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{anyProb}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element2" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="See a Doctor Regularly?"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{seeDoctor}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element3" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Other Medical Problems"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{OtherMedicalProb}"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Pain/Help/Falls"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#0C2172","fontSize":"18px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Repeated or Ongoing Pain?"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{Pain}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Did you Fall in the Past 6 Months?"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{Fall}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element2" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="How Many Different Medicines Taken?"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{diffMedicine}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element3" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Does Anyone in Your Life Hurt You?"  field-level-help="Does anyone in your life hurt you, threaten you, frighten you, or make you feel unsafe?"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{unSafe}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element4" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element4_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Need Help with Basic Activities?"  field-level-help="getting dressed, taking bath, getting in/out of chair"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{needBasicHelp}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element5" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element5_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Do you Use any of the Following:"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{useAny}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element6" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element6_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Need Help with Othert Activities?"  field-level-help="housekeeping, taking meds, shopping, money management or transportation"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{needHouseHelp}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element7" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element7_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Other"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{OtherItemsUse}"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label="Living Situation"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#0C2172","fontSize":"18px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element3block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="What is Your Living Situation?"  styles='\{"label":{"fontSize":"14px"},"value":{"fontSize":"14px"}}'  field-name="\{livingSituation}"  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element1" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element3block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Do You Receive Public Assistance?"  field-level-help="Foot Stamps, Meals on Wheels, HEAP, EPIC, Public or Cash Assistance"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{publicAssistance}"  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element2" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element3block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Is the Place You are LIving Making You Sick?"  field-level-help="Mold, bugs/rodents, water leaks, not enough heat, other"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{placeMakingSick}"  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element3" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element3block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="In Past Year, Did You Worry About Running Out of Food?"  field-level-help=""  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{foodRunOut}"  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element4" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element3block_element4_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Other"  field-level-help=""  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{OtherItemsSick}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element5" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element3block_element5_child"   card={card}  record={record}  placeholder="--"  type="text"  label="In Past Year, Have Companies Threatened to Shut Off Service?"  field-level-help="Electric, Gas, Oil or Water"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{shutOffServices}"  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element4" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element4_child"  card={card}  record={record}  label="Smoking/Vax"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#0C2172","fontSize":"18px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element4block_element0" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element4block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Do You Smoke Cigarettes, Vape, or Use Tobacco?"  field-name="\{doYouSmoke}"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element4block_element1" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element4block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Did You Have Flu Shot This Year?"  field-level-help=""  field-name="\{FluShot}"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element5" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-2","field":"IsMedicationPresent","operator":"!=","value":"false","type":"custom","hasMergeField":false}]}' >
+    <vlocity_ins-block data-style-id="state0element5_child"  card={card}  record={record}  label="Medications"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#0C2172","fontSize":"18px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-2","field":"IsMedicationPresent","operator":"!=","value":"false","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element5block_element0" class="slds-col   slds-size_4-of-12  " data-rindex={rindex} style="      
+         " ><c-cf-mhp_-m360-h-r-a-medication data-style-id="state0element5block_element0_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node=""  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  parent-attribute='\{"AssessmentId":"{Params.c__label}"}'  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-mhp_-m360-h-r-a-medication>
+    </div><div data-style-id="state0element5block_element1" class="slds-col   slds-size_4-of-12  " data-rindex={rindex} style="      
+         " ><c-cf-mhp_-m360-h-r-a-dose data-style-id="state0element5block_element1_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node=""  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  parent-attribute='\{"AssessmentId":"{Params.c__label}"}'  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-mhp_-m360-h-r-a-dose>
+    </div><div data-style-id="state0element5block_element2" class="slds-col   slds-size_4-of-12  " data-rindex={rindex} style="      
+         " ><c-cf-mhp_-m360-h-r-a-frequency data-style-id="state0element5block_element2_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node=""  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  parent-attribute='\{"AssessmentId":"{Params.c__label}"}'  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-mhp_-m360-h-r-a-frequency>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element6" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element6_child"  card={card}  record={record}  label="Wellness Related Questions"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#0C2172","fontSize":"18px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element6block_element0" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element6block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Over Past 2 Weeks, Interest or Pleasure in Doing Things?"  field-name="\{littleInterest}"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element6block_element1" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element6block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Women Age: 50 & Younger: Are you Pregnant?"  field-level-help=""  field-name="\{Pregnant}"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element6block_element2" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element6block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Over Past 2 Weeks, How Often Felt Down, Depressed or Hopeless?"  field-level-help=""  field-name="\{depressed}"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element6block_element3" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element6block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Women Age: 50-74: Did You Have Mammogram This Year or Last?"  field-level-help=""  field-name="\{mammogram}"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element6block_element4" class="slds-col   slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element6block_element4_child"   card={card}  record={record}  placeholder=""  type="text"  label=""  field-level-help=""  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element6block_element5" class="slds-col   slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element6block_element5_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Women Age: 50-75: Did You Have the Following Tests Checking for Colon Cancer?"  field-name="\{colonCancer}"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element7" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element7_child"  card={card}  record={record}  label="Additional Questions"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#0C2172","fontSize":"18px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element7block_element0" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element7block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Do You Have Any of the Following:"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{anyFollowing}"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state><vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="1" data-rindex={rindex} class="cf-vlocity-state-1 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state1element0" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style="" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-mhp_pp-custom-l-w-c-firing-pub-sub" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-mhp_pp-custom-l-w-c-firing-pub-sub   attr-from-flex={records} ></c-mhp_pp-custom-l-w-c-firing-pub-sub></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small CasesTabContainer" style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small slds-m-top_small  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Health Assessment"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"fontSize":"18px","color":"#0C2172","textDecoration":""}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col  slds-m-bottom_small  slds-large-size_6-of-12 slds-medium-size_6-of-12 slds-small-size_6-of-12 slds-size_6-of-12  " data-rindex={rindex} style="      
+         font-size:14px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Date of Health Assessment Completion:"  labelclass=""  styles='\{"label":{"color":"","fontSize":"14px","textDecoration":""},"value":{"fontFamily":""}}'  valueclass="slds-text-title_bold"  field-name="\{DateOfHRACompletion}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         font-size:14px" ><vlocity_ins-output-field data-style-id="state0element0block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Preferred Language"  mask="#,##0.###"  styles='\{"label":{"color":"","fontSize":"14px"}}'  labelclass=""  valueclass="slds-text-title_bold"  field-name="\{PreferredLang}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element2_child"   card={card}  record={record}  placeholder="--"  type="number"  label="Height (ft)"  mask="#,##0.###"  styles='\{"label":{"color":"","fontSize":"14px"}}'  labelclass=""  field-name="\{Height(ft.)}"  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element3" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Other Language"  styles='\{"label":{"color":"","fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{OtherLang}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element4" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element4_child"   card={card}  record={record}  placeholder="--"  type="number"  label="Height (in)"  mask="#,##0.###"  styles='\{"label":{"color":"","fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{Height(in.)}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element5" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element5_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Call to help with health problems?"  styles='\{"label":{"color":"","fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{call}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element6" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element6_child"   card={card}  record={record}  placeholder="--"  type="number"  label="Weight (lbs)"  mask="#,##0.###"  styles='\{"label":{"color":"","fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{Weight(lbs.)}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element7" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element7_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Assessment Origin?"  styles='\{"label":{"color":"","fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{Origin}"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="General Health"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#0C2172","fontSize":"18px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="In General, Health Condition is:"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{healthIs}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element1" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Member have any of these Conditions?"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{anyProb}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element2" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="See a Doctor Regularly?"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{seeDoctor}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element3" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Other Medical Problems"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{OtherMedicalProb}"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Pain/Help/Falls"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#0C2172","fontSize":"18px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Repeated or Ongoing Pain?"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{Pain}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Did you Fall in the Past 6 Months?"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{Fall}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element2" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="How Many Different Medicines Taken?"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{diffMedicine}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element3" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Does Anyone in Your Life Hurt You?"  field-level-help="Does anyone in your life hurt you, threaten you, frighten you, or make you feel unsafe?"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{unSafe}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element4" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element4_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Need Help with Basic Activities?"  field-level-help="getting dressed, taking bath, getting in/out of chair"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{needBasicHelp}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element5" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element5_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Do you Use any of the Following:"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{useAny}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element6" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element6_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Need Help with Othert Activities?"  field-level-help="housekeeping, taking meds, shopping, money management or transportation"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{needHouseHelp}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element7" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element7_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Other"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{OtherItemsUse}"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label="Living Situation"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#0C2172","fontSize":"18px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element3block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="What is Your Living Situation?"  styles='\{"label":{"fontSize":"14px"},"value":{"fontSize":"14px"}}'  field-name="\{livingSituation}"  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element1" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element3block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Do You Receive Public Assistance?"  field-level-help="Foot Stamps, Meals on Wheels, HEAP, EPIC, Public or Cash Assistance"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{publicAssistance}"  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element2" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element3block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Is the Place You are LIving Making You Sick?"  field-level-help="Mold, bugs/rodents, water leaks, not enough heat, other"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{placeMakingSick}"  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element3" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element3block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="In Past Year, Did You Worry About Running Out of Food?"  field-level-help=""  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{foodRunOut}"  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element4" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element3block_element4_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Other"  field-level-help=""  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{OtherItemsSick}"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element5" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element3block_element5_child"   card={card}  record={record}  placeholder="--"  type="text"  label="In Past Year, Have Companies Threatened to Shut Off Service?"  field-level-help="Electric, Gas, Oil or Water"  styles='\{"label":{"fontSize":"14px"}}'  field-name="\{shutOffServices}"  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element4" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element4_child"  card={card}  record={record}  label="Smoking/Vax"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#0C2172","fontSize":"18px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element4block_element0" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element4block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Do You Smoke Cigarettes, Vape, or Use Tobacco?"  field-name="\{doYouSmoke}"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element4block_element1" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element4block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Did You Have Flu Shot This Year?"  field-level-help=""  field-name="\{FluShot}"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element5" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-2","field":"IsMedicationPresent","operator":"!=","value":"false","type":"custom","hasMergeField":false}]}' >
+    <vlocity_ins-block data-style-id="state0element5_child"  card={card}  record={record}  label="Medications"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#0C2172","fontSize":"18px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-2","field":"IsMedicationPresent","operator":"!=","value":"false","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element5block_element0" class="slds-col   slds-size_4-of-12  " data-rindex={rindex} style="      
+         " ><c-cf-mhp_-m360-h-r-a-medication data-style-id="state0element5block_element0_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node=""  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  parent-attribute='\{"AssessmentId":"{Params.c__label}"}'  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-mhp_-m360-h-r-a-medication>
+    </div><div data-style-id="state0element5block_element1" class="slds-col   slds-size_4-of-12  " data-rindex={rindex} style="      
+         " ><c-cf-mhp_-m360-h-r-a-dose data-style-id="state0element5block_element1_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node=""  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  parent-attribute='\{"AssessmentId":"{Params.c__label}"}'  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-mhp_-m360-h-r-a-dose>
+    </div><div data-style-id="state0element5block_element2" class="slds-col   slds-size_4-of-12  " data-rindex={rindex} style="      
+         " ><c-cf-mhp_-m360-h-r-a-frequency data-style-id="state0element5block_element2_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node=""  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  parent-attribute='\{"AssessmentId":"{Params.c__label}"}'  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-mhp_-m360-h-r-a-frequency>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element6" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element6_child"  card={card}  record={record}  label="Wellness Related Questions"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#0C2172","fontSize":"18px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element6block_element0" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element6block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Over Past 2 Weeks, Interest or Pleasure in Doing Things?"  field-name="\{littleInterest}"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element6block_element1" class="slds-col  slds-m-bottom_small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element6block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Women Age: 50 & Younger: Are you Pregnant?"  field-level-help=""  field-name="\{Pregnant}"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element6block_element2" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element6block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Over Past 2 Weeks, How Often Felt Down, Depressed or Hopeless?"  field-level-help=""  field-name="\{depressed}"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element6block_element3" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element6block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Women Age: 50-74: Did You Have Mammogram This Year or Last?"  field-level-help=""  field-name="\{mammogram}"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element6block_element4" class="slds-col   slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element6block_element4_child"   card={card}  record={record}  placeholder=""  type="text"  label=""  field-level-help=""  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element6block_element5" class="slds-col   slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element6block_element5_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Women Age: 50-75: Did You Have the Following Tests Checking for Colon Cancer?"  field-name="\{colonCancer}"  valueclass="slds-text-title_bold"  styles='\{"label":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element7" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element7_child"  card={card}  record={record}  label="Additional Questions"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#0C2172","fontSize":"18px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element7block_element0" class="slds-col  slds-m-bottom_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element7block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Do You Have Any of the Following:"  styles='\{"label":{"fontSize":"14px"}}'  valueclass="slds-text-title_bold"  field-name="\{anyFollowing}"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state><vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="1" data-rindex={rindex} class="cf-vlocity-state-1 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state1element0" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style="" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-mhp_pp-custom-l-w-c-firing-pub-sub" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-mhp_pp-custom-l-w-c-firing-pub-sub   attr-from-flex={records} ></c-mhp_pp-custom-l-w-c-firing-pub-sub></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

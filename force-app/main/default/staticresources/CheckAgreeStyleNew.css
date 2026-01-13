@@ -1,0 +1,48 @@
+.slds-modal{
+    text-align: left;
+    color: #000;
+}
+
+.slds-checkbox__label span[vlocity_ins-input_input_slds] {
+    color:red !important;
+    font-weight:700 !important;
+}
+
+.slds-modal__container p{
+    font-size: 16px;
+}
+
+.vlc-separator[vlocity_ins-omniscriptStep_omniscriptStep] {
+    width: 11rem !important;
+}
+
+.vlocity-btn{
+    font-size: 16px;
+    padding-top: 3px;
+}
+
+article[c-mhpsfnewleaddataenglish_mhpsfnewleaddataenglish]{
+    font-family: Roboto, Helvetica, Arial, sans-serif;
+}
+
+article[c-mhpsfnewleaddataenglish_mhpsfnewleaddataenglish] p,
+article[c-mhpsfnewleaddataenglish_mhpsfnewleaddataenglish] div{
+    font-size: 13px;
+}
+
+article[c-mhpsfnewleaddataenglish_mhpsfnewleaddataenglish] .slds-grid_align-end.omniscript-button-position{
+    margin-top: -40px;
+}
+
+.slds-relative-tooltip span[vlocity_ins-input_input_slds]{
+    color: red !important;
+    font-weight: 700 !important;
+}
+
+.forceChatterPublisherPresentationDesktop .vlc-separator[vlocity_ins-omniscriptStep_omniscriptStep]{
+    width: 9rem !important;
+}
+
+.omniscript-btn-save-for-later button:focus{
+    border: solid 2px #000;
+}

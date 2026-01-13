@@ -1,0 +1,6 @@
+.buttonsWrapper .slds-grid{
+    justify-content: flex-end;
+}
+.slds-p-top_x-small{
+    padding-top:0px;
+}

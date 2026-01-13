@@ -1,0 +1,401 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:false={cardLoaded} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: white; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-text-align_center slds-m-bottom_x-small " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col  slds-text-align_left  slds-m-right_large metro-button-outline slds-size_2-of-12  " data-rindex={rindex} style="      
+     height:42px;    " ><vlocity_ins-action data-style-id="state0element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1632420774244","type":"Custom","displayName":"Back to Applications","vlocityIcon":"utility:chevronleft","targetType":"Object","openUrlIn":"Current Window","Object":{"targetName":"vlocity_ins__Application__c"}}'  icon-color="#000000"  styles='\{"label":{"color":"#3c3c3c","textAlign":"","fontSize":"14px"}}'  display-as-button="true"  button-variant="outline-brand"  icon-size="xx-small"  theme="slds"  ></vlocity_ins-action>
+      </div><div data-style-id="state0element1" class="slds-col  slds-text-align_left  metro-button-outline slds-size_3-of-12  condition-element" data-rindex={rindex} style="      
+     height:42px;   color:#3c3c3c; "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-15","field":"RTName","operator":"==","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-34","field":"AppStatus","operator":"!=","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' >
+    <vlocity_ins-flex-menu data-style-id="state0element1_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name="utility:chevrondown"  overflow="true"  label="Application Actions"  position="left"  icon-position="right"  icon-size="x-small"  styles='\{"label":{"color":"#3c3c3c","fontSize":"14px"}}'  icon-color="#000000"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-15","field":"RTName","operator":"==","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-34","field":"AppStatus","operator":"!=","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' 
+    theme="slds" > 
+     <vlocity_ins-flex-menu-item 
+    name="menu-item-1632376204541-0"
+    theme="slds"
+    data-style-id="state0element1_menuitem_0"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1632376864442","type":"Custom","displayName":"Edit Application","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"parent":"menu","isMenuItem":true}'  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     </vlocity_ins-action>
+    </vlocity_ins-flex-menu-item><vlocity_ins-flex-menu-item 
+    name="menu-item-1632376223963-0"
+    theme="slds"
+    data-style-id="state0element1_menuitem_1"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1640153621776","type":"Flyout","displayName":"Upload File(s)","vlocityIcon":"","openUrlIn":"Current Window","flyoutType":"OmniScripts","openFlyoutIn":"Modal","osName":"MHP/UploadFiles/English","flyoutLwc":"m-h-p-upload-files-english","layoutType":"lightning","hasExtraParams":true,"flyoutParams":{"ContextId":"{recordId}","SObjectName":"{objectApiName}"},"parent":"menu","isMenuItem":true}'  re-render-flyout="true"  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     <div slot="flyout"> <vlocity_ins-custom-lwc-wrapper element-name="c-m-h-p-upload-files-english" property='\{"prefill":"{\"ContextId\":\"{recordId}\",\"SObjectName\":\"{objectApiName}\"}"}' records={records} record-id={recordId} record={record}  card={card} >
+     <c-m-h-p-upload-files-english   layout='lightning'    ></c-m-h-p-upload-files-english>
+    </vlocity_ins-custom-lwc-wrapper></div></vlocity_ins-action>
+    </vlocity_ins-flex-menu-item>
+    </vlocity_ins-flex-menu>
+    </div><div data-style-id="state0element2" class="slds-col  slds-text-align_left  metro-button-outline slds-size_3-of-12  condition-element" data-rindex={rindex} style="      
+     height:42px;   color:#3c3c3c; "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-15","field":"RTName","operator":"!=","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-34","field":"AppStatus","operator":"!=","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' >
+    <vlocity_ins-flex-menu data-style-id="state0element2_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name="utility:chevrondown"  overflow="true"  label="Application Actions"  position="left"  icon-position="right"  icon-size="x-small"  styles='\{"label":{"color":"#3c3c3c","fontSize":"14px"}}'  icon-color="#000000"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-15","field":"RTName","operator":"!=","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-34","field":"AppStatus","operator":"!=","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' 
+    theme="slds" > 
+     <vlocity_ins-flex-menu-item 
+    name="menu-item-1632376204541-0"
+    theme="slds"
+    data-style-id="state0element2_menuitem_0"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1632376864442","type":"Custom","displayName":"Edit Application","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"parent":"menu","isMenuItem":true}'  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     </vlocity_ins-action>
+    </vlocity_ins-flex-menu-item><vlocity_ins-flex-menu-item 
+    name="menu-item-1632376223963-0"
+    theme="slds"
+    data-style-id="state0element2_menuitem_1"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1640153621776","type":"Flyout","displayName":"Upload File(s)","vlocityIcon":"","openUrlIn":"Current Window","flyoutType":"OmniScripts","openFlyoutIn":"Modal","osName":"MHP/UploadFiles/English","flyoutLwc":"m-h-p-upload-files-english","layoutType":"lightning","hasExtraParams":true,"flyoutParams":{"ContextId":"{recordId}","SObjectName":"{objectApiName}"},"parent":"menu","isMenuItem":true}'  re-render-flyout="true"  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     <div slot="flyout"> <vlocity_ins-custom-lwc-wrapper element-name="c-m-h-p-upload-files-english" property='\{"prefill":"{\"ContextId\":\"{recordId}\",\"SObjectName\":\"{objectApiName}\"}"}' records={records} record-id={recordId} record={record}  card={card} >
+     <c-m-h-p-upload-files-english   layout='lightning'    ></c-m-h-p-upload-files-english>
+    </vlocity_ins-custom-lwc-wrapper></div></vlocity_ins-action>
+    </vlocity_ins-flex-menu-item>
+    </vlocity_ins-flex-menu>
+    </div><div data-style-id="state0element3" class="slds-col  slds-text-align_left  metro-button-outline slds-size_3-of-12  condition-element" data-rindex={rindex} style="      
+     height:42px;   color:#3c3c3c; "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-15","field":"RTName","operator":"!=","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-34","field":"AppStatus","operator":"==","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' >
+    <vlocity_ins-flex-menu data-style-id="state0element3_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name="utility:chevrondown"  overflow="true"  label="Application Actions"  position="left"  icon-position="right"  icon-size="x-small"  styles='\{"label":{"color":"#3c3c3c","fontSize":"14px"}}'  icon-color="#000000"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-15","field":"RTName","operator":"!=","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-34","field":"AppStatus","operator":"==","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' 
+    theme="slds" > 
+     <vlocity_ins-flex-menu-item 
+    name="menu-item-1632376204541-0"
+    theme="slds"
+    data-style-id="state0element3_menuitem_0"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1632376864442","type":"Custom","displayName":"Edit Application","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"parent":"menu","isMenuItem":true}'  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     </vlocity_ins-action>
+    </vlocity_ins-flex-menu-item><vlocity_ins-flex-menu-item 
+    name="menu-item-1632376223963-0"
+    theme="slds"
+    data-style-id="state0element3_menuitem_1"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1640153621776","type":"Flyout","displayName":"Upload File(s)","vlocityIcon":"","openUrlIn":"Current Window","flyoutType":"OmniScripts","openFlyoutIn":"Modal","osName":"MHP/UploadFiles/English","flyoutLwc":"m-h-p-upload-files-english","layoutType":"lightning","hasExtraParams":true,"flyoutParams":{"ContextId":"{recordId}","SObjectName":"{objectApiName}"},"parent":"menu","isMenuItem":true}'  re-render-flyout="true"  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     <div slot="flyout"> <vlocity_ins-custom-lwc-wrapper element-name="c-m-h-p-upload-files-english" property='\{"prefill":"{\"ContextId\":\"{recordId}\",\"SObjectName\":\"{objectApiName}\"}"}' records={records} record-id={recordId} record={record}  card={card} >
+     <c-m-h-p-upload-files-english   layout='lightning'    ></c-m-h-p-upload-files-english>
+    </vlocity_ins-custom-lwc-wrapper></div></vlocity_ins-action>
+    </vlocity_ins-flex-menu-item>
+    </vlocity_ins-flex-menu>
+    </div><div data-style-id="state0element4" class="slds-col  slds-text-align_left  metro-button-outline slds-size_3-of-12  condition-element" data-rindex={rindex} style="      
+     height:42px;   color:#3c3c3c; "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-8","field":"RTName","operator":"==","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-24","field":"AppStatus","operator":"==","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' >
+    <vlocity_ins-flex-menu data-style-id="state0element4_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name="utility:chevrondown"  overflow="true"  label="Application Actions"  position="left"  icon-position="right"  icon-size="x-small"  styles='\{"label":{"color":"#3c3c3c","fontSize":"14px"}}'  icon-color="#000000"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-8","field":"RTName","operator":"==","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-24","field":"AppStatus","operator":"==","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' 
+    theme="slds" > 
+     <vlocity_ins-flex-menu-item 
+    name="menu-item-1632376204541-0"
+    theme="slds"
+    data-style-id="state0element4_menuitem_0"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1632376864442","type":"Custom","displayName":"Edit Application","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"parent":"menu","isMenuItem":true}'  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     </vlocity_ins-action>
+    </vlocity_ins-flex-menu-item><vlocity_ins-flex-menu-item 
+    name="menu-item-1632376223963-0"
+    theme="slds"
+    data-style-id="state0element4_menuitem_1"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1640153621776","type":"Flyout","displayName":"Upload File(s)","vlocityIcon":"","openUrlIn":"Current Window","flyoutType":"OmniScripts","openFlyoutIn":"Modal","osName":"MHP/UploadFiles/English","flyoutLwc":"m-h-p-upload-files-english","layoutType":"lightning","hasExtraParams":true,"flyoutParams":{"ContextId":"{recordId}","SObjectName":"{objectApiName}"},"parent":"menu","isMenuItem":true}'  re-render-flyout="true"  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     <div slot="flyout"> <vlocity_ins-custom-lwc-wrapper element-name="c-m-h-p-upload-files-english" property='\{"prefill":"{\"ContextId\":\"{recordId}\",\"SObjectName\":\"{objectApiName}\"}"}' records={records} record-id={recordId} record={record}  card={card} >
+     <c-m-h-p-upload-files-english   layout='lightning'    ></c-m-h-p-upload-files-english>
+    </vlocity_ins-custom-lwc-wrapper></div></vlocity_ins-action>
+    </vlocity_ins-flex-menu-item><vlocity_ins-flex-menu-item 
+    name="menu-item-1646140695203-0"
+    theme="slds"
+    data-style-id="state0element4_menuitem_2"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1646143441944","type":"Flyout","displayName":"Withdraw Application","vlocityIcon":"","openUrlIn":"Current Window","flyoutType":"OmniScripts","openFlyoutIn":"Modal","osName":"MHP/WithdrawMedicareApplication/English","flyoutLwc":"m-h-p-withdraw-medicare-application-english","layoutType":"lightning","hasExtraParams":true,"flyoutParams":{"ContextId":"{recordId}"},"parent":"menu","isMenuItem":true}'  re-render-flyout="true"  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     <div slot="flyout"> <vlocity_ins-custom-lwc-wrapper element-name="c-m-h-p-withdraw-medicare-application-english" property='\{"prefill":"{\"ContextId\":\"{recordId}\"}"}' records={records} record-id={recordId} record={record}  card={card} >
+     <c-m-h-p-withdraw-medicare-application-english   layout='lightning'    ></c-m-h-p-withdraw-medicare-application-english>
+    </vlocity_ins-custom-lwc-wrapper></div></vlocity_ins-action>
+    </vlocity_ins-flex-menu-item>
+    </vlocity_ins-flex-menu>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-text-align_center slds-m-bottom_x-small " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col  slds-text-align_left  slds-m-right_large metro-button-outline slds-size_2-of-12  " data-rindex={rindex} style="      
+     height:42px;    " ><vlocity_ins-action data-style-id="state0element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1632420774244","type":"Custom","displayName":"Back to Applications","vlocityIcon":"utility:chevronleft","targetType":"Object","openUrlIn":"Current Window","Object":{"targetName":"vlocity_ins__Application__c"}}'  icon-color="#000000"  styles='\{"label":{"color":"#3c3c3c","textAlign":"","fontSize":"14px"}}'  display-as-button="true"  button-variant="outline-brand"  icon-size="xx-small"  theme="slds"  ></vlocity_ins-action>
+      </div><div data-style-id="state0element1" class="slds-col  slds-text-align_left  metro-button-outline slds-size_3-of-12  condition-element" data-rindex={rindex} style="      
+     height:42px;   color:#3c3c3c; "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-15","field":"RTName","operator":"==","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-34","field":"AppStatus","operator":"!=","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' >
+    <vlocity_ins-flex-menu data-style-id="state0element1_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name="utility:chevrondown"  overflow="true"  label="Application Actions"  position="left"  icon-position="right"  icon-size="x-small"  styles='\{"label":{"color":"#3c3c3c","fontSize":"14px"}}'  icon-color="#000000"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-15","field":"RTName","operator":"==","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-34","field":"AppStatus","operator":"!=","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' 
+    theme="slds" > 
+     <vlocity_ins-flex-menu-item 
+    name="menu-item-1632376204541-0"
+    theme="slds"
+    data-style-id="state0element1_menuitem_0"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1632376864442","type":"Custom","displayName":"Edit Application","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"parent":"menu","isMenuItem":true}'  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     </vlocity_ins-action>
+    </vlocity_ins-flex-menu-item><vlocity_ins-flex-menu-item 
+    name="menu-item-1632376223963-0"
+    theme="slds"
+    data-style-id="state0element1_menuitem_1"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1640153621776","type":"Flyout","displayName":"Upload File(s)","vlocityIcon":"","openUrlIn":"Current Window","flyoutType":"OmniScripts","openFlyoutIn":"Modal","osName":"MHP/UploadFiles/English","flyoutLwc":"m-h-p-upload-files-english","layoutType":"lightning","hasExtraParams":true,"flyoutParams":{"ContextId":"{recordId}","SObjectName":"{objectApiName}"},"parent":"menu","isMenuItem":true}'  re-render-flyout="true"  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     <div slot="flyout"> <vlocity_ins-custom-lwc-wrapper element-name="c-m-h-p-upload-files-english" property='\{"prefill":"{\"ContextId\":\"{recordId}\",\"SObjectName\":\"{objectApiName}\"}"}' records={records} record-id={recordId} record={record}  card={card} >
+     <c-m-h-p-upload-files-english   layout='lightning'    ></c-m-h-p-upload-files-english>
+    </vlocity_ins-custom-lwc-wrapper></div></vlocity_ins-action>
+    </vlocity_ins-flex-menu-item>
+    </vlocity_ins-flex-menu>
+    </div><div data-style-id="state0element2" class="slds-col  slds-text-align_left  metro-button-outline slds-size_3-of-12  condition-element" data-rindex={rindex} style="      
+     height:42px;   color:#3c3c3c; "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-15","field":"RTName","operator":"!=","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-34","field":"AppStatus","operator":"!=","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' >
+    <vlocity_ins-flex-menu data-style-id="state0element2_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name="utility:chevrondown"  overflow="true"  label="Application Actions"  position="left"  icon-position="right"  icon-size="x-small"  styles='\{"label":{"color":"#3c3c3c","fontSize":"14px"}}'  icon-color="#000000"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-15","field":"RTName","operator":"!=","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-34","field":"AppStatus","operator":"!=","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' 
+    theme="slds" > 
+     <vlocity_ins-flex-menu-item 
+    name="menu-item-1632376204541-0"
+    theme="slds"
+    data-style-id="state0element2_menuitem_0"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1632376864442","type":"Custom","displayName":"Edit Application","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"parent":"menu","isMenuItem":true}'  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     </vlocity_ins-action>
+    </vlocity_ins-flex-menu-item><vlocity_ins-flex-menu-item 
+    name="menu-item-1632376223963-0"
+    theme="slds"
+    data-style-id="state0element2_menuitem_1"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1640153621776","type":"Flyout","displayName":"Upload File(s)","vlocityIcon":"","openUrlIn":"Current Window","flyoutType":"OmniScripts","openFlyoutIn":"Modal","osName":"MHP/UploadFiles/English","flyoutLwc":"m-h-p-upload-files-english","layoutType":"lightning","hasExtraParams":true,"flyoutParams":{"ContextId":"{recordId}","SObjectName":"{objectApiName}"},"parent":"menu","isMenuItem":true}'  re-render-flyout="true"  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     <div slot="flyout"> <vlocity_ins-custom-lwc-wrapper element-name="c-m-h-p-upload-files-english" property='\{"prefill":"{\"ContextId\":\"{recordId}\",\"SObjectName\":\"{objectApiName}\"}"}' records={records} record-id={recordId} record={record}  card={card} >
+     <c-m-h-p-upload-files-english   layout='lightning'    ></c-m-h-p-upload-files-english>
+    </vlocity_ins-custom-lwc-wrapper></div></vlocity_ins-action>
+    </vlocity_ins-flex-menu-item>
+    </vlocity_ins-flex-menu>
+    </div><div data-style-id="state0element3" class="slds-col  slds-text-align_left  metro-button-outline slds-size_3-of-12  condition-element" data-rindex={rindex} style="      
+     height:42px;   color:#3c3c3c; "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-15","field":"RTName","operator":"!=","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-34","field":"AppStatus","operator":"==","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' >
+    <vlocity_ins-flex-menu data-style-id="state0element3_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name="utility:chevrondown"  overflow="true"  label="Application Actions"  position="left"  icon-position="right"  icon-size="x-small"  styles='\{"label":{"color":"#3c3c3c","fontSize":"14px"}}'  icon-color="#000000"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-15","field":"RTName","operator":"!=","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-34","field":"AppStatus","operator":"==","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' 
+    theme="slds" > 
+     <vlocity_ins-flex-menu-item 
+    name="menu-item-1632376204541-0"
+    theme="slds"
+    data-style-id="state0element3_menuitem_0"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1632376864442","type":"Custom","displayName":"Edit Application","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"parent":"menu","isMenuItem":true}'  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     </vlocity_ins-action>
+    </vlocity_ins-flex-menu-item><vlocity_ins-flex-menu-item 
+    name="menu-item-1632376223963-0"
+    theme="slds"
+    data-style-id="state0element3_menuitem_1"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1640153621776","type":"Flyout","displayName":"Upload File(s)","vlocityIcon":"","openUrlIn":"Current Window","flyoutType":"OmniScripts","openFlyoutIn":"Modal","osName":"MHP/UploadFiles/English","flyoutLwc":"m-h-p-upload-files-english","layoutType":"lightning","hasExtraParams":true,"flyoutParams":{"ContextId":"{recordId}","SObjectName":"{objectApiName}"},"parent":"menu","isMenuItem":true}'  re-render-flyout="true"  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     <div slot="flyout"> <vlocity_ins-custom-lwc-wrapper element-name="c-m-h-p-upload-files-english" property='\{"prefill":"{\"ContextId\":\"{recordId}\",\"SObjectName\":\"{objectApiName}\"}"}' records={records} record-id={recordId} record={record}  card={card} >
+     <c-m-h-p-upload-files-english   layout='lightning'    ></c-m-h-p-upload-files-english>
+    </vlocity_ins-custom-lwc-wrapper></div></vlocity_ins-action>
+    </vlocity_ins-flex-menu-item>
+    </vlocity_ins-flex-menu>
+    </div><div data-style-id="state0element4" class="slds-col  slds-text-align_left  metro-button-outline slds-size_3-of-12  condition-element" data-rindex={rindex} style="      
+     height:42px;   color:#3c3c3c; "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-8","field":"RTName","operator":"==","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-24","field":"AppStatus","operator":"==","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' >
+    <vlocity_ins-flex-menu data-style-id="state0element4_child" 
+    onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}  card={card}  record={record}  type="action"  size=""  variant=""  icon-name="utility:chevrondown"  overflow="true"  label="Application Actions"  position="left"  icon-position="right"  icon-size="x-small"  styles='\{"label":{"color":"#3c3c3c","fontSize":"14px"}}'  icon-color="#000000"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-8","field":"RTName","operator":"==","value":"Medicare Application","type":"custom","hasMergeField":false},{"id":"state-new-condition-24","field":"AppStatus","operator":"==","value":"In Progress","type":"custom","hasMergeField":false,"logicalOperator":"&&"}]}' 
+    theme="slds" > 
+     <vlocity_ins-flex-menu-item 
+    name="menu-item-1632376204541-0"
+    theme="slds"
+    data-style-id="state0element4_menuitem_0"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1632376864442","type":"Custom","displayName":"Edit Application","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"parent":"menu","isMenuItem":true}'  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     </vlocity_ins-action>
+    </vlocity_ins-flex-menu-item><vlocity_ins-flex-menu-item 
+    name="menu-item-1632376223963-0"
+    theme="slds"
+    data-style-id="state0element4_menuitem_1"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1640153621776","type":"Flyout","displayName":"Upload File(s)","vlocityIcon":"","openUrlIn":"Current Window","flyoutType":"OmniScripts","openFlyoutIn":"Modal","osName":"MHP/UploadFiles/English","flyoutLwc":"m-h-p-upload-files-english","layoutType":"lightning","hasExtraParams":true,"flyoutParams":{"ContextId":"{recordId}","SObjectName":"{objectApiName}"},"parent":"menu","isMenuItem":true}'  re-render-flyout="true"  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%22iconPosition%22%3A%22%22%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     <div slot="flyout"> <vlocity_ins-custom-lwc-wrapper element-name="c-m-h-p-upload-files-english" property='\{"prefill":"{\"ContextId\":\"{recordId}\",\"SObjectName\":\"{objectApiName}\"}"}' records={records} record-id={recordId} record={record}  card={card} >
+     <c-m-h-p-upload-files-english   layout='lightning'    ></c-m-h-p-upload-files-english>
+    </vlocity_ins-custom-lwc-wrapper></div></vlocity_ins-action>
+    </vlocity_ins-flex-menu-item><vlocity_ins-flex-menu-item 
+    name="menu-item-1646140695203-0"
+    theme="slds"
+    data-style-id="state0element4_menuitem_2"
+     data-conditions="undefined" 
+    class=""
+    >
+    <vlocity_ins-action  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1646143441944","type":"Flyout","displayName":"Withdraw Application","vlocityIcon":"","openUrlIn":"Current Window","flyoutType":"OmniScripts","openFlyoutIn":"Modal","osName":"MHP/WithdrawMedicareApplication/English","flyoutLwc":"m-h-p-withdraw-medicare-application-english","layoutType":"lightning","hasExtraParams":true,"flyoutParams":{"ContextId":"{recordId}"},"parent":"menu","isMenuItem":true}'  re-render-flyout="true"  data-conditions="undefined"  theme="slds" extra-class="slds-dropdown__item" 
+      action-wrapperclass=""
+      action-labelclass="slds-truncate menu-item-label"
+      menu-item-data="%7B%7D"
+      icon-size="x-small"
+      icon-extraclass="slds-icon-text-default slds-m-right_x-small"
+      >
+     <div slot="flyout"> <vlocity_ins-custom-lwc-wrapper element-name="c-m-h-p-withdraw-medicare-application-english" property='\{"prefill":"{\"ContextId\":\"{recordId}\"}"}' records={records} record-id={recordId} record={record}  card={card} >
+     <c-m-h-p-withdraw-medicare-application-english   layout='lightning'    ></c-m-h-p-withdraw-medicare-application-english>
+    </vlocity_ins-custom-lwc-wrapper></div></vlocity_ins-action>
+    </vlocity_ins-flex-menu-item>
+    </vlocity_ins-flex-menu>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

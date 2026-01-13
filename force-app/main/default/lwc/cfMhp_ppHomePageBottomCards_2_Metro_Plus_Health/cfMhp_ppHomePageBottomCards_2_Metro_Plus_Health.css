@@ -1,0 +1,9 @@
+.homeFourSmallCards{
+    width: 20%;
+}
+
+.homeFourSmallCardsInnerBox {
+    min-height: 275px;
+    justify-content: space-between;
+    flex-direction: column;
+}

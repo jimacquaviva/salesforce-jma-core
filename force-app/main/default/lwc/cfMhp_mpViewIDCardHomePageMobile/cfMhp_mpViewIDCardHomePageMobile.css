@@ -1,0 +1,11 @@
+.ViewIdCard .actionFlyout .slds-modal__container .slds-modal__content{
+    padding: 0px;
+}
+
+.ViewIdCard .slds-modal__content{
+    padding: 0px !important;
+}
+
+.mhp-centered .slds-grid.slds-wrap{
+    align-items: center;
+}

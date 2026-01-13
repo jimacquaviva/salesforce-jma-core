@@ -1,0 +1,53 @@
+/* .actionClass .vlocity-btn {
+    color: var(--mhp-brand, #760F82);
+    border: 1px solid var(--mhp-brand, #760F82);
+}
+
+.actionClass .vlocity-btn:hover {
+    border: 1px solid var(--mhp-brand-active, #5c0c64);
+    color: var(--mhp-brand-active, #5c0c64);
+} */
+.MyPaymentBlock:hover{
+  border: 2px solid #760F82 !important;;
+  -webkit-box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+}
+
+
+.BlockAlignItems slot[vlocity_ins-block_block_slds]>div.slds-grid.slds-wrap{
+    align-items: center;
+}
+
+/* Applied on theme builder CSS to prevent scoping issue */
+/* .GroupIcon svg {
+    background: #760F82;
+} */
+
+.quick-resource__subtext {
+    font-size:16px;
+    width: auto;
+}
+
+.quick-resource__title {
+    padding-left: 1rem;
+    align-self: center;
+}
+
+@media screen and (max-width: 480px) {
+    .MyPaymentBlock:hover {
+  border: 2px solid #760F82 !important;;
+  -webkit-box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+  box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+}
+    .quick-resource {
+        padding: 1rem;
+    }
+.quick-resource__subtext {
+    font-size:16px;
+    width: 90%;
+}
+    .quick-resource__link-icon {
+        padding: 0 0 12px 0.5rem;
+        align-self: flex-end;
+    }
+}

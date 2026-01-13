@@ -1,0 +1,23 @@
+<template><lightning-button 
+variant="brand" 
+class="slds-button" 
+data-id="Green_Button" 
+label="Button" 
+onclick={onclickPubSub}></lightning-button>
+<vlocity_ins-data-table
+  extraclass="slds-table_bordered"
+  issortavailable="true"
+  pagesize="4"
+  user-selectable-row="true"
+  columns={columns}
+  records={tableData}
+>
+</vlocity_ins-data-table>
+<lightning-datatable
+  key-field="id"  
+  onrowselection={getSelectedName}
+  columns={columns}
+  data={tableData}
+>
+</lightning-datatable>
+</template>

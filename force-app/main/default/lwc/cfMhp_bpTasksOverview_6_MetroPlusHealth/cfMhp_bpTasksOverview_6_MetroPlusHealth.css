@@ -1,0 +1,11 @@
+.pendingActionTaskSVG svg{
+    fill: #000000CC;
+}
+.centerAlign{
+    display: flex;
+    align-items: center;
+}
+
+.fontMyriadPro span{
+    font-family: 'MyriadPro-Regular' !important;
+}

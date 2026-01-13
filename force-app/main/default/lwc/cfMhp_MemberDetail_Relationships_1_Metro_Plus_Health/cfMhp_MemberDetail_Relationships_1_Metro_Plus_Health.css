@@ -1,0 +1,3 @@
+.slds-scope .slds-text-link_reset, .slds-scope .slds-text-link_reset:active, .slds-scope .slds-text-link_reset:focus, .slds-scope .slds-text-link_reset:hover, .slds-scope .slds-text-link--reset, .slds-scope .slds-text-link--reset:active, .slds-scope .slds-text-link--reset:focus, .slds-scope .slds-text-link--reset:hover {
+    font-weight: bold !important;
+}

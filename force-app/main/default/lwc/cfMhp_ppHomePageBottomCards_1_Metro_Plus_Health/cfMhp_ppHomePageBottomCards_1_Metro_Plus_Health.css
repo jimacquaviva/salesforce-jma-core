@@ -1,0 +1,23 @@
+/* .homePageCards{
+    width: 22%;
+} */
+
+.homePageCards{
+    width: 22%;
+}
+
+.smallTabsCounter{
+    min-height: 178px;
+}
+
+@media only screen and (max-width: 1200px) {
+    .homePageCards{
+        width: 40%;
+        margin: 10px 10px;
+    }
+
+    .smallTabsCounter{
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+}

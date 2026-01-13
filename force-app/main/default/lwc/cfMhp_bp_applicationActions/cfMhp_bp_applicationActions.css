@@ -1,0 +1,36 @@
+/*.metro-button-outline .menu-item-label {
+    text-align: left !important;
+    color:#3C3C3C !important;
+}
+.metro-button-outline .menu-item-label:hover{
+    color:#248ABB !important;
+}
+
+.centerItem{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold !important;
+    border-color : #3c3c3c !important;
+
+}
+
+.metro-button-outline .omni-typeahead-container .slds-dropdown {
+    border-color:#3C3C3C;
+    display: block !important;
+    /* visibility: visible !important;
+    opacity: 1 !important; 
+}
+
+/*
+.metro-button-outline button.vlocity-btn {
+    border-color: black;
+    padding: 12px 16px;
+    background: white;
+}
+
+.metro-button-outline button.vlocity-btn:hover {
+    background-color: rgb(243, 243, 243);
+    border-color: rgba(92, 92, 92, 1);
+}
+*/

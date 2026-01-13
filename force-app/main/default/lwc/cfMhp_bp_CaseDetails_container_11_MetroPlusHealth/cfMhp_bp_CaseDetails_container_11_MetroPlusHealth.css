@@ -1,0 +1,14 @@
+.slds-scope .slds-button {
+    color: black;
+}
+
+.slds-data-table[vlocity_ins-dataTable_dataTable_slds] .slds-data-table-head-cell[vlocity_ins-dataTable_dataTable_slds] a{
+    color: #3c3c3c;
+}
+
+.vloc-ins-table-head-cell.slds-p-horizontal_x-small,
+.slds-th__action.slds-text-link_reset{
+    background-color: #DDDBDA;
+    color:#3C3C3C;
+    font-weight: bold;
+}

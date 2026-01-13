@@ -1,0 +1,41 @@
+.vloc-ins-table {
+    display: table;
+    width: 100%;
+}
+.vloc-ins-table-body {
+    display: table-row-group;
+}
+.vloc-ins-text-bold {
+    font-weight: bold;
+}
+.vloc-ins-table-head {
+    display: table-header-group;
+}
+.vloc-ins-table-head-cell {
+    display: table-cell;
+    background-color: #FAFAF9;
+    color: #514F4D;
+    font-size: 14px;
+}
+.vloc-ins-table-row {
+    display: table-row;
+}
+.vloc-ins-table-row-cell {
+    display: table-cell;
+    border-top: 1px solid #dddbda;
+}
+.vloc-ins-table-row:first-child .vloc-ins-table-row-cell {
+    border: 0;
+}
+.vloc-ins-selected-page {
+    text-decoration: underline;
+    color: #0C2172;
+}
+.tableRowCell a{
+    color: #0C2172;
+    font-size: 14px;
+}
+.tableRowCell{
+    color: #000000;
+    font-size: 14px;
+}

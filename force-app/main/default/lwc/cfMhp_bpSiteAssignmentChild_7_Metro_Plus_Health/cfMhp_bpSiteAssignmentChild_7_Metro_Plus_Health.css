@@ -1,0 +1,11 @@
+.siteAssignmentWrapper:last-child{
+    border-bottom: none !important;
+    margin-bottom: auto;
+    padding-bottom: 0;
+}
+
+vlocity_ins-flex-card-state[c-cfmhp_bpsiteassignmentchild_cfmhp_bpsiteassignmentchild]:last-child{
+    border-bottom: none !important;
+    margin-bottom: auto;
+    padding-bottom: 0;
+}

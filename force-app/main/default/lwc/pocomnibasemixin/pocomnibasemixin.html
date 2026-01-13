@@ -1,0 +1,10 @@
+<template>
+    Data from os is {myOsData.ContextId.ContactId}
+
+    <lightning-input type="text" label="Enter your Name" data-id="text" value={inputText}></lightning-input>
+    <!-- <lightning-input if:true={checkboxvalue} type="checkbox" label="Do you have VoterId" required onchange={onChangeCheckbox} data-id="checkbox" checked message-when-value-missing="Please check the checkbox"></lightning-input>
+    <lightning-input if:false={checkboxvalue} type="checkbox" label="Do you have VoterId" required onchange={onChangeCheckbox} data-id="checkbox" message-when-value-missing="Please check the checkbox"></lightning-input> -->
+    <lightning-input  type="date" name="input5" label="Required date field" required data-id="date" value={datevalue} onchange={dateChangeFunc}></lightning-input>
+    <!-- <lightning-input if:true={isdatevalueavailable} type="date" name="input5" label="Required date field" required value={datevalue} ></lightning-input> -->
+    <lightning-button label="Next" title="Next" onclick={handleNext} class="slds-m-left_x-small"></lightning-button>
+</template>

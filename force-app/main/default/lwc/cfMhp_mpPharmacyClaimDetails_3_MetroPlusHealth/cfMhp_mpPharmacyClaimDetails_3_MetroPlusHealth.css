@@ -1,0 +1,35 @@
+@media screen and (max-width: 480px) {
+  .pharmacyDetailsOutputFields {
+    padding-left: var(--lwc-spacingXLarge,2rem);
+    padding-bottom: var(--lwc-spacingMedium,1rem);
+  }
+  .PharmacyDetailsHighlightPanelFields{
+    padding-bottom: var(--lwc-spacingMedium,1rem);
+  }
+}
+
+.ClaimDetailHighlightPanel {
+  border-bottom-right-radius: 6px;
+  border-bottom-left-radius: 6px;
+  border-bottom: 6px solid #0c2172;
+  height: auto;
+}
+
+.ClaimDetailsMemberId {
+  color: #0c2172;
+}
+
+.ClaimDetailsButton .slds-button {
+  color: #0c2172;
+}
+
+.ClaimDetailsButton .vlocity-btn {
+    color: var(--mhp-brand, #0c2172);
+    border: 1px solid var(--mhp-brand, #0c2172);
+    border-width: 2px;
+}
+
+.ClaimDetailsButton .vlocity-btn:hover {
+    border: 1px solid var(--mhp-brand-active, #0c2172);
+    color: var(--mhp-brand-active, #0c2172);
+}

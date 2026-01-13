@@ -1,0 +1,49 @@
+/* .carePlansCardBorder{
+    border: 0.5px solid #DDDBDA;
+    box-sizing: border-box;
+    border-radius: 1px; 
+} */
+
+.customTableWrapper .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    font-size: 14px;
+    background: #FAFAF9;
+}
+
+.customTableWrapper .vloc-ins-table-row-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #000000;
+    font-size: 14px;
+}
+
+.customTableWrapper [data-field-name="Program"] {
+    font-weight: bold;
+}
+
+
+.customTableWrapper a {
+    /* color: #0C2172 !important; */
+    font-size: 14px;
+}
+
+.customTableWrapper .vloc-ins-table-head .vloc-ins-table-head-cell a{
+    color: #514F4D;
+    
+}
+
+.customTableWrapper .vloc-ins-table-body .vloc-ins-table-row-cell a{
+    color: #0C2172;
+    display: block;
+}
+
+.customTableWrapper span{
+    overflow: inherit;
+}
+
+.vloc-ins-table-head .vloc-ins-table-head-cell {
+		border-top: solid 1px #DDDBDA;
+       /* border-bottom: solid 1px #DDDBDA; */
+}
+
+div[c-cfmhp_mpcareplansformember_cfmhp_mpcareplansformember][data-style-id="state0element0"]>vlocity_ins-custom-lwc-wrapper>slot vlocity_ins-ins-custom-handler-table div.slds-grid.slds-wrap.slds-grid_vertical-align-center.slds-m-bottom_large{
+    margin-bottom: 16px;
+}

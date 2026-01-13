@@ -1,0 +1,21 @@
+.paidAccoridan svg{
+    fill: #760F82;
+}
+@media screen and (max-width: 480px){
+    .plan-details__text-amount{
+        position: absolute;
+        top: 60px;
+        right: 40px;
+    }
+    .plan-details__summary-block{
+        padding-bottom: 29px;
+    }
+    .plan-details__date-to-current-date{
+        position: absolute;
+        top: 100px;
+        left: 15px;
+    }   
+    .plan-details__subtext-heading{
+        position: relative;
+    }
+}

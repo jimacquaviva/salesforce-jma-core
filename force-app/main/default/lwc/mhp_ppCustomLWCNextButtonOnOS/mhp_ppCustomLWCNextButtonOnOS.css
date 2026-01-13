@@ -1,0 +1,12 @@
+.cssPaddingTop{
+    top:50px; /*to allign the button to default cancel button*/
+}
+
+.cssAllignRight{ 
+    display:flex;  
+    justify-content: flex-end; /*to allign the button to right side*/
+}
+
+.cssAllignRight button{
+    min-width: 150px;  /*to set the button size*/
+}

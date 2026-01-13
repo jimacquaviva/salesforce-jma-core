@@ -1,0 +1,41 @@
+.my-benefits-title {
+  padding-top: var(--lwc-spacingSmall, 0.75rem);
+  padding-left: var(--lwc-spacingLarge, 1.5rem);
+}
+
+.status,
+.benefit-plan-number {
+  padding-left: var(--lwc-spacingLarge, 1.5rem);
+}
+
+.plan-name {
+  padding-left: var(--lwc-spacingSmall, 0.75rem);
+}
+
+.view-all-details {
+  padding-right: var(--lwc-spacingLarge, 1.5rem);
+}
+
+@media screen and (max-width: 480px) {
+  .view-all-details {
+    display: flex;
+    justify-content: center;
+    padding-top: var(--lwc-spacingSmall);
+    padding-bottom: var(--lwc-spacingSmall, 1rem);
+  }
+
+  .status {
+    padding-top: var(--lwc-spacingMedium, 1rem);
+  }
+
+  .status,
+  .plan-name,
+  .benefit-plan-number,
+  .plan-name,
+  .member-number,
+  .effective-date,
+  .recertification-date {
+    padding-left: var(--lwc-spacingLarge, 1.5rem);
+    padding-bottom: var(--lwc-spacingMedium, 1rem);
+  }
+}

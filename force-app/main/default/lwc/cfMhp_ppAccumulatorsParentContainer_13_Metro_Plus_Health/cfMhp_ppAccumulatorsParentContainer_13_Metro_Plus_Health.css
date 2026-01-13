@@ -1,0 +1,9 @@
+.accumulatorsCardBorder{
+    border: 0.5px solid #DDDBDA;
+    border-radius: 1px;
+}
+
+.patientSelectWrapper input{
+    font-size: 14px !important;
+    color: #0C2172;
+}

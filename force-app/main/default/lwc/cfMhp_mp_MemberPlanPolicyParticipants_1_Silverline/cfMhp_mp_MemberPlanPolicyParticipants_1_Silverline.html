@@ -1,0 +1,57 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:false={cardLoaded} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: white; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                      <vlocity_ins-flex-card-state   data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-around_x-small slds-m-around_none " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col  slds-p-top_small slds-p-bottom_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3EMembers%20covered%20under%20this%20plan%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col  slds-border_top slds-border_bottom standardtabletext slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 0px solid;border-bottom: #DDDBDA 0px solid; 
+    border-radius:1px;    color:#000000; " ><vlocity_ins-data-table data-style-id="state0element1_child"   issearchavailable="false"  issortavailable="true"  cell-level-edit="true"  pagelimit="3"  group-order="asc"  styles='\{"cellMargin":[],"cellPadding":[],"tableBorderWidth":"1","tableBorderType":["border_top","border_bottom"],"tableBgColor":"#FAFAF9","headBgColor":"#FAFAF9","headFontWeight":"bold","rowBgColor":"#FFFFFF","cellBorderWidth":"1","cellBorderColor":"#DDDBDA","cellBorderType":["border_top","border_bottom"],"cellBgColor":"#FFFFFF","tableBorderColor":"#DDDBDA"}'  user-selectable-row="false"  user-selectable-column="false"  fireevent-on-deleteconfirm="false"  columns='\[{"fieldName":"Name","label":"Name","searchable":true,"sortable":true,"userSelectable":"true","visible":"true","type":"url"},{"fieldName":"MemberDOB","label":"Date of Birth","searchable":true,"sortable":true,"userSelectable":"true","visible":"true","type":"date","format":"M/D/YYYY"},{"fieldName":"MemberId","label":"Member ID #","searchable":true,"sortable":true,"userSelectable":"true","visible":"true"},{"fieldName":"EffectiveDate","label":"Effective Date","searchable":true,"sortable":true,"type":"datetime","format":"M/D/YYYY, H:MM A","userSelectable":"true","visible":"true"},{"fieldName":"IsActiveParticipant","label":"Status","searchable":true,"sortable":true,"userSelectable":"true","visible":"true"},{"fieldName":"ViewIDCard","label":"View ID Card","searchable":true,"sortable":true,"userSelectable":"true","visible":"true"},{"fieldName":"RequestIDCard","label":"Request ID Card","searchable":true,"sortable":true,"userSelectable":"true","visible":"true"}]'  records={records}  theme="slds"  ></vlocity_ins-data-table>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                </template>
+                <template if:false={hasRecords}>
+                      <vlocity_ins-flex-card-state   data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-around_x-small slds-m-around_none " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col  slds-p-top_small slds-p-bottom_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3EMembers%20covered%20under%20this%20plan%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col  slds-border_top slds-border_bottom standardtabletext slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 0px solid;border-bottom: #DDDBDA 0px solid; 
+    border-radius:1px;    color:#000000; " ><vlocity_ins-data-table data-style-id="state0element1_child"   issearchavailable="false"  issortavailable="true"  cell-level-edit="true"  pagelimit="3"  group-order="asc"  styles='\{"cellMargin":[],"cellPadding":[],"tableBorderWidth":"1","tableBorderType":["border_top","border_bottom"],"tableBgColor":"#FAFAF9","headBgColor":"#FAFAF9","headFontWeight":"bold","rowBgColor":"#FFFFFF","cellBorderWidth":"1","cellBorderColor":"#DDDBDA","cellBorderType":["border_top","border_bottom"],"cellBgColor":"#FFFFFF","tableBorderColor":"#DDDBDA"}'  user-selectable-row="false"  user-selectable-column="false"  fireevent-on-deleteconfirm="false"  columns='\[{"fieldName":"Name","label":"Name","searchable":true,"sortable":true,"userSelectable":"true","visible":"true","type":"url"},{"fieldName":"MemberDOB","label":"Date of Birth","searchable":true,"sortable":true,"userSelectable":"true","visible":"true","type":"date","format":"M/D/YYYY"},{"fieldName":"MemberId","label":"Member ID #","searchable":true,"sortable":true,"userSelectable":"true","visible":"true"},{"fieldName":"EffectiveDate","label":"Effective Date","searchable":true,"sortable":true,"type":"datetime","format":"M/D/YYYY, H:MM A","userSelectable":"true","visible":"true"},{"fieldName":"IsActiveParticipant","label":"Status","searchable":true,"sortable":true,"userSelectable":"true","visible":"true"},{"fieldName":"ViewIDCard","label":"View ID Card","searchable":true,"sortable":true,"userSelectable":"true","visible":"true"},{"fieldName":"RequestIDCard","label":"Request ID Card","searchable":true,"sortable":true,"userSelectable":"true","visible":"true"}]'  records={records}  theme="slds"  ></vlocity_ins-data-table>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

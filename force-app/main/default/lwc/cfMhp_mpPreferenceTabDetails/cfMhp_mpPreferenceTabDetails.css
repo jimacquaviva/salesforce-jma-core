@@ -1,0 +1,43 @@
+/*.radioButtonsGap .slds-scope .slds-radio [type=radio]:checked+.slds-radio__label .slds-radio_faux{
+    border-color: blue;
+}*/
+
+/* added to create gap between radio buttons */
+.radioButtonsGap .slds-form-element__control.slds-grid{
+    gap: 15px;
+}
+
+.PreferenceTabBlock [aria-label="Language Preferences"]>.slds-button, .PreferenceTabBlock [aria-label="Communication Preferences"]>.slds-button{
+background-color: #F3F2F2;
+    border: 1px solid var(--mhp-brand-active, #F3F2F2);
+    width: 100%;
+    color: #3E3E3C;
+    font-size: 16px;
+    border-radius: 4px;
+}
+
+
+.PreferenceTabBlock [aria-label="Language Preferences"]>.slds-button:focus, .PreferenceTabBlock [aria-label="Communication Preferences"]>.slds-button:focus{
+    -webkit-box-shadow: none;
+    -moz-box-shadow: none;
+    box-shadow: none;
+}
+
+.PreferenceTabBlock [aria-label="Language Preferences"]>.slds-button,
+ .PreferenceTabBlock [aria-label="Communication Preferences"]>.slds-button{
+  padding-bottom: 5px;
+}
+
+.PreferenceTabBlock [aria-label="Language Preferences"]>.slds-button>span,
+ .PreferenceTabBlock [aria-label="Communication Preferences"]>.slds-buttonu>span{
+  display:flex;
+  align-items: center;
+}
+
+.PreferenceTabBlock .block-container .block-header > button > span .blockLabel[vlocity_ins-block_block_slds] {
+  vertical-align: 0px;
+}
+
+.PreferenceTabContainer .block-container .block-header>button>span .blockLabel {
+color: #3E3E3C;
+}

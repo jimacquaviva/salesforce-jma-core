@@ -1,0 +1,125 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"CaseNumber","operator":"==","value":"","type":"custom","hasMergeField":false}]}' >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"CaseNumber","operator":"==","value":"","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22font-size:%2014pt;%22%3E%3Cspan%20style=%22font-size:%2012pt;%22%3EPlease%20confirm%20the%20address:%20%3C/span%3E%7BAddress%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12  " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element2" class="slds-col   slds-p-around_x-small slds-size_10-of-12  " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element0block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element3" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="" ><vlocity_ins-flex-action data-style-id="state0element0block_element3_child"  tracking-obj={_childCardTrackingObj}  class= "state0element0block_element3_child flexActionElement" 
+        data-action-element-class="state0element0block_element3_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionyes"   state-obj={record}  card={card}  record={record}  label="Yes"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"flex-action-1665569728227","type":"DataAction","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"message":"{\"type\":\"DataRaptor\",\"value\":{\"dsDelay\":\"\",\"bundle\":\"mhp_load_mpCaseOnIdCardRequest\",\"bundleType\":\"Post\",\"inputMap\":{\"UserAccountId\":\"{Parent.userAccountId}\",\"MemberId\":\"{Parent.MemberId}\",\"MemberName\":\"{Parent.MemberName}\"},\"jsonMap\":\"{\\\"Parent.userAccountId\\\":\\\"{Parent.userAccountId}\\\",\\\"Parent.MemberId\\\":\\\"{Parent.MemberId}\\\",\\\"Parent.MemberName\\\":\\\"{Parent.MemberName}\\\"}\"},\"orderBy\":{\"name\":\"\",\"isReverse\":\"\"},\"contextVariables\":[{\"name\":\"Parent.userAccountId\",\"val\":\"0012g00000fGZswAAG\",\"id\":1},{\"name\":\"Parent.MemberId\",\"val\":\"630000053\",\"id\":3},{\"name\":\"Parent.MemberName\",\"val\":\"James Doore\",\"id\":5}]}"},"key":"1665569624686-2fq8igek6","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  hide-action-icon="true"  styles='\{"label":{"fontSize":"14px"}}'  display-as-button="true"  button-variant="neutral"  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element0block_element4" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="" ><vlocity_ins-flex-action data-style-id="state0element0block_element4_child"  tracking-obj={_childCardTrackingObj}  class= "state0element0block_element4_child flexActionElement" 
+        data-action-element-class="state0element0block_element4_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionno"   state-obj={record}  card={card}  record={record}  label="No"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"test-action","type":"Custom","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}}]'  hide-action-icon="true"  styles='\{"label":{"fontSize":"14px"}}'  display-as-button="true"  button-variant="neutral"  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-9","field":"CaseNumber","operator":"!=","value":"","type":"custom","hasMergeField":false}]}' >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-9","field":"CaseNumber","operator":"!=","value":"","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element1block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22font-size:%2014pt;%20color:%20#e03e2d;%22%3EThere%20is%20an%20existing%20ID%20card%20request%20created%20in%20the%20last%2014%20days...%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12  " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element1block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1block_element2" class="slds-col   slds-p-around_x-small slds-size_8-of-12  " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element1block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1block_element3" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="" ><vlocity_ins-flex-action data-style-id="state0element1block_element3_child"  tracking-obj={_childCardTrackingObj}  class= "state0element1block_element3_child flexActionElement" 
+        data-action-element-class="state0element1block_element3_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="cancelaction"   state-obj={record}  card={card}  record={record}  label="Cancel"  icon-name="custom:custom106"  action-list='\[{"stateAction":{"id":"flex-action-1665554415770","type":"Flyout","openUrlIn":"Current Window","flyoutType":"childCard","openFlyoutIn":"Popover","channelName":"close_modal","cardNode":"","cardName":"mhp_viewIdCardMP","flyoutLwc":"mhp_viewIdCardMP","hasExtraParams":true,"flyoutParams":{"UserAccountId":"{Parent.userAccountId}"}},"key":"1665332156587-o6cep9887","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  hide-action-icon="true"  display-as-button="true"  button-variant="neutral"  flyout-channel="close_modal"  flyout-details='\{"openFlyoutIn":"Popover"}'  styles='\{"label":{"fontSize":"14px"}}'  theme="slds"  ><div slot="popoverflyout" class="cancelactionaction0" > <c-cf-mhp_view-id-card-m-p data-style-id="state0element1block_element3_child"  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  object-api-name={objectApiName}  parent-attribute='\{"UserAccountId":"{Parent.userAccountId}"}'  ></c-cf-mhp_view-id-card-m-p></div></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element1block_element4" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-flex-action data-style-id="state0element1block_element4_child"  tracking-obj={_childCardTrackingObj}  class= "state0element1block_element4_child flexActionElement" 
+        data-action-element-class="state0element1block_element4_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="idcardrequestaction"   state-obj={record}  card={card}  record={record}  label="Proceed with ID Card Request"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"test-action","type":"Custom","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}}]'  hide-action-icon="true"  display-as-button="true"  button-variant="neutral"  styles='\{"label":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"CaseNumber","operator":"==","value":"","type":"custom","hasMergeField":false}]}' >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"CaseNumber","operator":"==","value":"","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22font-size:%2014pt;%22%3E%3Cspan%20style=%22font-size:%2012pt;%22%3EPlease%20confirm%20the%20address:%20%3C/span%3E%7BAddress%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12  " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element2" class="slds-col   slds-p-around_x-small slds-size_10-of-12  " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element0block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element3" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="" ><vlocity_ins-flex-action data-style-id="state0element0block_element3_child"  tracking-obj={_childCardTrackingObj}  class= "state0element0block_element3_child flexActionElement" 
+        data-action-element-class="state0element0block_element3_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionyes"   state-obj={record}  card={card}  record={record}  label="Yes"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"flex-action-1665569728227","type":"DataAction","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"message":"{\"type\":\"DataRaptor\",\"value\":{\"dsDelay\":\"\",\"bundle\":\"mhp_load_mpCaseOnIdCardRequest\",\"bundleType\":\"Post\",\"inputMap\":{\"UserAccountId\":\"{Parent.userAccountId}\",\"MemberId\":\"{Parent.MemberId}\",\"MemberName\":\"{Parent.MemberName}\"},\"jsonMap\":\"{\\\"Parent.userAccountId\\\":\\\"{Parent.userAccountId}\\\",\\\"Parent.MemberId\\\":\\\"{Parent.MemberId}\\\",\\\"Parent.MemberName\\\":\\\"{Parent.MemberName}\\\"}\"},\"orderBy\":{\"name\":\"\",\"isReverse\":\"\"},\"contextVariables\":[{\"name\":\"Parent.userAccountId\",\"val\":\"0012g00000fGZswAAG\",\"id\":1},{\"name\":\"Parent.MemberId\",\"val\":\"630000053\",\"id\":3},{\"name\":\"Parent.MemberName\",\"val\":\"James Doore\",\"id\":5}]}"},"key":"1665569624686-2fq8igek6","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  hide-action-icon="true"  styles='\{"label":{"fontSize":"14px"}}'  display-as-button="true"  button-variant="neutral"  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element0block_element4" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="" ><vlocity_ins-flex-action data-style-id="state0element0block_element4_child"  tracking-obj={_childCardTrackingObj}  class= "state0element0block_element4_child flexActionElement" 
+        data-action-element-class="state0element0block_element4_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionno"   state-obj={record}  card={card}  record={record}  label="No"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"test-action","type":"Custom","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}}]'  hide-action-icon="true"  styles='\{"label":{"fontSize":"14px"}}'  display-as-button="true"  button-variant="neutral"  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-9","field":"CaseNumber","operator":"!=","value":"","type":"custom","hasMergeField":false}]}' >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-9","field":"CaseNumber","operator":"!=","value":"","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element1block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22font-size:%2014pt;%20color:%20#e03e2d;%22%3EThere%20is%20an%20existing%20ID%20card%20request%20created%20in%20the%20last%2014%20days...%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12  " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element1block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1block_element2" class="slds-col   slds-p-around_x-small slds-size_8-of-12  " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element1block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1block_element3" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="" ><vlocity_ins-flex-action data-style-id="state0element1block_element3_child"  tracking-obj={_childCardTrackingObj}  class= "state0element1block_element3_child flexActionElement" 
+        data-action-element-class="state0element1block_element3_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="cancelaction"   state-obj={record}  card={card}  record={record}  label="Cancel"  icon-name="custom:custom106"  action-list='\[{"stateAction":{"id":"flex-action-1665554415770","type":"Flyout","openUrlIn":"Current Window","flyoutType":"childCard","openFlyoutIn":"Popover","channelName":"close_modal","cardNode":"","cardName":"mhp_viewIdCardMP","flyoutLwc":"mhp_viewIdCardMP","hasExtraParams":true,"flyoutParams":{"UserAccountId":"{Parent.userAccountId}"}},"key":"1665332156587-o6cep9887","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  hide-action-icon="true"  display-as-button="true"  button-variant="neutral"  flyout-channel="close_modal"  flyout-details='\{"openFlyoutIn":"Popover"}'  styles='\{"label":{"fontSize":"14px"}}'  theme="slds"  ><div slot="popoverflyout" class="cancelactionaction0" > <c-cf-mhp_view-id-card-m-p data-style-id="state0element1block_element3_child"  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  object-api-name={objectApiName}  parent-attribute='\{"UserAccountId":"{Parent.userAccountId}"}'  ></c-cf-mhp_view-id-card-m-p></div></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element1block_element4" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-flex-action data-style-id="state0element1block_element4_child"  tracking-obj={_childCardTrackingObj}  class= "state0element1block_element4_child flexActionElement" 
+        data-action-element-class="state0element1block_element4_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="idcardrequestaction"   state-obj={record}  card={card}  record={record}  label="Proceed with ID Card Request"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"test-action","type":"Custom","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}}]'  hide-action-icon="true"  display-as-button="true"  button-variant="neutral"  styles='\{"label":{"fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

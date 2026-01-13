@@ -1,0 +1,90 @@
+/* .actionClass .vlocity-btn {
+    color: var(--mhp-brand, #760F82);
+    border: 1px solid var(--mhp-brand, #760F82);
+}
+
+.actionClass .vlocity-btn:hover {
+    border: 1px solid var(--mhp-brand-active, #5c0c64);
+    color: var(--mhp-brand-active, #5c0c64);
+} */
+
+.GroupIcon svg {
+  background: #760f82;
+}
+
+@media screen and (max-width: 480px) {
+    .customer-service-block,
+    .nysoh,
+    .cms,
+    .member-retention,
+    .mas {
+        margin: 0 0 2rem 0;
+    }
+
+  .customer-service {
+    width: 100%;
+    order: 1;
+  }
+
+  .customer-service__medicaid {
+    width: 100%;
+    order: 2;
+  }
+
+  .customer-service__medicare {
+    width: 100%;
+    order: 3;
+  }
+
+  .customer-service__gold {
+      width: 100%;
+      order: 4;
+  }
+
+  .customer-service__mltc {
+    width: 100%;
+    order: 5;
+  }
+
+  .cvs-caremark {
+    width: 100%;
+    order: 6;
+    margin-top: 1rem;
+  }
+
+  .cvs-caremark__marketplace {
+    width: 100%;
+    order: 7;
+  }
+
+  .cvs-caremark__medicaid {
+    width: 100%;
+    order: 8;
+  }
+
+  .cvs-caremark__medicare {
+    width: 100%;
+    order: 9;
+  }
+
+  .OTDA {
+    width: 100%;
+    order: 10;
+    margin-top: 1rem;
+  }
+
+  .OTDA__hearing-impaired {
+    width: 100%;
+    order: 11;
+  }
+
+  .OTDA__emergency-hearing {
+    width: 100%;
+    order: 12;
+  }
+
+  .OTDA__fair-hearing {
+    width: 100%;
+    order: 13;
+  }
+}

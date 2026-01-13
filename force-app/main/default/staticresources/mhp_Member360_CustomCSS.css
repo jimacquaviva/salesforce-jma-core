@@ -1,0 +1,248 @@
+/* To add Custom CSS to Active Medical Pans */
+.activeMedicalPlans .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    background: #FAFAF9;
+    font-weight: bold;
+    border-bottom: solid 1px #DDDBDA;
+    border-top: solid 1px #DDDBDA;
+}
+
+.activeMedicalPlans .tableRowCell a{
+    color: #0C2172;
+    /* color: #0070D2; */
+}
+
+.activeMedicalPlans .tableRowCell{
+    color: #000000;
+}
+.activeMedicalPlans span{
+    overflow: inherit;
+}
+
+.activeMedicalPlans span> .sorted-icon.sort-direction,
+.activeMedicalPlans span> .hover-icon{
+    position: absolute !important;
+    top: 8px !important;
+}
+
+
+/* To add Custom CSS to In-Active Medical Pans */
+
+.inActiveMedicalPlans .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    background: #FAFAF9;
+    font-weight: bold;
+    border-bottom: solid 1px #DDDBDA;
+    border-top: solid 1px #DDDBDA;
+}
+
+.inActiveMedicalPlans .tableRowCell a{
+    color: #0C2172;
+    /* color: #0070D2; */
+}
+
+.inActiveMedicalPlans .tableRowCell{
+    color: #000000;
+}
+.inActiveMedicalPlans span{
+    overflow: inherit;
+}
+
+.inActiveMedicalPlans span> .sorted-icon.sort-direction,
+.inActiveMedicalPlans span> .hover-icon{
+    position: absolute !important;
+    top: 8px !important;
+}
+
+/* To add Custom CSS to Authorizations List on Authorizations Tab */
+
+.authorizationsTable .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    font-size: 14px;
+    background-color: #FAFAF9;
+    border-top: 1px solid #DDDBDA;
+    border-bottom: 1px solid #DDDBDA;
+}
+
+.authorizationsTable .vloc-ins-table-row-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #000000;
+    font-size: 14px;
+}
+.authorizationsTable a p{
+    color: #0C2172;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.authorizationsTable [data-field-name="Status"] {
+    font-weight: bold;
+}
+
+.authorizationsTable span{
+    overflow: inherit;
+}
+
+.authorizationsTable span> .sorted-icon.sort-direction,
+.authorizationsTable span> .hover-icon{
+    position: absolute !important;
+    top: 8px !important;
+}
+
+/* To add Custom CSS on Billing Invoices Table */
+
+.billingInvoicePayments .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    background: #FAFAF9;
+    font-weight: bold;
+    border-bottom: solid 1px #DDDBDA;
+    border-top: solid 1px #DDDBDA;
+}
+
+.billingInvoicePayments .tableRowCell a{
+    color: #0C2172;
+    /* color: #0070D2; */
+}
+
+.billingInvoicePayments .tableRowCell{
+    color: #000000;
+}
+.billingInvoicePayments span{
+    overflow: inherit;
+}
+.billingInvoicePayments  .slds-grid .slds-form-element__label {
+    color: #000000;
+   font-size: 14px;
+}
+
+.billingInvoicePayments span> .sorted-icon.sort-direction,
+.billingInvoicePayments span> .hover-icon{
+    position: absolute !important;
+    top: 8px !important;
+}
+
+.billingTable > vlocity_ins-custom-lwc-wrapper > slot div.slds-is-relative{
+    overflow-x: auto;
+}
+
+
+/* To add Custom CSS on Care Plans */
+
+.carePlansCardBorder{
+    border: 0.5px solid #DDDBDA;
+    box-sizing: border-box;
+    border-radius: 1px; 
+}
+
+.customTableWrapper .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    font-size: 14px;
+    background: #FAFAF9;
+ border-bottom: solid 1px #DDDBDA;
+    border-top: solid 1px #DDDBDA;
+}
+
+.customTableWrapper .vloc-ins-table-row-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #000000;
+    font-size: 14px;
+}
+
+.customTableWrapper [data-field-name="Program"] {
+    font-weight: bold;
+}
+
+
+.customTableWrapper a {
+    /* color: #0C2172 !important; */
+    font-size: 14px;
+}
+
+.customTableWrapper .vloc-ins-table-head .vloc-ins-table-head-cell a{
+    color: #514F4D;
+    display: block;
+}
+
+.customTableWrapper .vloc-ins-table-body .vloc-ins-table-row-cell a{
+    color: #0C2172;
+    display: block;
+}
+
+.customTableWrapper span{
+    overflow: inherit;
+}
+
+
+/* To add Custom CSS on Claim Summary List */
+
+.member-button--outline .vlocity-btn {
+    color: var(--mhp-brand, #0C2172);
+    border: 1px solid var(--mhp-brand, #0C2172);
+}
+
+.member-button--outline .vlocity-btn:hover {
+    border: 1px solid var(--mhp-brand-active, #0C2172);
+    color: var(--mhp-brand-active, #0C2172);
+}
+
+.member-button--link .vlocity-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--mhp-brand, #0C2172);
+}
+
+.member-button--link .vlocity-btn:hover {
+    color: var(--mhp-brand-active, #0C2172);
+}
+
+.member-button--group {
+    width: max-content;
+}
+
+.claimTableWrapper .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    background-color: #FAFAF9;
+ border-bottom: solid 1px #DDDBDA;
+    border-top: solid 1px #DDDBDA;
+}
+
+.claimTableWrapper [data-field-name="Status"] {
+    font-weight: bold;
+}
+
+.claimTableWrapper .tableRowCell a{
+    color: #0C2172;
+font-weight: bold;
+    /* color: #0070D2; */
+}
+
+.claimTableWrapper .tableRowCell{
+    color: #000000;
+}
+.claimTableWrapper span{
+    overflow: inherit;
+}
+
+.claimTableWrapper span> .sorted-icon.sort-direction,
+.claimTableWrapper span> .hover-icon{
+    position: absolute !important;
+    top: 8px !important;
+}
+
+
+
+/* To add custom CSS on Accumulators */
+
+
+.patientSelectWrapper input{
+    font-size: 14px !important;
+    color: #0C2172;
+}
+
+
+.coveragePeriodProgressBar .slds-progress-bar__value{
+    background: #0C2172 !important;
+}
+
+
+.vloc-ins-selected-page[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable] {
+    color: #0C2172!important;
+}

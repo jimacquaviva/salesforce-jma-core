@@ -1,0 +1,7 @@
+.customCardBorder{
+    border: 1px solid #DDDBDA;
+}
+
+.customFieldValueClass span.field-value{
+    font-weight: bold;
+}

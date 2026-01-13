@@ -1,0 +1,71 @@
+.card-a7v2g0000008feqAAA .CasesTabBlock .block-container .block-header[aria-label="All Cases"] > .slds-button,
+.card-a7v2g0000008feqAAA .CasesTabBlock .block-container .block-header[aria-label="Open Cases"] > .slds-button {
+  background-color: #F3F2F2;
+  border: 1px solid var(--mhp-brand-active, #F3F2F2);
+  width: 100%;
+  color: #3E3E3C;
+  font-size: 16px;
+  border-radius: 4px;
+}
+.card-a7v2g0000008feqAAA .AllCases .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable] {
+  color: #514F4D;
+  font-size: 13px;
+  background-color: #FAFAF9;
+  border-top: 1px solid #DDDBDA;
+  border-bottom: 1px solid #DDDBDA;
+}
+.card-a7v2g0000008feqAAA .AllCases .vloc-ins-table-row-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable] {
+  color: #000000;
+  font-size: 13px;
+}
+.card-a7v2g0000008feqAAA .AllCases a p {
+  color: #0C2172;
+  font-size: 13px;
+  font-weight: bold;
+}
+.card-a7v2g0000008feqAAA .AllCases [data-field-name="CaseId"] {
+  color: #0C2172;
+  font-size: 14px;
+  font-weight: bold;
+}
+.card-a7v2g0000008feqAAA .AllCases span {
+  overflow: inherit;
+}
+.card-a7v2g0000008feqAAA .AllCases span > .sorted-icon.sort-direction,
+.card-a7v2g0000008feqAAA .AllCases span > .hover-icon {
+  position: absolute !important;
+  top: 8px !important;
+}
+.card-a7v2g0000008feqAAA .vloc-ins-selected-page[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable] {
+  color: #0C2172 !important;
+}
+.card-a7v2g0000008feqAAA .CasesTabBlock .block-container .block-header[aria-label="All Cases"] > .slds-button:focus,
+.card-a7v2g0000008feqAAA .CasesTabBlock .block-container .block-header[aria-label="Open Cases"] > .slds-button:focus {
+  -webkit-box-shadow: none;
+  -moz-box-shadow: none;
+  box-shadow: none;
+}
+.card-a7v2g0000008feqAAA .CasesTabContainer .blockSlot[vlocity_ins-block_block_slds] {
+  width: 100%;
+  padding: 0px;
+  /* padding-top:10px */
+}
+.card-a7v2g0000008feqAAA .AllCases .slds-grid .slds-form-element__label {
+  color: #000000;
+  font-size: 14px;
+}
+.card-a7v2g0000008feqAAA .CasesTabContainer .block-container .block-header > button > span .blockLabel {
+  color: #3E3E3C;
+}
+.card-a7v2g0000008feqAAA .CasesTabContainer .block-container .block-header > button > span .blockLabel[vlocity_ins-block_block_slds] {
+  vertical-align: 0px;
+}
+.card-a7v2g0000008feqAAA .AllCases button {
+  color: #0C2172;
+}
+.card-a7v2g0000008feqAAA .AllCases button[disabled] {
+  color: #C9C9C9;
+}
+.card-a7v2g0000008feqAAA .AllCasesTableWrapper slot div[vlocity_ins-inscustomhandlertable_inscustomhandlertable].slds-is-relative {
+  overflow-x: scroll;
+}

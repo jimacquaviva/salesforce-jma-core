@@ -1,0 +1,7 @@
+.statusInd .slds-is-current a{
+    color: #fff !important;
+}
+
+.statusInd .slds-is-incomplete:hover a{
+    color: #fff !important;
+}

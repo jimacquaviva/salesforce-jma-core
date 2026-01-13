@@ -1,0 +1,6 @@
+/*customCheckBox.css*/
+:host {
+    --sds-c-checkbox-color-background-checked: green;
+    --sds-c-checkbox-mark-color-foreground: white;
+
+}

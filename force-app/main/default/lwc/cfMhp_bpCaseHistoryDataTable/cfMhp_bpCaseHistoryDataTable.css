@@ -1,0 +1,8 @@
+.caseDetailFileBlock a,
+.caseHistoryDataTable .tableRow{
+    color: #3C3C3C;
+}
+
+.caseDetailFileBlock .slds-th__action{
+    color:#000000;
+}

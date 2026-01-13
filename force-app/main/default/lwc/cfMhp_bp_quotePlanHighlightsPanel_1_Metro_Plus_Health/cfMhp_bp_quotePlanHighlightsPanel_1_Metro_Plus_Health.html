@@ -1,0 +1,82 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div if:false={cardLoaded} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: white; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-around_none " style="background-color:#760F82;     : #ccc 1px solid; 
+        color:#ffffff; ">
+          <div data-style-id="state0element0" class="" data-rindex={rindex} style="">
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds" ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="" data-rindex={rindex} style=""><vlocity_ins-output-field data-style-id="state0element0block_element0_child"     card={card}  record={record}  placeholder=""  type="text"  label="Plan Name"  styles='\{"label":{"color":"#FFFFFF","fontSize":"12px"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1" class="" data-rindex={rindex} style="">
+    <vlocity_ins-action data-style-id="state0element0block_element1_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1632875551569","type":"Flyout","displayName":"METRO PLUS GOLD","vlocityIcon":"","openUrlIn":"Current Window","flyoutType":"childCard","openFlyoutIn":"Modal","cardName":"mhp_bp_memberPlanDetailsFlyout","flyoutLwc":"mhp_bp_memberPlanDetailsFlyout","cardNode":""}'  is-tracking-disabled="true"  display-as-button="false"  styles='\{"label":{"textAlign":"left","fontSize":"16px","textDecoration":"#FFFFFF"}}'  icon-color="#FFFFFF"  hide-action-icon="false"  theme="slds"><div slot="flyout">  <c-cf-mhp_bp_member-plan-details-flyout data-style-id="state0element0block_element1_child"  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  parent-attribute='\{}'   ></c-cf-mhp_bp_member-plan-details-flyout></div></vlocity_ins-action>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="" data-rindex={rindex} style="">
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds" ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="" data-rindex={rindex} style=""><vlocity_ins-output-field data-style-id="state0element1block_element0_child"     card={card}  record={record}  placeholder="--"  type="date"  label="Effective Date"  format="M/D/YYYY"  field-name="efectiveDate"  styles='\{"label":{"color":"#FFFFFF","fontSize":"12px"},"value":{"color":"#FFFFFF","fontSize":"16px"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="" data-rindex={rindex} style="">
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds" ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="" data-rindex={rindex} style=""><vlocity_ins-output-field data-style-id="state0element2block_element0_child"     card={card}  record={record}  placeholder="--"  type="currency"  label="Monthly Premium"  field-name="monthlyPremium"  locale="en-US"  currency="USD"  styles='\{"label":{"color":"#FFFFFF","fontSize":"12px"},"value":{"color":"#FFFFFF","fontSize":"16px"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-around_none " style="background-color:#760F82;     : #ccc 1px solid; 
+        color:#ffffff; ">
+          <div data-style-id="state0element0" class="" data-rindex={rindex} style="">
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds" ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="" data-rindex={rindex} style=""><vlocity_ins-output-field data-style-id="state0element0block_element0_child"     card={card}  record={record}  placeholder=""  type="text"  label="Plan Name"  styles='\{"label":{"color":"#FFFFFF","fontSize":"12px"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1" class="" data-rindex={rindex} style="">
+    <vlocity_ins-action data-style-id="state0element0block_element1_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1632875551569","type":"Flyout","displayName":"METRO PLUS GOLD","vlocityIcon":"","openUrlIn":"Current Window","flyoutType":"childCard","openFlyoutIn":"Modal","cardName":"mhp_bp_memberPlanDetailsFlyout","flyoutLwc":"mhp_bp_memberPlanDetailsFlyout","cardNode":""}'  is-tracking-disabled="true"  display-as-button="false"  styles='\{"label":{"textAlign":"left","fontSize":"16px","textDecoration":"#FFFFFF"}}'  icon-color="#FFFFFF"  hide-action-icon="false"  theme="slds"><div slot="flyout">  <c-cf-mhp_bp_member-plan-details-flyout data-style-id="state0element0block_element1_child"  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  parent-attribute='\{}'   ></c-cf-mhp_bp_member-plan-details-flyout></div></vlocity_ins-action>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="" data-rindex={rindex} style="">
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds" ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="" data-rindex={rindex} style=""><vlocity_ins-output-field data-style-id="state0element1block_element0_child"     card={card}  record={record}  placeholder="--"  type="date"  label="Effective Date"  format="M/D/YYYY"  field-name="efectiveDate"  styles='\{"label":{"color":"#FFFFFF","fontSize":"12px"},"value":{"color":"#FFFFFF","fontSize":"16px"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="" data-rindex={rindex} style="">
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds" ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="" data-rindex={rindex} style=""><vlocity_ins-output-field data-style-id="state0element2block_element0_child"     card={card}  record={record}  placeholder="--"  type="currency"  label="Monthly Premium"  field-name="monthlyPremium"  locale="en-US"  currency="USD"  styles='\{"label":{"color":"#FFFFFF","fontSize":"12px"},"value":{"color":"#FFFFFF","fontSize":"16px"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

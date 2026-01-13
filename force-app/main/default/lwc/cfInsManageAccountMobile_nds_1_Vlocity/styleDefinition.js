@@ -1,0 +1,3 @@
+let styleDefinition =
+      {"state0element0":[{"conditions":"default","styleObject":{"class":"nds-col   nds-communities-menu-mobile  nds-large-size_12-of-12 nds-medium-size_12-of-12 nds-small-size_12-of-12 nds-size_12-of-12  ","style":"             ","styleProperties":{"iconColor":"#3E3E3C","iconSize":"xx-small","styles":{"label":{"fontSize":"16px"}}}}},{"conditions":"default","styleObject":{"class":"nds-col   nds-communities-menu-mobile  nds-large-size_12-of-12 nds-medium-size_12-of-12 nds-small-size_12-of-12 nds-size_12-of-12  ","style":"             ","styleProperties":{"iconColor":"#3E3E3C","iconSize":"xx-small","styles":{"label":{"fontSize":"16px"}}}}}]};
+  export default styleDefinition

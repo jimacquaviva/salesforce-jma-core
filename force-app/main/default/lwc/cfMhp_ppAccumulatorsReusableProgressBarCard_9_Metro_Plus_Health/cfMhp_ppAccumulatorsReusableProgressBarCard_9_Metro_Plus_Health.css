@@ -1,0 +1,9 @@
+.cardBorderClass{
+    border: 1px solid #DDDBDA;
+    box-sizing: border-box;
+    border-radius: 4px;
+}
+
+.coveragePeriodProgressBar .slds-progress-bar__value{
+    background: #0C2172 !important;
+}

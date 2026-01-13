@@ -1,0 +1,15 @@
+.AllClaimsTable .vloc-ins-table-head-cell{
+    color: #514F4D;
+    background-color: #FAFAF9;
+    border-bottom: solid 1px #DDDBDA;
+    border-top: solid 1px #DDDBDA;
+}
+
+.tableRowCell a {
+    color: #760F82;
+    font-weight: bold;
+}
+
+.AllClaimsTable .dataTableCell .tableRowCell span{
+    color: #000;
+}

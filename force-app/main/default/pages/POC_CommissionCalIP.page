@@ -1,0 +1,4 @@
+<apex:page standardController="ProducerPerformance__c" extensions="POC_CommissionCalIP" action="{!ComissionCalIP}">
+
+
+</apex:page>

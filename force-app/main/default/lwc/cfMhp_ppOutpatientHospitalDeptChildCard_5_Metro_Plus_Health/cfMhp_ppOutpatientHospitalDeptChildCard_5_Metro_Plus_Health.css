@@ -1,0 +1,5 @@
+.cardBorderClass{
+    border: 1px solid #DDDBDA;
+    box-sizing: border-box;
+    border-radius: 4px;
+}

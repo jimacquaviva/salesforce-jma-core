@@ -1,0 +1,58 @@
+.resultsTableWrapper .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    font-size: 14px;
+}
+
+.resultsTableWrapper .vloc-ins-table-row-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #000000;
+    font-size: 14px;
+}
+
+.serviceCodeTable div[vlocity_ins-inscustomhandlertable_inscustomhandlertable]{
+    align-items: flex-end;
+}
+
+.serviceCodeTable .slds-listbox__option-text_entity[vlocity_ins-combobox_combobox_slds]{
+    margin-bottom: 0 !important;
+}
+
+.serviceCodeTable label{
+    color: #000000;
+    font-size: 14px;
+}
+
+.serviceCodeTable button.vlocity-btn.slds-button.slds-button_outline-brand{
+    color: #760F82;
+    border: 1px solid #760F82;
+    font-weight: bold;
+    font-size: 14px;
+    border-radius: 4px;
+}
+
+.serviceCodeTable .slds-tooltip_container button{
+    color: #514F4D;
+    border: none;
+    font-weight: normal;
+}
+
+
+.serviceCodeTable .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    background-color: #FAFAF9;
+    border-bottom: solid 1px #DDDBDA;
+    border-top: solid 1px #DDDBDA;
+}
+
+.tableRowCell a {
+    color: #760F82;
+    font-weight: bold;
+}
+
+.serviceCodeTable .dataTableCell .tableRowCell span{
+    color: #000;
+}
+
+.resultsTableWrapper  .slds-grid .slds-form-element__label{
+    color: #000000; 
+    font-size: 14px;
+}

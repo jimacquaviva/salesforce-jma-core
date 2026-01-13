@@ -1,0 +1,6 @@
+<template>
+    <lightning-button if:false={disableButton} variant="success" label="VERIFICATION PASSED" title="VERIFICATION PASSED" onclick={passButtonClicked} class="slds-m-left_x-small"></lightning-button>
+        <lightning-button if:true={disableButton} variant="success" label="VERIFICATION PASSED" title="VERIFICATION PASSED" disabled onclick={passButtonClicked} class="slds-m-left_x-small"></lightning-button>
+        <lightning-button variant="destructive" label="VERIFICATION FAILED" title="VERIFICATION FAILED" onclick={navigateToAccountRecordPage} class="slds-m-left_x-small"></lightning-button>
+
+    </template>

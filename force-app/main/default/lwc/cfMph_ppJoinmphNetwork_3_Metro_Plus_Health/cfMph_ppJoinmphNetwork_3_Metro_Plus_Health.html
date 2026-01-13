@@ -1,0 +1,131 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:false={cardLoaded} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: white; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-m-top_xx-large " style="      
+         border: none;">
+          <div data-style-id="state0element0" class="slds-col   buttonWrapper slds-size_12-of-12  " data-rindex={rindex} style="background-color:#0C2172;      
+         " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-p-top_x-large slds-p-bottom_x-large slds-p-left_medium  slds-size_8-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col  slds-text-align_left slds-p-left_x-large  slds-size_10-of-12  " data-rindex={rindex} style="      
+        color:#FFFFFF; font-size: 24px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#ffffff;%22%3EInterested%20in%20joining%20MetroPlusHealth&rsquo;s%20Network%20of%20Providers?%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element1" class="slds-col  slds-text-align_left slds-p-left_x-large slds-p-top_medium  slds-size_10-of-12  " data-rindex={rindex} style="      
+        color:#FFFFFF; font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#ffffff;%22%3EFill%20out%20the%20Provider%20Interest%20Form%20by%20clicking%20the%20start%20button.%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element1" class="slds-col    slds-size_4-of-12  " data-rindex={rindex} style="      
+     height:30px;    " >
+    <vlocity_ins-block data-style-id="state0element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element1block_element0" class="slds-col  slds-text-align_center   slds-size_7-of-12  " data-rindex={rindex} style="background-color:#F40362;      
+    border-radius:4px;     position: relative; top: 50%" ><vlocity_ins-action data-style-id="state0element0block_element1block_element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1640171978480","type":"Custom","displayName":"Start","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"JoinOurNetwork__c"}}'  hide-action-icon="true"  display-as-button="true"  styles='\{"label":{"color":"#FFFFFF","textAlign":"center","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-m-top_x-large buttonWrapper slds-size_12-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;     border-top: #000000 2px solid;border-right: #000000 2px solid;border-bottom: #000000 2px solid;border-left: #000000 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col   slds-p-top_x-large slds-p-bottom_x-large slds-p-left_medium  slds-size_8-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0block_element0" class="slds-col  slds-text-align_left slds-p-left_x-large  slds-size_10-of-12  " data-rindex={rindex} style="      
+        color:#FFFFFF; font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element1block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EAlready%20completed%20your%20Interest%20Form?%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1block_element1" class="slds-col    slds-size_4-of-12  " data-rindex={rindex} style="      
+     height:30px;    " >
+    <vlocity_ins-block data-style-id="state0element1block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element1block_element0" class="slds-col  slds-text-align_center slds-border_top slds-border_right slds-border_bottom slds-border_left  slds-size_7-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;     border-top: #F40362 2px solid;border-right: #F40362 2px solid;border-bottom: #F40362 2px solid;border-left: #F40362 2px solid; 
+    border-radius:4px;     position: relative; top: 50%" ><vlocity_ins-action data-style-id="state0element1block_element1block_element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1640172812430","type":"Custom","displayName":"Check Status","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"JoinOurNetwork__c"}}'  hide-action-icon="true"  display-as-button="true"  styles='\{"label":{"color":"#F40362","textAlign":"center","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-m-top_xx-large " style="      
+         border: none;">
+          <div data-style-id="state0element0" class="slds-col   buttonWrapper slds-size_12-of-12  " data-rindex={rindex} style="background-color:#0C2172;      
+         " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-p-top_x-large slds-p-bottom_x-large slds-p-left_medium  slds-size_8-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col  slds-text-align_left slds-p-left_x-large  slds-size_10-of-12  " data-rindex={rindex} style="      
+        color:#FFFFFF; font-size: 24px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#ffffff;%22%3EInterested%20in%20joining%20MetroPlusHealth&rsquo;s%20Network%20of%20Providers?%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element1" class="slds-col  slds-text-align_left slds-p-left_x-large slds-p-top_medium  slds-size_10-of-12  " data-rindex={rindex} style="      
+        color:#FFFFFF; font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#ffffff;%22%3EFill%20out%20the%20Provider%20Interest%20Form%20by%20clicking%20the%20start%20button.%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element1" class="slds-col    slds-size_4-of-12  " data-rindex={rindex} style="      
+     height:30px;    " >
+    <vlocity_ins-block data-style-id="state0element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element1block_element0" class="slds-col  slds-text-align_center   slds-size_7-of-12  " data-rindex={rindex} style="background-color:#F40362;      
+    border-radius:4px;     position: relative; top: 50%" ><vlocity_ins-action data-style-id="state0element0block_element1block_element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1640171978480","type":"Custom","displayName":"Start","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"JoinOurNetwork__c"}}'  hide-action-icon="true"  display-as-button="true"  styles='\{"label":{"color":"#FFFFFF","textAlign":"center","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-m-top_x-large buttonWrapper slds-size_12-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;     border-top: #000000 2px solid;border-right: #000000 2px solid;border-bottom: #000000 2px solid;border-left: #000000 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col   slds-p-top_x-large slds-p-bottom_x-large slds-p-left_medium  slds-size_8-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0block_element0" class="slds-col  slds-text-align_left slds-p-left_x-large  slds-size_10-of-12  " data-rindex={rindex} style="      
+        color:#FFFFFF; font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element1block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EAlready%20completed%20your%20Interest%20Form?%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1block_element1" class="slds-col    slds-size_4-of-12  " data-rindex={rindex} style="      
+     height:30px;    " >
+    <vlocity_ins-block data-style-id="state0element1block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element1block_element0" class="slds-col  slds-text-align_center slds-border_top slds-border_right slds-border_bottom slds-border_left  slds-size_7-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;     border-top: #F40362 2px solid;border-right: #F40362 2px solid;border-bottom: #F40362 2px solid;border-left: #F40362 2px solid; 
+    border-radius:4px;     position: relative; top: 50%" ><vlocity_ins-action data-style-id="state0element1block_element1block_element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1640172812430","type":"Custom","displayName":"Check Status","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"JoinOurNetwork__c"}}'  hide-action-icon="true"  display-as-button="true"  styles='\{"label":{"color":"#F40362","textAlign":"center","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

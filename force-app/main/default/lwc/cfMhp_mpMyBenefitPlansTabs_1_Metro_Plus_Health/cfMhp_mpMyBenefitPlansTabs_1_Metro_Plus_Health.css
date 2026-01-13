@@ -1,0 +1,23 @@
+.statusInd .slds-is-current a{
+    color: #fff !important;
+}
+
+.statusInd .slds-is-incomplete:hover a{
+    color: #fff !important;
+}
+
+.statusInd .slds-is-incomplete:hover a{
+    color: #fff !important;
+}
+
+.statusInd .slds-is-complete .slds-path__link:hover{
+    cursor: auto;
+}
+
+.parentBlockWrapper div[c-cfmhp_pppatientdetailstabs_cfmhp_pppatientdetailstabs].slds-grid.slds-wrap{
+    justify-content: flex-end;
+}
+
+.buttonAlignmentWrapper .slds-grid{
+    justify-content: flex-end;
+}

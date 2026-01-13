@@ -1,0 +1,8 @@
+<template>
+	<template if:true={showSearchButton}>
+		<button class="slds-button slds-button_brand" onclick={handleNext}>Search</button>
+	</template>
+	<template if:false={showSearchButton}>
+		<button class="slds-button slds-button_brand" onclick={handleNext}>Submit</button>
+	</template>
+</template>

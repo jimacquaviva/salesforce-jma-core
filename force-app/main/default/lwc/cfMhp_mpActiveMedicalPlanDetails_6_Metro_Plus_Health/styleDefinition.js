@@ -1,0 +1,3 @@
+let styleDefinition =
+      {"state0element0":[{"conditions":"default","styleObject":{"class":"slds-col  condition-element slds-p-top_medium slds-p-bottom_medium highlightsPannelValue slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  ","style":"background-color:#760f82;      \n    border-radius:4px;    color:#FFFFFF; ","styleProperties":{}}}]};
+  export default styleDefinition

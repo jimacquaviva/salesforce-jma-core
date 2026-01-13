@@ -1,0 +1,3 @@
+.viewProvidersWrapper slot[vlocity_ins-block_block_slds] .slds-grid.slds-wrap{
+    justify-content: space-between;
+}

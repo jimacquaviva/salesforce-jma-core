@@ -1,0 +1,17 @@
+/* .homeFourSmallCards{
+    width: 20%;
+} */
+
+.homeFourSmallCardsInnerBox {
+    min-height: 275px !important;
+    justify-content: space-between;
+    flex-direction: column;
+    border: solid 1px #DDDBDA;
+    
+}
+@media screen and (max-width: 1200px) {
+    .homeFourSmallCardsInnerBox{
+        min-height: 320px !important;
+    }
+   
+}

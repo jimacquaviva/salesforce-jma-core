@@ -1,0 +1,27 @@
+<template>
+    <div class="slds-grid slds-m-around_medium slds-grid_align-center">
+        <div class="slds-col">
+            <div class="slds-button-group paginationButtonWrapper slds-text-heading_x-small" role="group">
+                 <lightning-button class="paginationButton slds-p-horizontal_x-small"
+                     disabled={isPrev} onclick={goToPage}
+                                icon-name="utility:chevronleft"
+                                data-index="prev"
+                                theme={theme}
+                                name="prev">
+                            </lightning-button>  
+                <template for:each={pageNumbers} for:item="page">
+                    <lightning-button key={page.index}  class={page.className} data-index={page.index} label={page.index}  onclick={goToPage}> 
+                     
+                    </lightning-button>
+                </template>
+                 <lightning-button class="paginationButton slds-p-horizontal_x-small"
+                    disabled={isNext} onclick={goToPage}
+                                icon-name="utility:chevronright"
+                                icon-position="right"
+                                data-index="next"
+                                theme={theme}
+                                name="next"></lightning-button>
+            </div>
+        </div>
+    </div>
+</template>

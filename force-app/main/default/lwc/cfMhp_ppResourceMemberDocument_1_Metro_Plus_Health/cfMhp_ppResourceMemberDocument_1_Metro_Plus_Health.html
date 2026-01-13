@@ -1,0 +1,52 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div if:false={cardLoaded} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: white; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap " style="     : #ccc 1px solid; 
+         ">
+          <div data-style-id="state0element0" class="" data-rindex={rindex} style=""><c-cf-mhp_pp-resource-member-document-container data-style-id="state0element0_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node="\{record.ResourcesMemberDocuments}"  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  theme="slds"  onupdateparent={updateParentData}></c-cf-mhp_pp-resource-member-document-container>
+    </div><div data-style-id="state0element1" class="" data-rindex={rindex} style=""><vlocity_ins-action data-style-id="state0element1_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1637052343120","type":"cardAction","displayName":"View More","vlocityIcon":"utility-chevrondown","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"updatedatasource","message":"{\"type\":\"IntegrationProcedures\",\"value\":{\"dsDelay\":0,\"ipMethod\":\"mhp_IP_getResourcesMemberDocuments\",\"vlocityAsync\":false,\"inputMap\":{\"addLimit\":\"10\",\"defaultLimit\":\"{defaultLimit}\"},\"resultVar\":\"\"},\"orderBy\":{\"name\":\"\",\"isReverse\":false},\"contextVariables\":[{\"name\":\"defaultLimit\",\"val\":\"10\",\"id\":4}]}"}'  styles='\{"label":{"color":"#248ABB"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"showMore","operator":"==","value":"true","type":"custom"}]}'  theme="slds" onselectcards={updateSelectedCards} onsetvalue={updateAction}></vlocity_ins-action>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap " style="     : #ccc 1px solid; 
+         ">
+          <div data-style-id="state0element0" class="" data-rindex={rindex} style=""><c-cf-mhp_pp-resource-member-document-container data-style-id="state0element0_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node="\{record.ResourcesMemberDocuments}"  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  theme="slds"  onupdateparent={updateParentData}></c-cf-mhp_pp-resource-member-document-container>
+    </div><div data-style-id="state0element1" class="" data-rindex={rindex} style=""><vlocity_ins-action data-style-id="state0element1_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1637052343120","type":"cardAction","displayName":"View More","vlocityIcon":"utility-chevrondown","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"updatedatasource","message":"{\"type\":\"IntegrationProcedures\",\"value\":{\"dsDelay\":0,\"ipMethod\":\"mhp_IP_getResourcesMemberDocuments\",\"vlocityAsync\":false,\"inputMap\":{\"addLimit\":\"10\",\"defaultLimit\":\"{defaultLimit}\"},\"resultVar\":\"\"},\"orderBy\":{\"name\":\"\",\"isReverse\":false},\"contextVariables\":[{\"name\":\"defaultLimit\",\"val\":\"10\",\"id\":4}]}"}'  styles='\{"label":{"color":"#248ABB"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-0","field":"showMore","operator":"==","value":"true","type":"custom"}]}'  theme="slds" onselectcards={updateSelectedCards} onsetvalue={updateAction}></vlocity_ins-action>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

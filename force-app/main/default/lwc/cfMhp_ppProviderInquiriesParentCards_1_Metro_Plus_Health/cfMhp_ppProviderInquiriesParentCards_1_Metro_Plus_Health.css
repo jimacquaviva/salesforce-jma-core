@@ -1,0 +1,12 @@
+/*.InquirysmallTabsCounter{
+    border-right: solid 1px #DDDBDA;
+    border-top: solid 1px #DDDBDA;
+    border-left: solid 1px #DDDBDA;
+} 
+
+@media only screen and (max-width: 1200px) {
+    .InquirysmallTabsCounter{
+        padding-left: 30px;
+        padding-right: 30px;
+    }
+}*/

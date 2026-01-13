@@ -1,0 +1,99 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-around_x-small slds-m-bottom_x-small " style="      
+         min-height:200px;">
+          <div data-style-id="state0element0" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_medium  slds-size_12-of-12  condition-element" data-rindex={rindex} style="background-color:#FFFFFF;     border-top: #DDDBDA 1pxpx solid;border-right: #DDDBDA 1pxpx solid;border-bottom: #DDDBDA 1pxpx solid;border-left: #DDDBDA 1pxpx solid; 
+    border-radius:4px;     box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}' >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}'  data-preload-conditional-element="false"  theme="slds" if:true={record._flex.state0element0_child} ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}' >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  card={card}  record={record}  label="Member Care Plan"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#3E3E3C","fontFamily":"&#39;Arial&#39;","fontSize":"16px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col  wrapperTable slds-size_12-of-12 " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-ins-data-table-wrapper" property='\{"ipInputMap":"{\"recordId\": \"recordIdValue\"}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-ins-data-table-wrapper   ip-remote-class="IntegrationProcedureService"  ip-remote-method="mhp_IP_getCarePlansForMemberInquiries"  record-id="0012g00000gSHOgAAO"  data-preload-conditional-element="true" ></c-ins-data-table-wrapper></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state><vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="1" data-rindex={rindex} class="cf-vlocity-state-1 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-around_x-small slds-m-bottom_x-small CarePlanBlock" style="      
+         min-height:200px;">
+          <div data-style-id="state1element0" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_medium  slds-size_12-of-12  condition-element" data-rindex={rindex} style="     border-top: #cccccc 0.5px solid;border-right: #cccccc 0.5px solid;border-bottom: #cccccc 0.5px solid;border-left: #cccccc 0.5px solid; 
+    border-radius:1px;     "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}' >
+    <vlocity_ins-block data-style-id="state1element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state1element0block_element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state1element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%20class=%22slds-text-align_center%22%3E%3Cspan%20style=%22font-size:%2012pt;%20color:%20#000000;%22%3ENO%20RECORDS%20TO%20DISPLAY%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-around_x-small slds-m-bottom_x-small " style="      
+         min-height:200px;">
+          <div data-style-id="state0element0" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_medium  slds-size_12-of-12  condition-element" data-rindex={rindex} style="background-color:#FFFFFF;     border-top: #DDDBDA 1pxpx solid;border-right: #DDDBDA 1pxpx solid;border-bottom: #DDDBDA 1pxpx solid;border-left: #DDDBDA 1pxpx solid; 
+    border-radius:4px;     box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}' >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}'  data-preload-conditional-element="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}' >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  card={card}  record={record}  label="Member Care Plan"  collapsible="true"  collapsed-by-default="false"  styles='\{"label":{"color":"#3E3E3C","fontFamily":"&#39;Arial&#39;","fontSize":"16px"}}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col  wrapperTable slds-size_12-of-12 " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-ins-data-table-wrapper" property='\{"ipInputMap":"{\"recordId\": \"recordIdValue\"}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-ins-data-table-wrapper   ip-remote-class="IntegrationProcedureService"  ip-remote-method="mhp_IP_getCarePlansForMemberInquiries"  record-id="0012g00000gSHOgAAO"  data-preload-conditional-element="true" ></c-ins-data-table-wrapper></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state><vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="1" data-rindex={rindex} class="cf-vlocity-state-1 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-around_x-small slds-m-bottom_x-small CarePlanBlock" style="      
+         min-height:200px;">
+          <div data-style-id="state1element0" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_medium  slds-size_12-of-12  condition-element" data-rindex={rindex} style="     border-top: #cccccc 0.5px solid;border-right: #cccccc 0.5px solid;border-bottom: #cccccc 0.5px solid;border-left: #cccccc 0.5px solid; 
+    border-radius:1px;     "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}' >
+    <vlocity_ins-block data-style-id="state1element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state1element0block_element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state1element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%20class=%22slds-text-align_center%22%3E%3Cspan%20style=%22font-size:%2012pt;%20color:%20#000000;%22%3ENO%20RECORDS%20TO%20DISPLAY%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

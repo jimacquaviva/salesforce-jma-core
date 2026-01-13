@@ -1,0 +1,31 @@
+.wrapperTable .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    background: #FAFAF9;
+    font-weight: bold;
+    border-bottom: solid 1px #DDDBDA;
+    border-top: solid 1px #DDDBDA;
+    overflow: inherit;
+}
+
+.wrapperTable .tableRowCell a{
+    color: #0C2172 !important;
+    font-size: 14px;
+    /* color: #0070D2; */
+}
+
+.wrapperTable .tableRowCell{
+    color: #000000;
+}
+.wrapperTable span{
+    overflow: inherit;
+}
+
+.wrapperTable span> .sorted-icon.sort-direction,
+.wrapperTable span> .hover-icon{
+    position: absolute !important;
+    top: 8px !important;
+}
+
+.wrapperTable .vloc-ins-table-body{
+    white-space: nowrap;
+}

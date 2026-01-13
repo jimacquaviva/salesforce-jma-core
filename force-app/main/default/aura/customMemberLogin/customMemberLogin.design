@@ -1,0 +1,5 @@
+<design:component >
+  <design:attribute name="headerColor" label="Header Color" />
+  <design:attribute name="footerColor" label="Footer Color" />
+  <design:attribute name="cardMinimumWidth" label="Card Minimum Width" />
+</design:component>

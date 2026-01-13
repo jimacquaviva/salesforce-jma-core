@@ -1,0 +1,19 @@
+.statusInd .slds-is-current a{
+    color: #fff !important;
+}
+
+.statusInd .slds-is-incomplete:hover a{
+    color: #fff !important;
+}
+
+.statusInd .slds-is-incomplete:hover a{
+    color: #fff !important;
+}
+
+.statusInd .slds-is-complete .slds-path__link:hover{
+    cursor: auto;
+}
+
+.slds-path__nav .slds-is-current .slds-path__link{
+    color: #fff !important;
+}

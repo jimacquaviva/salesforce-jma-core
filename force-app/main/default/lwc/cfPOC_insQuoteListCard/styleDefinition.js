@@ -1,0 +1,3 @@
+let styleDefinition =
+      {"state0element0":[{"conditions":"default","styleObject":{"class":"nds-col   nds-card nds-p-around_medium  nds-size_12-of-12  ","style":"             box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.10);","styleProperties":{}}},{"conditions":"default","styleObject":{"class":"nds-col   nds-card nds-p-around_medium  nds-size_12-of-12  ","style":"             box-shadow: 0 2px 2px 0 rgba(0, 0, 0, 0.10);","styleProperties":{}}}]};
+  export default styleDefinition

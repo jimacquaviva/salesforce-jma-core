@@ -1,0 +1,27 @@
+.carePlanTableWrapper [data-field-name="Program"] p{
+    font-weight: bold;
+    color: #0C2172 !important;
+    font-size: 14px;
+}
+
+.carePlanTableWrapper [data-field-name="ViewPDF"] p{
+    color: #0C2172 !important;
+    font-size: 14px;
+}
+
+.carePlansCardBorder{
+    border: 0.5px solid #DDDBDA;
+    box-sizing: border-box;
+    border-radius: 1px; 
+}
+
+.carePlanTableWrapper .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    font-size: 14px;
+    background: #FAFAF9;
+}
+
+.tableRowCell{
+    color: #000000;
+    font-size: 14px;
+}

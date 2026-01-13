@@ -1,0 +1,81 @@
+.PreferenceTabBlock [aria-label="Most Recent Care Plan"]>.slds-button, .PreferenceTabBlock [aria-label="Other Care Plans"]>.slds-button{
+background-color: #F3F2F2;
+    border: 1px solid var(--mhp-brand-active, #F3F2F2);
+    width: 100%;
+    color: #3E3E3C;
+    font-size: 16px;
+    border-radius: 4px;
+}
+
+
+.PreferenceTabBlock [aria-label="Most Recent Care Plan"]>.slds-button:focus, .PreferenceTabBlock [aria-label="Other Care Plans"]>.slds-button:focus{
+    -webkit-box-shadow: none;
+    -moz-box-shadow: none;
+    box-shadow: none;
+}
+
+.PreferenceTabBlock [aria-label="Most Recent Care Plan"]>.slds-button,
+ .PreferenceTabBlock [aria-label="Other Care Plans"]>.slds-button{
+  padding-bottom: 5px;
+}
+
+.PreferenceTabBlock [aria-label="Most Recent Care Plan"]>.slds-button>span,
+ .PreferenceTabBlock [aria-label="Other Care Plans"]>.slds-buttonu>span{
+  display:flex;
+  align-items: center;
+}
+
+.PreferenceTabBlock .block-container .block-header > button > span .blockLabel[vlocity_ins-block_block_slds] {
+  vertical-align: 0px;
+}
+
+.PreferenceTabContainer .block-container .block-header>button>span .blockLabel {
+color: #3E3E3C;
+}
+
+.CarePlanBlock .blockSlot[vlocity_ins-block_block_slds] {
+  width: 100%;
+  padding: 0px;
+}
+
+/* For LWC datatable */
+.vloc-ins-table-head .vloc-ins-table-head-cell {
+		border-top: solid 1px #DDDBDA;
+       border-bottom: solid 1px #DDDBDA;
+       font-size: 13px;
+}
+
+.slds-is-relative .slds-table_header-fixed{
+    border-top: 0;
+    border-bottom: 0;
+}
+
+/* spacing in the table */
+[data-style-id="state0element0block_element2block_element0block_element0"]>vlocity_ins-custom-lwc-wrapper>slot vlocity_ins-ins-custom-handler-table div.slds-grid.slds-wrap.slds-grid_vertical-align-center.slds-m-bottom_large{
+    margin-bottom: 16px;
+}
+
+.vloc-ins-table-row-cell:last-child a{
+	color:#0C2172;
+    font-size: 13px;
+}
+
+.vloc-ins-table-row-cell span, .vloc-ins-table-row-cell:first-child a{
+	color:#000000;
+    font-size: 13px;
+}
+
+/* spacing on top of datatable */
+[data-style-id="state0element0block_element2block_element0block_element0"]>vlocity_ins-custom-lwc-wrapper>slot .slds-grid.slds-wrap.slds-grid_vertical-align-center.slds-m-bottom_large{
+    margin-bottom: 16px;
+}
+
+/* remove scrolling on datatable */
+vlocity_ins-custom-lwc-wrapper>slot .slds-is-relative.slds-scrollable{
+    min-height: 70px;
+}
+
+/* avoid trimming of table contents like program */
+.vloc-ins-table-head .vloc-ins-table-head-cell a span{
+    overflow: inherit;
+}

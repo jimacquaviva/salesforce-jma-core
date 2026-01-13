@@ -1,0 +1,110 @@
+<template>
+    <lightning-card>
+        <div class="field-set-view-edit slds-m-around--small">
+            <div slot="title" class="slds-text-heading_small slds-m-horizontal--medium slds-m-bottom--small">
+                <b>{title}</b>
+            </div>
+
+            <template if:true={hasComponentError}>
+                <div class="slds-text-body_regular slds-text-color_error slds-m-horizontal--medium">{componentErrorMessage}</div>
+            </template>
+
+            <template if:false={hasComponentError}>
+                <template if:false={inEdit}>
+                    <template for:each={tables} for:item="table">
+                        <template if:true={showLabels}>
+                            <div class="slds-text-title slds-text-title_bold slds-m-horizontal--medium slds-m-bottom--xxx-small slds-p-top--small"
+                                 key={table.recordId}>{table.objectLabel}
+                            </div>
+                        </template>
+                        <lightning-record-view-form
+                                object-api-name={table.objectApiName}
+                                record-id={table.recordId}
+                                key={table.recordId}>
+                            <div class="slds-grid slds-wrap slds-gutters" key={table.recordId}>
+                                <template for:each={table.fieldItems} for:item="field">
+                                    <div class={tableColumnClass} key={field.fieldApiName}>
+                                        <div class="slds-grid form-element_view" ondblclick={handleEdit}>
+                                            <div class="slds-col slds-has-flexi-truncate">
+                                                <lightning-output-field key={field.fieldApiName}
+                                                                        field-name={field.fieldApiName}></lightning-output-field>
+                                            </div>
+                                            <template if:false={isReadOnly}>
+                                                <div class="slds-col slds-no-flex slds-align-bottom slds-p-bottom--small">
+                                                    <lightning-button-icon icon-name="utility:edit"
+                                                                           alternative-text="Edit"
+                                                                           size="medium" variant="bare"
+                                                                           onclick={handleEdit}>
+                                                    </lightning-button-icon>
+                                                </div>
+                                            </template>
+                                        </div>
+                                        <hr class="slds-p-around_none slds-m-vertical_none slds-m-horizontal--small">
+                                    </div>
+                                </template>
+                            </div>
+                        </lightning-record-view-form>
+                    </template>
+                </template>
+
+                <template if:true={inEdit}>
+                    <template if:true={hasEditError}>
+                        <div class="slds-grid slds-m-around--medium slds-p-around--x-small error-container">
+                            <div class="slds-col slds-no-flex">
+                                <lightning-icon icon-name="utility:error" alternative-text="Error" size="small" variant="inverse"></lightning-icon>
+                            </div>
+                            <div class="slds-col slds-has-flexi-truncate">
+                                <div class="slds-text-body_regular slds-text-color_inverse slds-m-left--medium slds-p-top--xx-small">{editErrorMessage}</div>
+                            </div>
+                        </div>
+                    </template>
+
+                    <div class="slds-m-horizontal--small">
+                        <template for:each={tables} for:item="table">
+                            <template if:true={showLabels}>
+                                <div class="slds-text-title slds-text-title_bold slds-m-horizontal--xx-small slds-m-bottom--xxx-small slds-p-top--small"
+                                     key={table.recordId}>{table.objectLabel}
+                                </div>
+                            </template>
+                            <lightning-record-edit-form
+                                    object-api-name={table.objectApiName}
+                                    record-id={table.recordId}
+                                    record-type-id={table.recordTypeId}
+                                    onsuccess={handleSuccess}
+                                    onerror={handleError}
+                                    key={table.recordId}>
+                                <div class="slds-grid slds-wrap slds-gutters_large" key={table.recordId}>
+                                    <template for:each={table.fieldItems} for:item="field">
+                                        <div class={tableColumnClass} key={field.fieldApiName}>
+                                            <lightning-input-field key={field.fieldApiName}
+                                                                   field-name={field.fieldApiName}></lightning-input-field>
+                                        </div>
+                                    </template>
+                                </div>
+                            </lightning-record-edit-form>
+                        </template>
+                        <lightning-button-group class="slds-m-top_small slds-align_absolute-center">
+                            <lightning-button
+                                    type="button"
+                                    name="cancel"
+                                    label="Cancel"
+                                    onclick={handleReset}>
+                            </lightning-button>
+                            <lightning-button
+                                    variant="brand"
+                                    type="submit"
+                                    name="save"
+                                    label="Save"
+                                    onclick={handleSave}>
+                            </lightning-button>
+                        </lightning-button-group>
+                    </div>
+                </template>
+
+                <template if:true={saving}>
+                    <lightning-spinner alternative-text="Saving" size="medium" variant="brand"></lightning-spinner>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,95 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:false={cardLoaded} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: white; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-m-top_xx-large " style="      
+         border: none;">
+          <div data-style-id="state0element0" class="slds-col   slds-text-align_center buttonWrapper slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="background-color:#248ABB;      
+     height:264px;    " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-p-top_x-large slds-p-bottom_x-large slds-p-left_medium  slds-size_6-of-12  " data-rindex={rindex} style="background-color:#248ABB;      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col  slds-text-align_left slds-p-left_x-large  slds-size_10-of-12  " data-rindex={rindex} style="      
+        color:#FFFFFF; font-size: 24px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#ffffff;%22%3EInterested%20in%20joining%3C/span%3E%3C/strong%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#ffffff;%22%3E%20%3C/span%3E%3C/strong%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#ffffff;%22%3EMetroPlusHealth&rsquo;s%3C/span%3E%3C/strong%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#ffffff;%22%3E%20%3C/span%3E%3C/strong%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#ffffff;%22%3EBroker%20Network%20?%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element1" class="slds-col  slds-text-align_left slds-p-left_x-large slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#FFFFFF; font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EFill%20out%20Broker%20Interest%20Form%20by%20clicking%20the%20start%20button%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element1" class="slds-col    slds-size_6-of-12  " data-rindex={rindex} style="      
+     height:30px;    " >
+    <vlocity_ins-block data-style-id="state0element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element1block_element0" class="slds-col  slds-text-align_center  slds-p-top_xxx-small slds-p-top_x-small slds-p-bottom_xxx-small  slds-size_12-of-12  " data-rindex={rindex} style="background-color:#760F82;      
+    border-radius:4px; height: 48px;    position: relative; top: 50%; font-weight: bold;
+width: 243px; margin-left: 135px;margin-top: 30px;" ><vlocity_ins-action data-style-id="state0element0block_element1block_element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1641899115059","type":"Custom","displayName":"Start","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"JoinOurNetwork__c"}}'  hide-action-icon="true"  display-as-button="true"  styles='\{"label":{"color":"#FFFFFF","textAlign":"center","fontSize":" 18px"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-m-top_xx-large " style="      
+         border: none;">
+          <div data-style-id="state0element0" class="slds-col   slds-text-align_center buttonWrapper slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="background-color:#248ABB;      
+     height:264px;    " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-p-top_x-large slds-p-bottom_x-large slds-p-left_medium  slds-size_6-of-12  " data-rindex={rindex} style="background-color:#248ABB;      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col  slds-text-align_left slds-p-left_x-large  slds-size_10-of-12  " data-rindex={rindex} style="      
+        color:#FFFFFF; font-size: 24px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#ffffff;%22%3EInterested%20in%20joining%3C/span%3E%3C/strong%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#ffffff;%22%3E%20%3C/span%3E%3C/strong%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#ffffff;%22%3EMetroPlusHealth&rsquo;s%3C/span%3E%3C/strong%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#ffffff;%22%3E%20%3C/span%3E%3C/strong%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#ffffff;%22%3EBroker%20Network%20?%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element1" class="slds-col  slds-text-align_left slds-p-left_x-large slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#FFFFFF; font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EFill%20out%20Broker%20Interest%20Form%20by%20clicking%20the%20start%20button%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element1" class="slds-col    slds-size_6-of-12  " data-rindex={rindex} style="      
+     height:30px;    " >
+    <vlocity_ins-block data-style-id="state0element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element1block_element0" class="slds-col  slds-text-align_center  slds-p-top_xxx-small slds-p-top_x-small slds-p-bottom_xxx-small  slds-size_12-of-12  " data-rindex={rindex} style="background-color:#760F82;      
+    border-radius:4px; height: 48px;    position: relative; top: 50%; font-weight: bold;
+width: 243px; margin-left: 135px;margin-top: 30px;" ><vlocity_ins-action data-style-id="state0element0block_element1block_element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1641899115059","type":"Custom","displayName":"Start","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"JoinOurNetwork__c"}}'  hide-action-icon="true"  display-as-button="true"  styles='\{"label":{"color":"#FFFFFF","textAlign":"center","fontSize":" 18px"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

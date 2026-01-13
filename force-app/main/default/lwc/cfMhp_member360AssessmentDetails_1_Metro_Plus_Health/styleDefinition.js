@@ -1,0 +1,3 @@
+let styleDefinition =
+      {"state0element5":[{"conditions":"default","styleObject":{"class":"slds-col  condition-element slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_x-small slds-m-bottom_small  slds-size_12-of-12  ","style":"     border-top: #DDDBDA 2px solid;border-right: #DDDBDA 2px solid;border-bottom: #DDDBDA 2px solid;border-left: #DDDBDA 2px solid; \n    border-radius:4px;     ","styleProperties":{"styles":{"label":{"color":"#0C2172","fontSize":"18px"}}}}}]};
+  export default styleDefinition

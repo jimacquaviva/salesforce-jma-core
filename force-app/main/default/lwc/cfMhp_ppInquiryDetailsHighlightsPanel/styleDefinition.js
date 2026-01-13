@@ -1,0 +1,3 @@
+let styleDefinition =
+      {"state0element0block_element1":[{"conditions":"default","styleObject":{"class":"slds-col  condition-element slds-text-align_left slds-p-top_xx-small InquiryValue slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_4-of-12  ","style":"      \n         \n","styleProperties":{"styles":{"value":{"color":"#000000","textDecoration":"","fontSize":"16px"},"label":{"color":"#3E3E3C","fontSize":"14px"}}}}}]};
+  export default styleDefinition

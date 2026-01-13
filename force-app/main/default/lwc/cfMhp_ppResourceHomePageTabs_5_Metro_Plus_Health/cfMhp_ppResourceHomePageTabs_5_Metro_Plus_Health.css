@@ -1,0 +1,19 @@
+.authorizationWrapper article{
+    border: none;
+}
+
+div[c-mhpppauthorizationtabenglish_mhpppauthorizationtabenglish]{
+    border: none !important;
+}
+
+@media only screen and (max-width: 1110px) {
+    .resourcesTabsButton{
+        width: auto !important;
+        padding-left: 6px;
+        padding-right: 7px;
+    }
+
+    .resourceInnerTabs{
+        font-size: 12px !important;
+    }
+}

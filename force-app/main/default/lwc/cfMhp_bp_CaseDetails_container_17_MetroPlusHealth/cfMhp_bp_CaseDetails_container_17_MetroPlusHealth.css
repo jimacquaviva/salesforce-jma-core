@@ -1,0 +1,9 @@
+.recordDetails .field-value{
+    font-size: 16px !important;
+    color: #000000 !important;
+}
+
+.recordDetails .slds-form-element__label{
+    font-size: 14px !important;
+    color:#3c3c3c !important;
+}

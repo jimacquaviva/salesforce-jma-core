@@ -1,0 +1,16 @@
+@media screen and (max-width: 480px) {
+
+    .BlockHealthTopicsAndInfo {
+        margin-left: 0px;
+        margin-right: 0px;
+    }
+    .BlockMemberNewsLetters {
+         margin-left: 0px;
+        margin-right: 0px;
+    } 
+    .BlockMetroPlusHealthNearYou{
+         margin-left: 0px;
+        margin-right: 0px;
+    }
+    
+}

@@ -1,0 +1,117 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-around_x-small slds-p-bottom_medium slds-m-bottom_x-small " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col  slds-p-right_xxx-small  slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-action data-style-id="state0element0block_element0_child"  tracking-obj={_childCardTrackingObj}  class= "state0element0block_element0_child flexActionElement" 
+        data-action-element-class="state0element0block_element0_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionhome"   state-obj={record}  card={card}  record={record}  label="Home"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"flex-action-1661257503877","type":"Custom","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Home"}},"key":"1661257354220-429zhokdy","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  hide-action-icon="true"  flyout-details='\{}'  styles='\{"label":{"color":"#0C2172","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element0block_element1" class="slds-col  slds-p-right_xxx-small  slds-size_1-of-12  " data-rindex={rindex} style="      
+        color:#0C2172; font-size:14px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&gt;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-action data-style-id="state0element0block_element2_child"  tracking-obj={_childCardTrackingObj}  class= "state0element0block_element2_child flexActionElement" 
+        data-action-element-class="state0element0block_element2_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionreports"   state-obj={record}  card={card}  record={record}  label="Reports"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"flex-action-1661257768213","type":"Custom","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"ResourceHomePage__c"}},"key":"1661257645801-txacv03mp","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  hide-action-icon="true"  flyout-details='\{}'  styles='\{"label":{"color":"#0C2172","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col  slds-p-top_medium slds-m-bottom_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:36px; position: relative; left: -3px;" ><vlocity_ins-output-field data-style-id="state0element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EReports%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2" class="slds-col   slds-text-align_right parentBlockWrapper slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col  slds-text-align_center slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-left_medium slds-p-right_medium slds-p-top_xx-small slds-p-bottom_xx-small slds-m-right_medium  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12 " data-rindex={rindex} style="     border-top: #0C2172 2px solid;border-right: #0C2172 2px solid;border-bottom: #0C2172 2px solid;border-left: #0C2172 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-mhp_custom-l-w-c-open-new-window" property='\{"url":"{SSOLink}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-mhp_custom-l-w-c-open-new-window   button-lable="Pay for Performance"  css="font-size:14px; color:#0C2172;text-align: center; font-weight: bold; line-height: 27px;" ></c-mhp_custom-l-w-c-open-new-window></vlocity_ins-custom-lwc-wrapper>
+    </div><div data-style-id="state0element2block_element1" class="slds-col  slds-text-align_center slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-left_medium slds-p-right_medium  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  " data-rindex={rindex} style="     border-top: #0C2172 2px solid;border-right: #0C2172 2px solid;border-bottom: #0C2172 2px solid;border-left: #0C2172 2px solid; 
+    border-radius:4px;     font-style: normal;
+font-weight: bold;
+font-size: 14px;
+line-height: 34px;" ><vlocity_ins-flex-action data-style-id="state0element2block_element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element2block_element1_child flexActionElement" 
+        data-action-element-class="state0element2block_element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionreports"   state-obj={record}  card={card}  record={record}  label="Member Rosters"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"flex-action-1665402105996","type":"Custom","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"MemberRosterPage__c"}},"key":"1665402086863-dmov8im12","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  hide-action-icon="true"  display-as-button="false"  styles='\{"label":{"color":"#0C2172"}}'  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-around_x-small slds-p-bottom_medium slds-m-bottom_x-small " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col  slds-p-right_xxx-small  slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-action data-style-id="state0element0block_element0_child"  tracking-obj={_childCardTrackingObj}  class= "state0element0block_element0_child flexActionElement" 
+        data-action-element-class="state0element0block_element0_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionhome"   state-obj={record}  card={card}  record={record}  label="Home"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"flex-action-1661257503877","type":"Custom","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Home"}},"key":"1661257354220-429zhokdy","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  hide-action-icon="true"  flyout-details='\{}'  styles='\{"label":{"color":"#0C2172","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element0block_element1" class="slds-col  slds-p-right_xxx-small  slds-size_1-of-12  " data-rindex={rindex} style="      
+        color:#0C2172; font-size:14px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&gt;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-action data-style-id="state0element0block_element2_child"  tracking-obj={_childCardTrackingObj}  class= "state0element0block_element2_child flexActionElement" 
+        data-action-element-class="state0element0block_element2_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionreports"   state-obj={record}  card={card}  record={record}  label="Reports"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"flex-action-1661257768213","type":"Custom","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"ResourceHomePage__c"}},"key":"1661257645801-txacv03mp","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  hide-action-icon="true"  flyout-details='\{}'  styles='\{"label":{"color":"#0C2172","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col  slds-p-top_medium slds-m-bottom_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:36px; position: relative; left: -3px;" ><vlocity_ins-output-field data-style-id="state0element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EReports%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2" class="slds-col   slds-text-align_right parentBlockWrapper slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col  slds-text-align_center slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-left_medium slds-p-right_medium slds-p-top_xx-small slds-p-bottom_xx-small slds-m-right_medium  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12 " data-rindex={rindex} style="     border-top: #0C2172 2px solid;border-right: #0C2172 2px solid;border-bottom: #0C2172 2px solid;border-left: #0C2172 2px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-mhp_custom-l-w-c-open-new-window" property='\{"url":"{SSOLink}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-mhp_custom-l-w-c-open-new-window   button-lable="Pay for Performance"  css="font-size:14px; color:#0C2172;text-align: center; font-weight: bold; line-height: 27px;" ></c-mhp_custom-l-w-c-open-new-window></vlocity_ins-custom-lwc-wrapper>
+    </div><div data-style-id="state0element2block_element1" class="slds-col  slds-text-align_center slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-left_medium slds-p-right_medium  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  " data-rindex={rindex} style="     border-top: #0C2172 2px solid;border-right: #0C2172 2px solid;border-bottom: #0C2172 2px solid;border-left: #0C2172 2px solid; 
+    border-radius:4px;     font-style: normal;
+font-weight: bold;
+font-size: 14px;
+line-height: 34px;" ><vlocity_ins-flex-action data-style-id="state0element2block_element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element2block_element1_child flexActionElement" 
+        data-action-element-class="state0element2block_element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionreports"   state-obj={record}  card={card}  record={record}  label="Member Rosters"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"flex-action-1665402105996","type":"Custom","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"MemberRosterPage__c"}},"key":"1665402086863-dmov8im12","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  hide-action-icon="true"  display-as-button="false"  styles='\{"label":{"color":"#0C2172"}}'  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

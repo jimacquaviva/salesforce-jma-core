@@ -1,0 +1,25 @@
+.resultsTableWrapper .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    font-size: 14px;
+    background-color: #FAFAF9;
+}
+
+.resultsTableWrapper .vloc-ins-table-row-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #000000;
+    font-size: 14px;
+}
+.resultsTableWrapper button{
+     font-size: 12px;
+}
+.resultsTableWrapper label {
+    color: #000000;
+    font-size: 14px;
+}
+.resultsTableWrapper a p{
+    color: #0C2172;
+    font-size: 14px;
+}
+.inquiryDetailsFiles{
+    border: solid 0.5px #DDDBDA;
+    border-radius: 1px;
+}

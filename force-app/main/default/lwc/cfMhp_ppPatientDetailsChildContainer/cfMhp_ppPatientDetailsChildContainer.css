@@ -1,0 +1,9 @@
+.memberId a {
+   color:#0C2172 !important;
+  }
+  .memberId a:hover {
+   text-decoration: underline;
+  }
+  .memberId .slds-action_item[vlocity_ins-flexAction_flexAction_slds]{
+      color:#0C2172 !important;
+  }

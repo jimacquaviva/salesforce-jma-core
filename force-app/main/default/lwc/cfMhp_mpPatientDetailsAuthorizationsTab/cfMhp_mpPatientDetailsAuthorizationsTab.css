@@ -1,0 +1,119 @@
+.AuthorizationTabBlock .block-container .block-header[aria-label="Authorizations"] > .slds-button {
+  background-color: #F3F2F2;
+  border: 1px solid var(--mhp-brand-active, #F3F2F2);
+  width: 100%;
+  color: #3E3E3C;
+  font-size: 16px;
+  border-radius: 4px;
+}
+.AuthorizationTabBlock .block-container .block-header[aria-label="Authorizations"] > .slds-button:focus {
+  -webkit-box-shadow: none;
+  -moz-box-shadow: none;
+  box-shadow: none;
+}
+.AuthorizationTabContainer .blockSlot[vlocity_ins-block_block_slds] {
+  width: 100%;
+  padding: 0px;
+}
+
+.AuthorizationTabContainer .block-container .block-header > button > span .blockLabel {
+  color: #3E3E3C;
+}
+.AuthorizationTabContainer .block-container .block-header > button > span .blockLabel[vlocity_ins-block_block_slds] {
+  vertical-align: 0px;
+}
+.AllAuthorizations .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable] {
+  color: #514F4D;
+  font-size: 13px;
+  background-color: #FAFAF9;
+  border-top: 1px solid #DDDBDA;
+  border-bottom: 1px solid #DDDBDA;
+}
+
+.AllAuthorizations .vloc-ins-table-row-cell{
+  font-size: 13px;
+  color: #000000;
+}
+.AllAuthorizations a p {
+  color: #0C2172;
+  font-size: 13px;
+  font-weight: bold;
+}
+.AllAuthorizations span {
+  overflow: inherit;
+}
+/*
+.authorizationsTable [data-field-name="Status"] {
+    font-weight: bold;
+}
+*/
+
+.authorizationsTable span{
+    overflow: inherit;
+}
+
+.authorizationsTable span> .sorted-icon.sort-direction,
+.authorizationsTable span> .hover-icon{
+    position: absolute !important;
+    top: 8px !important;
+}
+
+
+.vloc-ins-selected-page[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable] {
+    color: #0C2172!important;
+}
+
+/* Button CSS */
+
+.member-button--outline .vlocity-btn {
+    color: var(--mhp-brand, #0C2172);
+    border: 1px solid var(--mhp-brand, #0C2172);
+}
+
+.member-button--outline .vlocity-btn:hover {
+    border: 1px solid var(--mhp-brand-active, #0C2172);
+    color: var(--mhp-brand-active, #0C2172);
+}
+
+.member-button--link .vlocity-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--mhp-brand, #0C2172);
+}
+
+.member-button--link .vlocity-btn:hover {
+    color: var(--mhp-brand-active, #0C2172);
+}
+
+.member-button--group {
+    width: max-content;
+}
+
+
+.slds-truncate {
+    max-width: 100%;
+    /* overflow: hidden; */
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    height: auto;
+}
+.AuthorizationTabContainer .blockSlot[vlocity_ins-block_block_slds] {
+  width: 100%;
+  padding: 0px;
+}
+
+.AllAuthorizations .vloc-ins-table-body {
+white-space: nowrap;
+}
+
+.ApplyFilter .action-template .btnLabel{
+white-space: nowrap;
+}
+
+.AllAuthorizations button{
+  color: #0C2172;
+}
+
+.AllAuthorizations button[disabled] {
+  color: #C9C9C9;
+}

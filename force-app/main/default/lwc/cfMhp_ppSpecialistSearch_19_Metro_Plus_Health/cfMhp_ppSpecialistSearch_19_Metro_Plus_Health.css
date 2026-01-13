@@ -1,0 +1,9 @@
+.buttonsWrapper .slds-grid{
+    justify-content: flex-end;
+}
+input[readonly][role=combobox] {
+    font-size: 14px;
+}
+.slds-listbox__option-text_entity[vlocity_ins-combobox_combobox_slds]{
+    font-size: 14px;
+}

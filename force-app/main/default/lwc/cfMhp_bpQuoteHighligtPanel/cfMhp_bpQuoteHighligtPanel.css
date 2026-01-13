@@ -1,0 +1,11 @@
+.qoutesHighlitsPanelInnerBox{
+    width: 14%;
+}
+
+.qoutesHighlitsPanelSmall{
+    width: 10%;
+}
+
+.qoutesHighlitsPanelInnerBox:last-child{
+    width: 25%;
+}

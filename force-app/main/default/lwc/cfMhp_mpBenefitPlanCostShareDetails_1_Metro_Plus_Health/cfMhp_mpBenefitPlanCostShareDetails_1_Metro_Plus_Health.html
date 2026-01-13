@@ -1,0 +1,177 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:false={cardLoaded} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: white; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap " style="      
+         border: transparent;">
+          <div data-style-id="state0element0" class="slds-col   slds-border_top slds-border_right slds-border_left  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 0.5px solid;border-right: #DDDBDA 0.5px solid;border-left: #DDDBDA 0.5px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-border_bottom slds-p-around_large memberDetailsTab slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-bottom: #760F82 4px solid; 
+    border-radius:6px;     " >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0block_element0" class="slds-col   slds-p-bottom_xxx-small  slds-large-size_8-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 20px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#000000;%22%3EDeductible&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element1" class="slds-col  slds-text-align_right  slds-size_4-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EJan%2001,2022%20to%20current%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element2" class="slds-col   slds-border_top slds-p-around_x-small  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid; 
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0block_element0block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0block_element2block_element0" class="slds-col  slds-p-left_xx-large slds-p-bottom_x-small slds-p-top_medium slds-m-left_medium  slds-large-size_11-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element2block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3EFamily%20Deductible%20%7C%20$3,500.00%20Total%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element2block_element1" class="slds-col  slds-p-right_small slds-p-left_xx-large slds-m-left_medium  slds-large-size_11-of-12 slds-medium-size_7-of-12 slds-small-size_7-of-12 slds-size_5-of-12 " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-mhp-accumulator" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-mhp-accumulator   value="43"  value-color="#0C2172"  background-color="#DDDBDA" ></c-mhp-accumulator></vlocity_ins-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element0block_element0block_element2block_element2" class="slds-col  slds-p-left_xx-large slds-p-top_x-small slds-m-left_medium  slds-large-size_6-of-12 slds-medium-size_5-of-12 slds-small-size_5-of-12 slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element2block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%20class=%22slds-text-align_left%22%3E%3Cstrong%3E$%201,500.00%3C/strong%3E%20Spent%20YTD%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element2block_element3" class="slds-col  slds-text-align_right slds-p-top_x-small slds-p-right_small  slds-large-size_5-of-12 slds-medium-size_5-of-12 slds-small-size_5-of-12 slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element2block_element3_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E$%202,000.00%3C/strong%3E%20Left%20to%20Pay%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element0block_element0block_element3" class="slds-col    slds-p-around_x-small  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0block_element0block_element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0block_element3block_element0" class="slds-col  slds-p-left_xx-large slds-p-bottom_x-small slds-p-top_medium slds-m-left_medium  slds-large-size_11-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element3block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3EDeductible%20for%20John%20%7C%20$2,500.00%20Total%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element3block_element1" class="slds-col  slds-p-right_small slds-p-left_xx-large slds-m-left_medium  slds-large-size_11-of-12 slds-medium-size_7-of-12 slds-small-size_7-of-12 slds-size_5-of-12 " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-mhp-accumulator" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-mhp-accumulator   value="24"  value-color="#248ABB"  background-color="#DDDBDA" ></c-mhp-accumulator></vlocity_ins-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element0block_element0block_element3block_element2" class="slds-col  slds-p-left_xx-large slds-p-top_x-small slds-m-left_medium  slds-large-size_6-of-12 slds-medium-size_5-of-12 slds-small-size_5-of-12 slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element3block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%20class=%22slds-text-align_left%22%3E%3Cstrong%3E$%20200.00%3C/strong%3E%20Spent%20YTD%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element3block_element3" class="slds-col  slds-text-align_right slds-p-top_x-small slds-p-right_small  slds-large-size_5-of-12 slds-medium-size_5-of-12 slds-small-size_5-of-12 slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element3block_element3_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E$%202,300.00%3C/strong%3E%20Left%20to%20Pay%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element0block_element0block_element4" class="slds-col   slds-size_2-of-12  condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-36","field":"DeductibleHierarchy","operator":"==","value":"false","type":"custom","hasMergeField":false}]}' ><vlocity_ins-action data-style-id="state0element0block_element0block_element0block_element4_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1646739131940","type":"cardAction","displayName":"View All","vlocityIcon":"utility:chevrondown","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"setValues","fieldValues":[{"fieldName":"DeductibleHierarchy","fieldValue":"false"}]}'  is-tracking-disabled="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-36","field":"DeductibleHierarchy","operator":"==","value":"false","type":"custom","hasMergeField":false}]}'  hide-action-icon="false"  theme="slds"   onselectcards={updateSelectedCards} onsetvalue={updateAction} ></vlocity_ins-action>
+      </div><div data-style-id="state0element0block_element0block_element0block_element5" class="slds-col   slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-14","field":"DeductibleHierarchy","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' ><c-cf-mhp_mp-cost-shares-listing-for-family data-style-id="state0element0block_element0block_element0block_element5_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node=""  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-14","field":"DeductibleHierarchy","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-mhp_mp-cost-shares-listing-for-family>
+    </div><div data-style-id="state0element0block_element0block_element0block_element6" class="slds-col   slds-size_2-of-12  condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-29","field":"DeductibleHierarchy","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' ><vlocity_ins-action data-style-id="state0element0block_element0block_element0block_element6_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1646739976012","type":"cardAction","displayName":"View Less","vlocityIcon":"utility:chevronup","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"setValues","fieldValues":[{"fieldName":"DeductibleHierarchy","fieldValue":"true"}]}'  is-tracking-disabled="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-29","field":"DeductibleHierarchy","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  hide-action-icon="false"  theme="slds"   onselectcards={updateSelectedCards} onsetvalue={updateAction} ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element0block_element1" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element0block_element2" class="slds-col  slds-text-align_left slds-p-right_xx-large slds-p-left_x-small slds-p-left_medium slds-p-left_large slds-m-left_x-small slds-m-left_medium slds-m-right_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-size: 14px;
+line-height: 17px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22font-size:%208pt;%22%3E%3Cstrong%3EDisclaimer:%20%3C/strong%3EFigures%20shown%20above%20are%20based%20on%20the%20most%20current%20information%20available%20for%20Claims%20processed%20and%20may%20be%20subject%20to%20change.%20Benefits%20are%20subject%20to%20terms,%20limitations%20and%20exclusions%20specific%20to%20your%20plan.%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap " style="      
+         border: transparent;">
+          <div data-style-id="state0element0" class="slds-col   slds-border_top slds-border_right slds-border_left  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 0.5px solid;border-right: #DDDBDA 0.5px solid;border-left: #DDDBDA 0.5px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-border_bottom slds-p-around_large memberDetailsTab slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-bottom: #760F82 4px solid; 
+    border-radius:6px;     " >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0block_element0" class="slds-col   slds-p-bottom_xxx-small  slds-large-size_8-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 20px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#000000;%22%3EDeductible&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element1" class="slds-col  slds-text-align_right  slds-size_4-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EJan%2001,2022%20to%20current%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element2" class="slds-col   slds-border_top slds-p-around_x-small  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid; 
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0block_element0block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0block_element2block_element0" class="slds-col  slds-p-left_xx-large slds-p-bottom_x-small slds-p-top_medium slds-m-left_medium  slds-large-size_11-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element2block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3EFamily%20Deductible%20%7C%20$3,500.00%20Total%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element2block_element1" class="slds-col  slds-p-right_small slds-p-left_xx-large slds-m-left_medium  slds-large-size_11-of-12 slds-medium-size_7-of-12 slds-small-size_7-of-12 slds-size_5-of-12 " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-mhp-accumulator" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-mhp-accumulator   value="43"  value-color="#0C2172"  background-color="#DDDBDA" ></c-mhp-accumulator></vlocity_ins-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element0block_element0block_element2block_element2" class="slds-col  slds-p-left_xx-large slds-p-top_x-small slds-m-left_medium  slds-large-size_6-of-12 slds-medium-size_5-of-12 slds-small-size_5-of-12 slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element2block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%20class=%22slds-text-align_left%22%3E%3Cstrong%3E$%201,500.00%3C/strong%3E%20Spent%20YTD%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element2block_element3" class="slds-col  slds-text-align_right slds-p-top_x-small slds-p-right_small  slds-large-size_5-of-12 slds-medium-size_5-of-12 slds-small-size_5-of-12 slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element2block_element3_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E$%202,000.00%3C/strong%3E%20Left%20to%20Pay%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element0block_element0block_element3" class="slds-col    slds-p-around_x-small  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0block_element0block_element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0block_element3block_element0" class="slds-col  slds-p-left_xx-large slds-p-bottom_x-small slds-p-top_medium slds-m-left_medium  slds-large-size_11-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element3block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3EDeductible%20for%20John%20%7C%20$2,500.00%20Total%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element3block_element1" class="slds-col  slds-p-right_small slds-p-left_xx-large slds-m-left_medium  slds-large-size_11-of-12 slds-medium-size_7-of-12 slds-small-size_7-of-12 slds-size_5-of-12 " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-mhp-accumulator" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-mhp-accumulator   value="24"  value-color="#248ABB"  background-color="#DDDBDA" ></c-mhp-accumulator></vlocity_ins-custom-lwc-wrapper>
+    </div><div data-style-id="state0element0block_element0block_element0block_element3block_element2" class="slds-col  slds-p-left_xx-large slds-p-top_x-small slds-m-left_medium  slds-large-size_6-of-12 slds-medium-size_5-of-12 slds-small-size_5-of-12 slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element3block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%20class=%22slds-text-align_left%22%3E%3Cstrong%3E$%20200.00%3C/strong%3E%20Spent%20YTD%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;%20&nbsp;&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element3block_element3" class="slds-col  slds-text-align_right slds-p-top_x-small slds-p-right_small  slds-large-size_5-of-12 slds-medium-size_5-of-12 slds-small-size_5-of-12 slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element3block_element3_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E$%202,300.00%3C/strong%3E%20Left%20to%20Pay%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element0block_element0block_element4" class="slds-col   slds-size_2-of-12  condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-36","field":"DeductibleHierarchy","operator":"==","value":"false","type":"custom","hasMergeField":false}]}' ><vlocity_ins-action data-style-id="state0element0block_element0block_element0block_element4_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1646739131940","type":"cardAction","displayName":"View All","vlocityIcon":"utility:chevrondown","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"setValues","fieldValues":[{"fieldName":"DeductibleHierarchy","fieldValue":"false"}]}'  is-tracking-disabled="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-36","field":"DeductibleHierarchy","operator":"==","value":"false","type":"custom","hasMergeField":false}]}'  hide-action-icon="false"  theme="slds"   onselectcards={updateSelectedCards} onsetvalue={updateAction} ></vlocity_ins-action>
+      </div><div data-style-id="state0element0block_element0block_element0block_element5" class="slds-col   slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-14","field":"DeductibleHierarchy","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' ><c-cf-mhp_mp-cost-shares-listing-for-family data-style-id="state0element0block_element0block_element0block_element5_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node=""  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-14","field":"DeductibleHierarchy","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-mhp_mp-cost-shares-listing-for-family>
+    </div><div data-style-id="state0element0block_element0block_element0block_element6" class="slds-col   slds-size_2-of-12  condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-29","field":"DeductibleHierarchy","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' ><vlocity_ins-action data-style-id="state0element0block_element0block_element0block_element6_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1646739976012","type":"cardAction","displayName":"View Less","vlocityIcon":"utility:chevronup","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"setValues","fieldValues":[{"fieldName":"DeductibleHierarchy","fieldValue":"true"}]}'  is-tracking-disabled="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-29","field":"DeductibleHierarchy","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  hide-action-icon="false"  theme="slds"   onselectcards={updateSelectedCards} onsetvalue={updateAction} ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element0block_element1" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element0block_element2" class="slds-col  slds-text-align_left slds-p-right_xx-large slds-p-left_x-small slds-p-left_medium slds-p-left_large slds-m-left_x-small slds-m-left_medium slds-m-right_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-size: 14px;
+line-height: 17px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22font-size:%208pt;%22%3E%3Cstrong%3EDisclaimer:%20%3C/strong%3EFigures%20shown%20above%20are%20based%20on%20the%20most%20current%20information%20available%20for%20Claims%20processed%20and%20may%20be%20subject%20to%20change.%20Benefits%20are%20subject%20to%20terms,%20limitations%20and%20exclusions%20specific%20to%20your%20plan.%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

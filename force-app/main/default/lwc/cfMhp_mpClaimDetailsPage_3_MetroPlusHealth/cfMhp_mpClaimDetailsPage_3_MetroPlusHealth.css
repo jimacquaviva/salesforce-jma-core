@@ -1,0 +1,5 @@
+@media screen and (max-width: 480px) {
+ .claimDetailFields {
+    padding-left: var(--lwc-spacingXLarge,2rem);
+  }
+}

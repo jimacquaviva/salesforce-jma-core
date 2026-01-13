@@ -1,0 +1,14 @@
+@media screen and (min-width: 480px) {
+    .id-card__left {
+        padding-left: 180px;
+        padding-top: 3px;
+    }
+
+    .id-card__right {
+        padding-right:180px;
+    }
+
+    .card-block {
+        padding: 3rem;
+    }
+}

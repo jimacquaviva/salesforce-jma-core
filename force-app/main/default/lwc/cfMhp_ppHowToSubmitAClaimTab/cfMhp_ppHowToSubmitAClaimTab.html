@@ -1,0 +1,143 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-m-bottom_x-small " style="     : #ccc 1px solid; 
+         border: transparent;">
+          <div data-style-id="state0element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col  slds-m-bottom_medium  slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 24px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#3c3c3c;%22%3EHow%20to%20Submit%20-%20Medical%20Claims%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1" class="slds-col  slds-m-bottom_medium  slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3ENote%3C/strong%3E:%20Claims%20must%20be%20submitted%20detailing%20all%20services%20rendered%20for%20all%20capitated%20and%20fee-for-service%20encounters%20within%2090%20days%20of%20the%20date%20of%20service%20or%20discharge.%20%3Cbr%20/%3EPlease%20allow%2030%20days%20from%20claim%20submission%20date%20to%20receive%20payment%20for%20Medicare%20claims,%2045%20days%20for%20all%20other%20claims.%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_large slds-m-bottom_large  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+         " >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col   slds-m-bottom_medium subheadingstyles slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 20px;" ><vlocity_ins-output-field data-style-id="state0element1block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EWays%20to%20Submit%20Online%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element1" class="slds-col  bulletstyles slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element1block_element1_child"   card={card}  record={record}  merge-field="%3Col%3E%0A%3Cli%3E%3Cspan%20style=%22color:%20#000000;%22%3EElectronically%20via%20Change%20Healthcare.%20Use%20payer%20ID#%2013265%3C/span%3E%3C/li%3E%0A%3Cli%3E%3Cspan%20style=%22color:%20#000000;%22%3ETo%20sign%20up%20for%20EFT,%20please%20submit%20a%20General%20Provider%20Inquiry%20and%20choose%20Provider%20EFT%20Enrollment%20Request.%20You%20can%20find%20General%20Inquiry%20by%20selecting%20Inquiry%20from%20the%20menu%20tab%20and%20New%20Inquiry.%3C/span%3E%3C/li%3E%0A%3C/ol%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_medium slds-p-around_large  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col  slds-m-bottom_medium subheadingstyles slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 20px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EWays%20to%20Submit%20via%20Paper%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1" class="slds-col  slds-m-bottom_medium subtextstyles slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EPaper%20claims%20must%20be%20submitted%20on%20HCFA%201500%20or%20UB-04%20forms%20and%20mailed%20to%20the%20addresses%20associated%20with%20the%20member's%20plan.%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element2" class="slds-col  slds-m-bottom_medium subtextstyles slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EThe%20address%20for%20the%20following%20plans:%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element3" class="slds-col  slds-p-left_xx-large column1styles slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element3_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EMetroPlus%20Health%20Plan%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EP.O.%20Box%201966%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3ENew%20York,%20NY%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3E10116-1966%3C/strong%3E%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element4" class="slds-col  slds-p-left_xx-large column2styles slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element4_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EMedicaid%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3ECHP%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3ESNP%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EMetroPlus%20Gold%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EEssential%20Aliessa%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element5" class="slds-col  slds-p-left_xx-large column3styles slds-size_5-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element5_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EEssential%20Non%20Aliessa%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EGold%20Care%201%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EGold%20Care%202%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EManaged%20Long%20Term%20Care%20(MLTC)%20-%20MetroPlus%20Enhanced%20(medical%20claims%20only)%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element6" class="slds-col  slds-border_top slds-m-top_large  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element6_child"   card={card}  record={record}  merge-field=""  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element7" class="slds-col  slds-p-left_xx-large column1styles slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element7_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EMetroPlus%20Health%20Plan&nbsp;%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EP.O.%20Box%20381508%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EBirmingham,%20AL%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3E35238-1508%3C/strong%3E%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element8" class="slds-col  slds-p-left_xx-large column2styles slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element8_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EMedicare%20Advantage%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EMedicare%20Platinum%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EFIDA%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element9" class="slds-col  slds-border_top slds-m-top_large  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element9_child"   card={card}  record={record}  merge-field=""  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element10" class="slds-col  slds-p-left_xx-large column1styles slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element10_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EMetroPlus%20Health%20Plan&nbsp;%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EP.O.%20Box%20830480%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EBirmingham,%20AL%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3E35238-0480%3C/strong%3E%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element11" class="slds-col  slds-p-left_xx-large column2styles slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element11_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EQHP%20Marketplace%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E(Exchange)%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-m-bottom_x-small " style="     : #ccc 1px solid; 
+         border: transparent;">
+          <div data-style-id="state0element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col  slds-m-bottom_medium  slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 24px;" ><vlocity_ins-output-field data-style-id="state0element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#3c3c3c;%22%3EHow%20to%20Submit%20-%20Medical%20Claims%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1" class="slds-col  slds-m-bottom_medium  slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3ENote%3C/strong%3E:%20Claims%20must%20be%20submitted%20detailing%20all%20services%20rendered%20for%20all%20capitated%20and%20fee-for-service%20encounters%20within%2090%20days%20of%20the%20date%20of%20service%20or%20discharge.%20%3Cbr%20/%3EPlease%20allow%2030%20days%20from%20claim%20submission%20date%20to%20receive%20payment%20for%20Medicare%20claims,%2045%20days%20for%20all%20other%20claims.%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_large slds-m-bottom_large  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+         " >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col   slds-m-bottom_medium subheadingstyles slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 20px;" ><vlocity_ins-output-field data-style-id="state0element1block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EWays%20to%20Submit%20Online%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element1" class="slds-col  bulletstyles slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element1block_element1_child"   card={card}  record={record}  merge-field="%3Col%3E%0A%3Cli%3E%3Cspan%20style=%22color:%20#000000;%22%3EElectronically%20via%20Change%20Healthcare.%20Use%20payer%20ID#%2013265%3C/span%3E%3C/li%3E%0A%3Cli%3E%3Cspan%20style=%22color:%20#000000;%22%3ETo%20sign%20up%20for%20EFT,%20please%20submit%20a%20General%20Provider%20Inquiry%20and%20choose%20Provider%20EFT%20Enrollment%20Request.%20You%20can%20find%20General%20Inquiry%20by%20selecting%20Inquiry%20from%20the%20menu%20tab%20and%20New%20Inquiry.%3C/span%3E%3C/li%3E%0A%3C/ol%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_medium slds-p-around_large  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col  slds-m-bottom_medium subheadingstyles slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 20px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EWays%20to%20Submit%20via%20Paper%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1" class="slds-col  slds-m-bottom_medium subtextstyles slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EPaper%20claims%20must%20be%20submitted%20on%20HCFA%201500%20or%20UB-04%20forms%20and%20mailed%20to%20the%20addresses%20associated%20with%20the%20member's%20plan.%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element2" class="slds-col  slds-m-bottom_medium subtextstyles slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EThe%20address%20for%20the%20following%20plans:%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element3" class="slds-col  slds-p-left_xx-large column1styles slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element3_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EMetroPlus%20Health%20Plan%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EP.O.%20Box%201966%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3ENew%20York,%20NY%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3E10116-1966%3C/strong%3E%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element4" class="slds-col  slds-p-left_xx-large column2styles slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element4_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EMedicaid%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3ECHP%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3ESNP%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EMetroPlus%20Gold%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EEssential%20Aliessa%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element5" class="slds-col  slds-p-left_xx-large column3styles slds-size_5-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element5_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EEssential%20Non%20Aliessa%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EGold%20Care%201%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EGold%20Care%202%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EManaged%20Long%20Term%20Care%20(MLTC)%20-%20MetroPlus%20Enhanced%20(medical%20claims%20only)%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element6" class="slds-col  slds-border_top slds-m-top_large  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element6_child"   card={card}  record={record}  merge-field=""  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element7" class="slds-col  slds-p-left_xx-large column1styles slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element7_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EMetroPlus%20Health%20Plan&nbsp;%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EP.O.%20Box%20381508%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EBirmingham,%20AL%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3E35238-1508%3C/strong%3E%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element8" class="slds-col  slds-p-left_xx-large column2styles slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element8_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EMedicare%20Advantage%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EMedicare%20Platinum%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EFIDA%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element9" class="slds-col  slds-border_top slds-m-top_large  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element9_child"   card={card}  record={record}  merge-field=""  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element10" class="slds-col  slds-p-left_xx-large column1styles slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element10_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EMetroPlus%20Health%20Plan&nbsp;%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EP.O.%20Box%20830480%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3EBirmingham,%20AL%3C/strong%3E%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3E35238-0480%3C/strong%3E%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element11" class="slds-col  slds-p-left_xx-large column2styles slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element11_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EQHP%20Marketplace%3C/span%3E%3C/div%3E%0A%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E(Exchange)%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

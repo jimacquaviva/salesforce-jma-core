@@ -1,0 +1,9 @@
+.footerSocialLinks{
+    width: auto;
+    margin: auto 10px;
+}
+
+.footerSocialLinks img{
+    width: 36pt;
+    height: 36pt;
+}

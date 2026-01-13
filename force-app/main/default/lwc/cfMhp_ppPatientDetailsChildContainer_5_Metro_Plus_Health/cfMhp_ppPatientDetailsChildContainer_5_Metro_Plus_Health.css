@@ -1,0 +1,6 @@
+.memberId a {
+   color:#0C2172
+  }
+  .memberId a:hover {
+   text-decoration: underline;
+  }

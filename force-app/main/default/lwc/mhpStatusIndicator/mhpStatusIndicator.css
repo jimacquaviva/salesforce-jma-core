@@ -1,0 +1,97 @@
+/*customStatusIndicator.css*/
+.slds-is-active,
+.slds-is-current,
+.slds-is-active:before,
+.slds-is-active:after,
+.slds-is-current:before,
+.slds-is-current:after,
+.slds-is-active:hover:before,
+.slds-is-active:hover:after,
+.slds-is-incomplete:hover:before,
+.slds-is-incomplete:hover:after,
+.slds-is-incomplete:last-child:hover{
+     /* background: #F40362 !important; */
+     background: #0C2172 !important;
+}
+
+.slds-is-incomplete,
+.slds-is-incomplete:before,
+.slds-is-incomplete:after,
+.slds-is-incomplete:hover:before,
+.slds-is-incomplete:hover:after{
+     background: #A3A3A3 !important;
+}
+
+.slds-is-active,
+.slds-is-active:before,
+.slds-is-active:after,
+.slds-is-active:hover:before,
+.slds-is-active:hover:after{
+     /* background: #F40362 !important; */
+     background: #8AC81A !important;
+}
+
+/* .slds-is-current{
+    border: solid 2px #F40362 !important;
+} */
+
+/* .slds-is-current{
+    border-left: solid 2px #0C2172 !important;
+    border-bottom: solid 2px #0C2172 !important;
+    border-top: solid 2px #0C2172 !important;
+} */
+
+.slds-is-active{
+    /* border: solid 0px #F40362 !important; */
+    border: solid 0px #A1DBDF !important;
+}
+
+.newSteps.slds-path__item.slds-is-current .slds-path__nav .slds-is-current .slds-path__link{
+    color: #fff !important;
+}
+
+.slds-is-incomplete:last-child:hover,
+.slds-is-incomplete:hover:after,
+.slds-is-incomplete:hover:before{
+    background: #0C2172 !important; 
+}
+
+lightning-progress-indicator .slds-is-complete:hover,
+lightning-progress-indicator .slds-is-complete:hover:after,
+lightning-progress-indicator .slds-is-complete:hover:before{
+    background: #0C2172;
+}
+
+lightning-progress-indicator .slds-is-complete,
+lightning-progress-indicator .slds-is-complete.slds-is-active,
+lightning-progress-indicator .slds-is-complete:after,
+lightning-progress-indicator .slds-is-complete:before{
+    background: #0C2172 !important;
+}
+
+
+lightning-progress-step a:hover .slds-path__title{
+    color: #fff !important;
+    z-index: 1 !important;
+}
+
+lightning-progress-indicator .slds-path__link:hover{
+    cursor: auto !important;
+}
+
+lightning-progress-step.slds-path__item.slds-is-incomplete:hover a{
+    color: #fff !important;
+}
+
+.statusInd .slds-is-current a{
+    color: #fff !important;
+}
+
+.statusInd .slds-is-incomplete:hover a{
+    color: #fff !important;
+}
+
+.slds-path__link{
+    position: relative;
+     z-index: 1 !important;
+}

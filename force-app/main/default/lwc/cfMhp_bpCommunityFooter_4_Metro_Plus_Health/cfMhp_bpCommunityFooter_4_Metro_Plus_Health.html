@@ -1,0 +1,78 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div if:false={cardLoaded} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: white; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap " style="     : #ccc 1px solid; 
+         ">
+          <div data-style-id="state0element0" class="" data-rindex={rindex} style=""><vlocity_ins-flex-img data-style-id="state0element0_child"     card={card}  record={record}  size=""  extraclass=""  state-img='\{"imgsrc":"/resource/1633089896000/dnaline","alternativeText":"","document":{"label":"fotterborder (Version:1)","value":"/sfc/servlet.shepherd/version/download/0682g000000xWGTAA2","title":"fotterborder","Id":"0682g000000xWGTAA2","attachmentType":"ContentVersion"}}'  img-width="100%"  theme="slds"  ></vlocity_ins-flex-img>
+      </div><div data-style-id="state0element1" class="" data-rindex={rindex} style="">
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds" ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="" data-rindex={rindex} style="">
+    <vlocity_ins-block data-style-id="state0element1block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds" ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0block_element0" class="" data-rindex={rindex} style=""><vlocity_ins-action data-style-id="state0element1block_element0block_element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1636526060330","type":"Custom","displayName":"Non-Discrimination Info","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"https://www.metroplus.org/about-us/non-discrimination"}}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px","textAlign":"right"}}'  hide-action-icon="true"  theme="slds" ></vlocity_ins-action>
+      </div><div data-style-id="state0element1block_element0block_element1" class="" data-rindex={rindex} style=""><vlocity_ins-action data-style-id="state0element1block_element0block_element1_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1635761152518","type":"Custom","displayName":"Privacy Policy","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"https://www.metroplus.org/about-us/privacy-policies"}}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px","textAlign":"center"}}'  hide-action-icon="true"  theme="slds" ></vlocity_ins-action>
+      </div><div data-style-id="state0element1block_element0block_element2" class="" data-rindex={rindex} style=""><vlocity_ins-action data-style-id="state0element1block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1635761157446","type":"Custom","displayName":"Rights and Responsibilities","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"https://www.metroplus.org/about-us/rights-responsibilities"}}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px","textAlign":"center"}}'  hide-action-icon="true"  theme="slds" ></vlocity_ins-action>
+      </div><div data-style-id="state0element1block_element0block_element3" class="" data-rindex={rindex} style=""><vlocity_ins-action data-style-id="state0element1block_element0block_element3_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1635761160907","type":"Custom","displayName":"Fraud and Abuse","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"https://www.metroplus.org/about-us/fraud-abuse"}}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px","textAlign":"center"}}'  hide-action-icon="true"  theme="slds" ></vlocity_ins-action>
+      </div><div data-style-id="state0element1block_element0block_element4" class="" data-rindex={rindex} style=""><vlocity_ins-action data-style-id="state0element1block_element0block_element4_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1636526158532","type":"Custom","displayName":"Terms and Conditions","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"https://secure.healthx.com/v3app/a/?6713520D04184E041C0D022C0D140C1C130C11166E1E0A300C0B18584A1F4E2F0C0F42151B110C561A1C290A141D534057140572131527405708084041476D56075A435952415B5F2A755A56515A205545420242216621575858264364795C502D442B5135582C5E755C53595E545641367144556751545E285532100C50545E305823455C5E2F742A572D5F5354434203435C6226532F58214212785D502F45595536585C5E755D56592F502441467144506F51275B2C5544157951525E36585244595F56715957285A26544446054753622453565C2446647D245428405051405D5F5A7559515C28502644427144506055215E2F5043157C54575E355D5141505B57715D572A5A525545430042536724562A5C5646167C23502844585043595B5F045C55585955264140744A5167505C5E2B5042157954535B325851445E5A5A7159535C5E575146467047216356525F5C524310785D555F445C51475D5A5A7258245D5D505744367143556750205E285041150A51525E4D5D56405D5A2C745E532C5E5C553142004253675C52565B2346177D27532A415B53425A5B5A775E505D59505544427436501350535B2B5037127854545C355D51415C5A2B7658522A5B555640410540246220555A5B5D41137D265455465E53435D5C5D7259564C5C034310107C09573506030F0D56110C2A515858595C58475A420F775D5044575306401027475260075056144300443A13080F11010549120D0B710D5E515C004841117744486352035E440743172D48545B1550024708575A7C5B5714480D1D011A264F241123562A5D2136177E26275D305D27305E2D280158262F2D272130407543246653242D5C233613/&redir=2"}}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px","textAlign":"center"}}'  hide-action-icon="true"  theme="slds" ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1block_element1" class="" data-rindex={rindex} style=""><c-cf-mhp_bp-community-footer-social data-style-id="state0element1block_element1_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node=""  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  theme="slds"  onupdateparent={updateParentData}></c-cf-mhp_bp-community-footer-social>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap " style="     : #ccc 1px solid; 
+         ">
+          <div data-style-id="state0element0" class="" data-rindex={rindex} style=""><vlocity_ins-flex-img data-style-id="state0element0_child"     card={card}  record={record}  size=""  extraclass=""  state-img='\{"imgsrc":"/resource/1633089896000/dnaline","alternativeText":"","document":{"label":"fotterborder (Version:1)","value":"/sfc/servlet.shepherd/version/download/0682g000000xWGTAA2","title":"fotterborder","Id":"0682g000000xWGTAA2","attachmentType":"ContentVersion"}}'  img-width="100%"  theme="slds"  ></vlocity_ins-flex-img>
+      </div><div data-style-id="state0element1" class="" data-rindex={rindex} style="">
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds" ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="" data-rindex={rindex} style="">
+    <vlocity_ins-block data-style-id="state0element1block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds" ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0block_element0" class="" data-rindex={rindex} style=""><vlocity_ins-action data-style-id="state0element1block_element0block_element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1636526060330","type":"Custom","displayName":"Non-Discrimination Info","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"https://www.metroplus.org/about-us/non-discrimination"}}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px","textAlign":"right"}}'  hide-action-icon="true"  theme="slds" ></vlocity_ins-action>
+      </div><div data-style-id="state0element1block_element0block_element1" class="" data-rindex={rindex} style=""><vlocity_ins-action data-style-id="state0element1block_element0block_element1_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1635761152518","type":"Custom","displayName":"Privacy Policy","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"https://www.metroplus.org/about-us/privacy-policies"}}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px","textAlign":"center"}}'  hide-action-icon="true"  theme="slds" ></vlocity_ins-action>
+      </div><div data-style-id="state0element1block_element0block_element2" class="" data-rindex={rindex} style=""><vlocity_ins-action data-style-id="state0element1block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1635761157446","type":"Custom","displayName":"Rights and Responsibilities","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"https://www.metroplus.org/about-us/rights-responsibilities"}}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px","textAlign":"center"}}'  hide-action-icon="true"  theme="slds" ></vlocity_ins-action>
+      </div><div data-style-id="state0element1block_element0block_element3" class="" data-rindex={rindex} style=""><vlocity_ins-action data-style-id="state0element1block_element0block_element3_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1635761160907","type":"Custom","displayName":"Fraud and Abuse","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"https://www.metroplus.org/about-us/fraud-abuse"}}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px","textAlign":"center"}}'  hide-action-icon="true"  theme="slds" ></vlocity_ins-action>
+      </div><div data-style-id="state0element1block_element0block_element4" class="" data-rindex={rindex} style=""><vlocity_ins-action data-style-id="state0element1block_element0block_element4_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1636526158532","type":"Custom","displayName":"Terms and Conditions","vlocityIcon":"","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"https://secure.healthx.com/v3app/a/?6713520D04184E041C0D022C0D140C1C130C11166E1E0A300C0B18584A1F4E2F0C0F42151B110C561A1C290A141D534057140572131527405708084041476D56075A435952415B5F2A755A56515A205545420242216621575858264364795C502D442B5135582C5E755C53595E545641367144556751545E285532100C50545E305823455C5E2F742A572D5F5354434203435C6226532F58214212785D502F45595536585C5E755D56592F502441467144506F51275B2C5544157951525E36585244595F56715957285A26544446054753622453565C2446647D245428405051405D5F5A7559515C28502644427144506055215E2F5043157C54575E355D5141505B57715D572A5A525545430042536724562A5C5646167C23502844585043595B5F045C55585955264140744A5167505C5E2B5042157954535B325851445E5A5A7159535C5E575146467047216356525F5C524310785D555F445C51475D5A5A7258245D5D505744367143556750205E285041150A51525E4D5D56405D5A2C745E532C5E5C553142004253675C52565B2346177D27532A415B53425A5B5A775E505D59505544427436501350535B2B5037127854545C355D51415C5A2B7658522A5B555640410540246220555A5B5D41137D265455465E53435D5C5D7259564C5C034310107C09573506030F0D56110C2A515858595C58475A420F775D5044575306401027475260075056144300443A13080F11010549120D0B710D5E515C004841117744486352035E440743172D48545B1550024708575A7C5B5714480D1D011A264F241123562A5D2136177E26275D305D27305E2D280158262F2D272130407543246653242D5C233613/&redir=2"}}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px","textAlign":"center"}}'  hide-action-icon="true"  theme="slds" ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1block_element1" class="" data-rindex={rindex} style=""><c-cf-mhp_bp-community-footer-social data-style-id="state0element1block_element1_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node=""  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  theme="slds"  onupdateparent={updateParentData}></c-cf-mhp_bp-community-footer-social>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

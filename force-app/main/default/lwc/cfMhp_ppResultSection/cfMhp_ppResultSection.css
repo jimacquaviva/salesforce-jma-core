@@ -1,0 +1,42 @@
+.findCareInfo .slds-rich-text-editor__output{
+    line-height: 2;
+}
+
+.findCareResultsbottom{
+    justify-content: space-between;
+}
+
+.findCareResultsbottomWrapper div[vlocity_ins-block_block_slds].slds-grid.slds-wrap div.slds-col.slds-size_1-of-1 div[c-cfmhp_ppfindcaresearchresults_cfmhp_ppfindcaresearchresults].slds-grid.slds-wrap{
+    justify-content: space-between;
+}
+
+.getMilesGet div[vlocity_ins-block_block_slds].slds-grid.slds-wrap div[c-cfmhp_ppfindcaresearchresults_cfmhp_ppfindcaresearchresults].slds-grid.slds-wrap{
+    justify-content: flex-start !important;
+}
+
+.findCareResultsDataBox{
+    min-height: 120px;
+}
+
+.findCareResultsDataBoxLeft{
+    min-height: 160px;
+}
+
+.keyWordDisc{
+    width: auto;
+}
+
+.wheelChairIcon{
+    position: relative;
+    top: -4px;
+}
+
+@media only screen and (max-width: 1200px) {
+    .newSearchButton, .getMilesGet{
+        width: auto !important;
+    }
+
+    .getDirection{
+        width: auto;
+    }
+}

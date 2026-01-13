@@ -1,0 +1,8 @@
+/*customAlert.css*/
+.slds-theme_offline{
+    background-color: #0C2172;
+}
+
+div.slds-notify.slds-notify.alert.slds-theme_alert-texture.slds-theme_offline{
+    background-color: #0C2172;
+}

@@ -1,0 +1,25 @@
+.homePageCards{
+    padding: 0 1% 0 0;
+}
+.homePageCards:first-child{
+    padding: 0 1% 0 0;
+}
+.homePageCards:last-child{
+    padding-right: 0;
+}
+.homePageCards{
+	min-height: 220px;
+}
+.memberPageCards{
+    min-height:auto;
+}
+.tableRowCell a{
+    color: #0C2172;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.tableRowCell{
+    color: #000000;
+    font-size: 14px;
+}

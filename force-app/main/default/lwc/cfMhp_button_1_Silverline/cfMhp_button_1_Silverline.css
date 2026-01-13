@@ -1,0 +1,37 @@
+.member-button--brand .vlocity-btn {
+    background-color: #248ABB;
+    border: 1px solid #248ABB;
+}
+
+.member-button--brand .vlocity-btn:hover {
+    background-color: #1c6c92;
+    border: 1px solid #1c6c92;
+}
+
+.member-button--outline .vlocity-btn {
+    color: #248ABB;
+    border: 1px solid #248ABB;
+}
+
+.member-button--outline .vlocity-btn:hover {
+    border: 1px solid #1c6c92;
+    color: #1c6c92;
+}
+
+.member-button--link .vlocity-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: #248ABB;
+}
+
+.member-button--link .vlocity-btn:hover {
+    color: #1c6c92;
+}
+
+.member-button--wide .vlocity-btn {
+    width: 100%;
+}
+
+.member-button--group {
+    width: max-content;
+}

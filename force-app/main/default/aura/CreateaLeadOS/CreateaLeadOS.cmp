@@ -1,0 +1,26 @@
+<aura:component implements="force:appHostable,flexipage:availableForAllPageTypes,flexipage:availableForRecordHome,force:hasRecordId,forceCommunity:availableForAllPageTypes,force:lightningQuickAction" access="global" >
+    <aura:handler event="aura:locationChange" action="{!c.destroyDockedPopup}"/>
+    <!-- <lightning:card title="SF Action" iconName="custom:custom18" /> -->   
+    <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-docked-composer-modal" aria-labelledby="dialog-heading-id-1" aria-describedby="dialog-content-id-1" aria-modal="true">
+        <div class="slds-modal__container">
+            <div class="slds-modal__content" id="modal-content-id">
+                <section class="slds-docked-composer slds-grid slds-grid_vertical">
+                    <header class="slds-docked-composer__header slds-grid slds-shrink-none" aria-live="assertive">
+                        <div class="slds-media slds-media_center slds-no-space">
+                            <div class="slds-media__body">
+                                <h2 class="slds-truncate" id="dialog-heading-id-1" title="Create a Lead">Create a Lead</h2>
+                            </div>
+                        </div>
+                        <div class="slds-col_bump-left slds-shrink-none">
+                            <lightning:buttonIcon iconName="utility:close" variant="bare" size="large" onclick="{! c.handleClick }" alternativeText="Close" title="Close" />
+                        </div>
+                    </header>
+                    <div class="slds-docked-composer__body" id="dialog-content-id-1">
+                        <c:mHPSFActionNewLeadDataEnglish name="SFAction"/>   
+                    </div>
+                </section>
+            </div>
+        </div>
+    </section>
+    <div class="slds-backdrop slds-backdrop_open"></div>
+</aura:component>

@@ -1,0 +1,51 @@
+/* .actionClass .vlocity-btn {
+    color: var(--mhp-brand, #760F82);
+    border: 1px solid var(--mhp-brand, #760F82);
+}
+
+.actionClass .vlocity-btn:hover {
+    border: 1px solid var(--mhp-brand-active, #5c0c64);
+    color: var(--mhp-brand-active, #5c0c64);
+} */
+
+.BlockAlignItems slot[vlocity_ins-block_block_slds]>div.slds-grid.slds-wrap{
+    align-items: center;
+}
+
+/* Applied on theme builder CSS to prevent scoping issue */
+/* .GroupIcon svg {
+    background: #760F82;
+} */
+
+.quick-resource__subtext {
+    font-size:16px;
+    width: fit-content;
+}
+
+.quick-resource__title {
+    padding-left: 1rem;
+    align-self: center;
+}
+
+@media screen and (max-width: 480px) {
+    .quick-resource {
+        padding: 1rem;
+    }
+
+    .quick-resource__title {
+        width: auto;
+    }
+
+    .quick-resource__subtext {
+        width: 100%;
+    }
+
+    .quick-resource__subtext-link {
+        padding: 0;
+    }
+
+    .quick-resource__link-icon {
+        padding: 0 0 12px 0.5rem;
+        align-self: flex-end;
+    }
+}

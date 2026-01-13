@@ -1,0 +1,411 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:false={cardLoaded} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: white; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-m-around_none " style="      
+         border: none;">
+          <div data-style-id="state0element0" class="slds-col  slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3ESelect%20a%20time%20range%20to%20filter%20your%20Claims%20Data.%3C/strong%3E%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col   slds-p-top_medium slds-m-bottom_medium claimsFilterWrapper slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col  slds-p-right_x-small slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-base-input-element data-style-id="state0element1block_element0_child"   card={card}  record={record}  type="date"  property-obj='\{"label":"Date From","format":"MM/DD/YYYY","outputFormat":"MM/DD/YYYY","name":"Block-0-Date-0","value":"","fieldBinding":"{dateFrom}"}'  styles='\{"label":{"color":"#706E6B","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1block_element1" class="slds-col  slds-p-right_x-small slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-base-input-element data-style-id="state0element1block_element1_child"   card={card}  record={record}  type="date"  property-obj='\{"label":"Date To","format":"MM/DD/YYYY","outputFormat":"MM/DD/YYYY","name":"Block-0-Date-1","value":"","fieldBinding":"{dateTo}"}'  styles='\{"label":{"color":"#706E6B","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1block_element2" class="slds-col  slds-text-align_left slds-p-top_large submitButton slds-size_1-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element1block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638531880017","type":"Custom","displayName":"Submit","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  hide-action-icon="true"  display-as-button="true"  button-variant="neutral"  styles='\{"label":{"color":"#0C2172","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element0" class="slds-col    slds-p-right_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+    border-radius:4px; height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element0block_element0" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+     height:320px;    " ><c-cf-mhp_pp-claims-home-claims-data-chart data-style-id="state0element2block_element0block_element0block_element0_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node=""  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-mhp_pp-claims-home-claims-data-chart>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element0block_element1" class="slds-col    slds-size_6-of-12  " data-rindex={rindex} style="      
+     height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element0" class="slds-col   slds-p-left_x-small slds-p-right_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element0block_element0" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px; height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0" class="slds-col   slds-border_bottom claimsChartWrapper slds-size_12-of-12  " data-rindex={rindex} style="     border-bottom: #8AC81A 4px solid; 
+    border-radius:4px; height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0block_element0" class="slds-col  slds-text-align_center slds-p-top_xx-large  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 64px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#96f2ee;%22%3E%7BpaidClaims%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0block_element1" class="slds-col  slds-text-align_center slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EPaid%20Claims%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0block_element2" class="slds-col  slds-text-align_center slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638434547749","type":"Custom","displayName":"View>","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  hide-action-icon="true"  styles='\{"label":{"color":"#0070D2","fontSize":"16px"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element0block_element1block_element0block_element0block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element0block_element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element0block_element1block_element1" class="slds-col   slds-p-left_x-small slds-p-right_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element1block_element0" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px; height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element1block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0" class="slds-col   slds-border_bottom  slds-size_12-of-12  " data-rindex={rindex} style="     border-bottom: #8AC81A 4px solid; 
+    border-radius:4px; height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0block_element0" class="slds-col  slds-text-align_center slds-p-top_xx-large  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 64px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#68ceee;%22%3E%7BpendingClaims%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0block_element1" class="slds-col  slds-text-align_center slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EPending&nbsp;Claims%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0block_element2" class="slds-col  slds-text-align_center slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638434547749","type":"Custom","displayName":"View>","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  hide-action-icon="true"  styles='\{"label":{"color":"#0070D2","fontSize":"16px"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element0block_element1block_element1block_element0block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element1block_element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element0block_element1block_element2" class="slds-col   slds-p-left_x-small slds-p-right_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element2block_element0" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px; height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element2block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0" class="slds-col   slds-border_bottom  slds-size_12-of-12  " data-rindex={rindex} style="     border-bottom: #8AC81A 4px solid; 
+    border-radius:4px; height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0block_element0" class="slds-col  slds-text-align_center slds-p-top_xx-large  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 64px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#2d9ced;%22%3E%7BdeniedClaims%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0block_element1" class="slds-col  slds-text-align_center slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EDenied%20Claims%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0block_element2" class="slds-col  slds-text-align_center slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 14px;" ><vlocity_ins-action data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638434547749","type":"Custom","displayName":"View>","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  hide-action-icon="true"  styles='\{"label":{"color":"#0070D2","fontSize":"16px"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element0block_element1block_element2block_element0block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element2block_element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element0block_element1block_element3" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3" class="slds-col   slds-m-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col   slds-p-right_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element3block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0block_element0" class="slds-col   slds-border_bottom  slds-size_12-of-12  " data-rindex={rindex} style="     border-bottom: #8AC81A 4px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0block_element0block_element0" class="slds-col   slds-border_top slds-border_right slds-border_left  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3block_element0block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0block_element0block_element0block_element0" class="slds-col  slds-text-align_center slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 64px;" ><vlocity_ins-output-field data-style-id="state0element3block_element0block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%7BoverallPlanResponsibility%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element0block_element0block_element0block_element1" class="slds-col  slds-text-align_center slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element3block_element0block_element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EOverall%20Plan%20Responsibility%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element0block_element0block_element0block_element2" class="slds-col  slds-text-align_center slds-p-top_medium slds-p-bottom_large  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element3block_element0block_element0block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638360395903","type":"Custom","displayName":"View >","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  hide-action-icon="true"  styles='\{"label":{"fontFamily":"","textAlign":"center","fontSize":"16px","color":"#0070D2"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3block_element1" class="slds-col   slds-p-right_x-small slds-p-left_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element3block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element1block_element0" class="slds-col   slds-border_bottom  slds-size_12-of-12  " data-rindex={rindex} style="     border-bottom: #8AC81A 4px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3block_element1block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element1block_element0block_element0" class="slds-col   slds-border_top slds-border_right slds-border_left  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3block_element1block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element1block_element0block_element0block_element0" class="slds-col  slds-text-align_center slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 64px;" ><vlocity_ins-output-field data-style-id="state0element3block_element1block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%7BoverallPatientResponsibility%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element1block_element0block_element0block_element1" class="slds-col  slds-text-align_center slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element3block_element1block_element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EOverall%20Patient%20Responsibility%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element1block_element0block_element0block_element2" class="slds-col  slds-text-align_center slds-p-top_medium slds-p-bottom_large  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element3block_element1block_element0block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638360395903","type":"Custom","displayName":"View >","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  hide-action-icon="true"  styles='\{"label":{"fontFamily":"","textAlign":"center","fontSize":"16px","color":"#0070D2"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3block_element2" class="slds-col   slds-p-left_x-small slds-p-right_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element3block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element2block_element0" class="slds-col   slds-border_bottom  slds-size_12-of-12  " data-rindex={rindex} style="     border-bottom: #8AC81A 4px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3block_element2block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element2block_element0block_element0" class="slds-col   slds-border_top slds-border_right slds-border_left  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3block_element2block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element2block_element0block_element0block_element0" class="slds-col  slds-text-align_center slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 64px;" ><vlocity_ins-output-field data-style-id="state0element3block_element2block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%7BtotalBilledCharges%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element2block_element0block_element0block_element1" class="slds-col  slds-text-align_center slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element3block_element2block_element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3ETotal%20Billed%20Charges%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element2block_element0block_element0block_element2" class="slds-col  slds-text-align_center slds-p-top_medium slds-p-bottom_large  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element3block_element2block_element0block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638360395903","type":"Custom","displayName":"View >","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  hide-action-icon="true"  styles='\{"label":{"fontFamily":"","textAlign":"center","fontSize":"16px","color":"#0070D2"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-m-around_none " style="      
+         border: none;">
+          <div data-style-id="state0element0" class="slds-col  slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%3Cstrong%3ESelect%20a%20time%20range%20to%20filter%20your%20Claims%20Data.%3C/strong%3E%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col   slds-p-top_medium slds-m-bottom_medium claimsFilterWrapper slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col  slds-p-right_x-small slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-base-input-element data-style-id="state0element1block_element0_child"   card={card}  record={record}  type="date"  property-obj='\{"label":"Date From","format":"MM/DD/YYYY","outputFormat":"MM/DD/YYYY","name":"Block-0-Date-0","value":"","fieldBinding":"{dateFrom}"}'  styles='\{"label":{"color":"#706E6B","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1block_element1" class="slds-col  slds-p-right_x-small slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-base-input-element data-style-id="state0element1block_element1_child"   card={card}  record={record}  type="date"  property-obj='\{"label":"Date To","format":"MM/DD/YYYY","outputFormat":"MM/DD/YYYY","name":"Block-0-Date-1","value":"","fieldBinding":"{dateTo}"}'  styles='\{"label":{"color":"#706E6B","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1block_element2" class="slds-col  slds-text-align_left slds-p-top_large submitButton slds-size_1-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element1block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638531880017","type":"Custom","displayName":"Submit","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  hide-action-icon="true"  display-as-button="true"  button-variant="neutral"  styles='\{"label":{"color":"#0C2172","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element0" class="slds-col    slds-p-right_x-small  slds-size_6-of-12  " data-rindex={rindex} style="      
+    border-radius:4px; height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element0block_element0" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+     height:320px;    " ><c-cf-mhp_pp-claims-home-claims-data-chart data-style-id="state0element2block_element0block_element0block_element0_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node=""  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-mhp_pp-claims-home-claims-data-chart>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element0block_element1" class="slds-col    slds-size_6-of-12  " data-rindex={rindex} style="      
+     height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element0" class="slds-col   slds-p-left_x-small slds-p-right_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element0block_element0" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px; height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0" class="slds-col   slds-border_bottom claimsChartWrapper slds-size_12-of-12  " data-rindex={rindex} style="     border-bottom: #8AC81A 4px solid; 
+    border-radius:4px; height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0block_element0" class="slds-col  slds-text-align_center slds-p-top_xx-large  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 64px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#96f2ee;%22%3E%7BpaidClaims%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0block_element1" class="slds-col  slds-text-align_center slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EPaid%20Claims%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0block_element2" class="slds-col  slds-text-align_center slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element2block_element0block_element1block_element0block_element0block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638434547749","type":"Custom","displayName":"View>","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  hide-action-icon="true"  styles='\{"label":{"color":"#0070D2","fontSize":"16px"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element0block_element1block_element0block_element0block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element0block_element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element0block_element1block_element1" class="slds-col   slds-p-left_x-small slds-p-right_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element1block_element0" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px; height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element1block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0" class="slds-col   slds-border_bottom  slds-size_12-of-12  " data-rindex={rindex} style="     border-bottom: #8AC81A 4px solid; 
+    border-radius:4px; height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0block_element0" class="slds-col  slds-text-align_center slds-p-top_xx-large  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 64px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#68ceee;%22%3E%7BpendingClaims%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0block_element1" class="slds-col  slds-text-align_center slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EPending&nbsp;Claims%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0block_element2" class="slds-col  slds-text-align_center slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element2block_element0block_element1block_element1block_element0block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638434547749","type":"Custom","displayName":"View>","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  hide-action-icon="true"  styles='\{"label":{"color":"#0070D2","fontSize":"16px"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element0block_element1block_element1block_element0block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element1block_element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element0block_element1block_element2" class="slds-col   slds-p-left_x-small slds-p-right_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element2block_element0" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px; height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element2block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0" class="slds-col   slds-border_bottom  slds-size_12-of-12  " data-rindex={rindex} style="     border-bottom: #8AC81A 4px solid; 
+    border-radius:4px; height:320px;    " >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0block_element0" class="slds-col  slds-text-align_center slds-p-top_xx-large  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 64px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#2d9ced;%22%3E%7BdeniedClaims%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0block_element1" class="slds-col  slds-text-align_center slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EDenied%20Claims%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0block_element2" class="slds-col  slds-text-align_center slds-p-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 14px;" ><vlocity_ins-action data-style-id="state0element2block_element0block_element1block_element2block_element0block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638434547749","type":"Custom","displayName":"View>","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  hide-action-icon="true"  styles='\{"label":{"color":"#0070D2","fontSize":"16px"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element0block_element1block_element2block_element0block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element2block_element0block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element0block_element1block_element3" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element2block_element0block_element1block_element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3" class="slds-col   slds-m-top_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col   slds-p-right_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element3block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0block_element0" class="slds-col   slds-border_bottom  slds-size_12-of-12  " data-rindex={rindex} style="     border-bottom: #8AC81A 4px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0block_element0block_element0" class="slds-col   slds-border_top slds-border_right slds-border_left  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3block_element0block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0block_element0block_element0block_element0" class="slds-col  slds-text-align_center slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 64px;" ><vlocity_ins-output-field data-style-id="state0element3block_element0block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%7BoverallPlanResponsibility%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element0block_element0block_element0block_element1" class="slds-col  slds-text-align_center slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element3block_element0block_element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EOverall%20Plan%20Responsibility%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element0block_element0block_element0block_element2" class="slds-col  slds-text-align_center slds-p-top_medium slds-p-bottom_large  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element3block_element0block_element0block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638360395903","type":"Custom","displayName":"View >","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  hide-action-icon="true"  styles='\{"label":{"fontFamily":"","textAlign":"center","fontSize":"16px","color":"#0070D2"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3block_element1" class="slds-col   slds-p-right_x-small slds-p-left_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element3block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element1block_element0" class="slds-col   slds-border_bottom  slds-size_12-of-12  " data-rindex={rindex} style="     border-bottom: #8AC81A 4px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3block_element1block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element1block_element0block_element0" class="slds-col   slds-border_top slds-border_right slds-border_left  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3block_element1block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element1block_element0block_element0block_element0" class="slds-col  slds-text-align_center slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 64px;" ><vlocity_ins-output-field data-style-id="state0element3block_element1block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%7BoverallPatientResponsibility%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element1block_element0block_element0block_element1" class="slds-col  slds-text-align_center slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element3block_element1block_element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EOverall%20Patient%20Responsibility%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element1block_element0block_element0block_element2" class="slds-col  slds-text-align_center slds-p-top_medium slds-p-bottom_large  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element3block_element1block_element0block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638360395903","type":"Custom","displayName":"View >","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  hide-action-icon="true"  styles='\{"label":{"fontFamily":"","textAlign":"center","fontSize":"16px","color":"#0070D2"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3block_element2" class="slds-col   slds-p-left_x-small slds-p-right_x-small  slds-size_4-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element3block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element2block_element0" class="slds-col   slds-border_bottom  slds-size_12-of-12  " data-rindex={rindex} style="     border-bottom: #8AC81A 4px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3block_element2block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element2block_element0block_element0" class="slds-col   slds-border_top slds-border_right slds-border_left  slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3block_element2block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element2block_element0block_element0block_element0" class="slds-col  slds-text-align_center slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 64px;" ><vlocity_ins-output-field data-style-id="state0element3block_element2block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3E%7BtotalBilledCharges%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element2block_element0block_element0block_element1" class="slds-col  slds-text-align_center slds-p-top_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 18px;" ><vlocity_ins-output-field data-style-id="state0element3block_element2block_element0block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3ETotal%20Billed%20Charges%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element2block_element0block_element0block_element2" class="slds-col  slds-text-align_center slds-p-top_medium slds-p-bottom_large  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element3block_element2block_element0block_element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638360395903","type":"Custom","displayName":"View >","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  hide-action-icon="true"  styles='\{"label":{"fontFamily":"","textAlign":"center","fontSize":"16px","color":"#0070D2"}}'  theme="slds"  ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

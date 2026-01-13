@@ -1,0 +1,14 @@
+.buttonsWrapper .slds-grid{
+    justify-content: flex-end;
+}
+.resulttable .tableRowCell a {
+    color: #0C2172 !important;
+}
+@media only screen and (max-width: 1240px) {
+    .resulttable{
+        width: 25%;
+    }
+}
+.calendar-div.slds-datepicker {
+    transform: translateX(-50px) !important;
+}

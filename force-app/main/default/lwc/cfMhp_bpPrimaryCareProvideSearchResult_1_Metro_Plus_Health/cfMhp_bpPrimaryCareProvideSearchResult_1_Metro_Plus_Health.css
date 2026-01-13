@@ -1,0 +1,15 @@
+.findCareInfo .slds-rich-text-editor__output{
+    line-height: 2;
+}
+
+.findCareResultsDataBox{
+    min-height: 130px;
+}
+
+.findCareResultsDataBoxLeft{
+    min-height: 140px;
+}
+
+.keyWordDisc{
+    width: auto;
+}

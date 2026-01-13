@@ -1,0 +1,16 @@
+.paginationButtonWrapper button{
+    background: none !important;
+    border: none;
+    color: #760F82;
+    font-size: 12px;
+    padding: 0;
+}
+
+.paginationButton{
+    background: none;
+    padding: 0;
+}
+.vloc-ins-selected-page {
+    text-decoration: underline;
+    color: #760F82;
+}

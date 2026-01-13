@@ -1,0 +1,69 @@
+.findCareInfo .slds-rich-text-editor__output{
+    line-height: 2;
+}
+.newSearchButton button{
+    border: 1px solid #0C2172;
+    border-radius: 4px;
+}
+
+.findCareResultsbottom{
+    justify-content: space-between;
+}
+
+.findCareResultsbottomWrapper div[vlocity_ins-block_block_slds].slds-grid.slds-wrap div.slds-col.slds-size_1-of-1 div[c-cfmhp_ppfindcaresearchresults_cfmhp_ppfindcaresearchresults].slds-grid.slds-wrap{
+    justify-content: space-between;
+}
+
+.getMilesGet div[vlocity_ins-block_block_slds].slds-grid.slds-wrap div[c-cfmhp_ppfindcaresearchresults_cfmhp_ppfindcaresearchresults].slds-grid.slds-wrap{
+    justify-content: flex-start !important;
+}
+
+.findCareResultsDataBox{
+    min-height: 60px;
+}
+
+.findCareResultsDataBoxLeft{
+    min-height: 160px;
+}
+
+.keyWordDisc{
+    width: auto;
+}
+
+.wheelChairIcon{
+    position: relative;
+    top: -4px;
+}
+
+.innerwheelChairIcon{
+    position: relative;
+    top: 0px;
+}
+
+
+.findCareMap .slds-map:before{
+    padding-top: 0;
+}
+.acceptingCretiria{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+.slds-map iframe{
+    position: realtive;
+}
+.findcareBorder{
+box-shadow: inset 0px 1px 0px rgba(221, 219, 218, 0.45);
+filter: drop-shadow(0px 1px 1px rgba(184, 175, 175, 0.5));
+}
+
+@media only screen and (max-width: 1200px) {
+    .newSearchButton, .getMilesGet{
+        width: auto !important;
+    }
+
+    .getDirection{
+        width: auto;
+    }
+}

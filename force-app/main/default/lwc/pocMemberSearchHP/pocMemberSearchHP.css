@@ -1,0 +1,15 @@
+/*pocMemberSearchHP.css*/
+.commonBtn{
+    min-width: 200px;
+    font-size: 13px;
+    display: block;
+    margin: auto;
+}
+
+.commonBtnFilled{
+    min-width: 200px;
+    background: #0C2172;
+    font-size: 13px;
+    display: block;
+    margin: auto;
+}

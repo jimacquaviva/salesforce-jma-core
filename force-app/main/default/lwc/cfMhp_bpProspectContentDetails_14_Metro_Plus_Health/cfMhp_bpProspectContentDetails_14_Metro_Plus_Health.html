@@ -1,0 +1,373 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card businessAccordion" style="background-color:#FFFFFF;      
+         ">
+          <div data-style-id="state0element0" class="slds-col   slds-border_bottom slds-p-around_small recordDetails slds-size_12-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;     border-bottom: #DDDBDA 1px solid; 
+         " >
+    <vlocity_ins-block data-style-id="state0element0_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="true"  label="Prospect Details"  styles='\{"label":{"color":"#0C2172","fontSize":"16px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0_child"   record={record}  card={card}  field-name="Title"  label="Title"  placeholder="--"  styles='\{"label":{"color":"","textDecoration":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element1_child"   record={record}  card={card}  field-name="Name"  label="Name"  placeholder="--"  styles='\{"label":{"color":"","textDecoration":""},"value":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element2_child"   record={record}  card={card}  field-name="MI"  label="MI"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":"#000000"}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element3_child"   record={record}  card={card}  field-name="LeadID"  label="Lead ID"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  mask="(###) ###-####"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element1" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element1_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element1block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element0_child"   record={record}  card={card}  field-name="ProductOfInterest"  label="Product of Interest"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":"#000000"}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element1_child"   record={record}  card={card}  field-name="Priority"  label="Priority"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":"#000000"}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element2_child"   record={record}  card={card}  field-name="Status"  label="Lead Status"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":"#000000"}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element3_child"   record={record}  card={card}  field-name="mphMember"  label="MHP Member ID"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element2" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element0block_element2_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element2block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element0_child"   record={record}  card={card}  field-name="DOB"  label="Date of Birth"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":"#000000"}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element1_child"   record={record}  card={card}  field-name="Age"  label="Age"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":"#248ABB"}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element2_child"   record={record}  card={card}  field-name="Gender"  label="Gender"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element3_child"   record={record}  card={card}  field-name="MaritalStatus"  label="Marital Status"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element3" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element0block_element3_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element3block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element3block_element0_child"   record={record}  card={card}  field-name="AnnualHouseholdIncome"  label="Annual Household Income"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="currency"  format="M/D/YYYY"  locale="en-US"  currency="USD"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element3block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element3block_element1_child"   record={record}  card={card}  field-name="IncomeType"  label="Income Type"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element3block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element3block_element2_child"   record={record}  card={card}  field-name="IncomeFrequency"  label="Income Frequency"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element3block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element3block_element3_child"   record={record}  card={card}  field-name="Employer"  label="Employer"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element4" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element4_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element4block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element4block_element0_child"   record={record}  card={card}  field-name="PreferredContactMethod"  label="Preferred Contact Method"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element4block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element4block_element1_child"   record={record}  card={card}  field-name="PreferredContactTime"  label="Preferred Contact Time"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element4block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element4block_element2_child"   record={record}  card={card}  field-name="ScheduledAppointmentDateTime"  label="Scheduled Appointment Date & Time"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="datetime"  format="M/D/YYYY, h:mm a"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element4block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element4block_element3_child"   record={record}  card={card}  field-name="NumberofHouseholdMembers"  label="Number of Household Members"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element5" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element0block_element5_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element5block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element5block_element0_child"   record={record}  card={card}  field-name="LanguageRead"  label="Language Read"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element5block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element5block_element1_child"   record={record}  card={card}  field-name="LanguageSpoken"  label="Language Spoken"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element5block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element5block_element2_child"   record={record}  card={card}  field-name="DoNotCall"  label="Do Not Call"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element5block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element5block_element3_child"   record={record}  card={card}  field-name="EmailOptOut"  label="Email Opt Out"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element6" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element0block_element6_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element6block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element6block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Email"  field-name="Email"  styles='\{"label":{"color":""},"value":{"color":"#248ABB"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element6block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element6block_element1_child"   record={record}  card={card}  field-name="WorkEmail"  label="Work Email"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":"#248ABB"}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element6block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element6block_element2_child"   record={record}  card={card}  field-name="Mobile"  label="Mobile"  placeholder="--"  styles='\{"label":{"color":""}}'  type="number"  mask="(###) ###-####"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element6block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element6block_element3_child"   record={record}  card={card}  field-name="Phone"  label="Phone"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element7" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element0block_element7_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element7block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element7block_element0_child"   record={record}  card={card}  field-name="WorkPhone"  label="Work Phone"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element7block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element7block_element1_child"   record={record}  card={card}  field-name="Extension"  label="Extension"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element7block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element7block_element2_child"   record={record}  card={card}  field-name="HealthInsuranceFor"  label="Health Insurance For"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element7block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element7block_element3_child"   record={record}  card={card}  field-name="RTCLead"  label="Reason to Close Lead"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element8" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element0block_element8_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element8block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element8block_element0_child"   record={record}  card={card}  field-name="mhpAccountName"  label="MHP Member Account Name"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-border_bottom slds-p-around_small recordDetails slds-size_12-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;     border-bottom: #DDDBDA 1px solid; 
+         " >
+    <vlocity_ins-block data-style-id="state0element1_child"  record={record}  card={card}  collapsed-by-default="true"  collapsible="true"  label="Address Information"  styles='\{"label":{"color":"#0C2172","fontSize":"16px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element1block_element0_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0block_element0" class="slds-col   slds-size_2-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element0block_element0_child"   record={record}  card={card}  field-name="AddressType"  label="Address Type"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element0block_element1" class="slds-col   slds-size_4-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element0block_element1_child"   record={record}  card={card}  field-name="Address"  label="Address"  placeholder="--"  styles='\{"label":{"color":"","textDecoration":""},"value":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element0block_element2" class="slds-col   slds-size_2-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element0block_element2_child"   record={record}  card={card}  field-name="Zip4"  label="Zip +4"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element0block_element3" class="slds-col   slds-size_2-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element0block_element3_child"   record={record}  card={card}  field-name="Borough"  label="Borough"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element0block_element4" class="slds-col   slds-size_2-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element0block_element4_child"   record={record}  card={card}  field-name="County"  label="County"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-border_bottom slds-p-around_small recordDetails slds-size_12-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;     border-bottom: #DDDBDA 1px solid; 
+         " >
+    <vlocity_ins-block data-style-id="state0element2_child"  record={record}  card={card}  collapsed-by-default="true"  collapsible="true"  label="Additional Information"  styles='\{"label":{"fontSize":"16px","color":"#0C2172"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element2block_element0_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element0_child"   record={record}  card={card}  field-name="EnrollmentEncounter"  label="Enrollment Encounter"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1_child"   record={record}  card={card}  field-name="HICNumber"  label="HIC Number"  placeholder="--"  styles='\{"label":{"color":"","textDecoration":""},"value":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element2_child"   record={record}  card={card}  field-name="CIN"  label="CIN"  placeholder="--"  styles='\{"label":{"color":"","textDecoration":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element3_child"   record={record}  card={card}  field-name="ImmigrationStatus"  label="Immigration Status"  placeholder="--"  styles='\{"label":{"color":"","textDecoration":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element1" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element2block_element1_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element1block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element2block_element1block_element0_child"   record={record}  card={card}  field-name="LeadEnrollmentDate"  label="Lead/Enrollment Date"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element1block_element1_child"   record={record}  card={card}  field-name="DisclosureAgreementConsent"  label="Disclosure Agreement Consent Date"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element1block_element2_child"   record={record}  card={card}  field-name="AgentProducer"  label="Agent/ Producer"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element1block_element3_child"   record={record}  card={card}  field-name="LOB"  label="Line of Business"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  format="M/D/YYYY, h:mm a"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element2" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element2block_element2_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element2block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element2block_element0_child"   record={record}  card={card}  field-name="LeadType"  label="Lead Type"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element2block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element2block_element2block_element1_child"   record={record}  card={card}  field-name="Notes"  label="Notes"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card businessAccordion" style="background-color:#FFFFFF;      
+         ">
+          <div data-style-id="state0element0" class="slds-col   slds-border_bottom slds-p-around_small recordDetails slds-size_12-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;     border-bottom: #DDDBDA 1px solid; 
+         " >
+    <vlocity_ins-block data-style-id="state0element0_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="true"  label="Prospect Details"  styles='\{"label":{"color":"#0C2172","fontSize":"16px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0_child"   record={record}  card={card}  field-name="Title"  label="Title"  placeholder="--"  styles='\{"label":{"color":"","textDecoration":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element1_child"   record={record}  card={card}  field-name="Name"  label="Name"  placeholder="--"  styles='\{"label":{"color":"","textDecoration":""},"value":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element2_child"   record={record}  card={card}  field-name="MI"  label="MI"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":"#000000"}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element3_child"   record={record}  card={card}  field-name="LeadID"  label="Lead ID"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  mask="(###) ###-####"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element1" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element1_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element1block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element0_child"   record={record}  card={card}  field-name="ProductOfInterest"  label="Product of Interest"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":"#000000"}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element1_child"   record={record}  card={card}  field-name="Priority"  label="Priority"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":"#000000"}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element2_child"   record={record}  card={card}  field-name="Status"  label="Lead Status"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":"#000000"}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element1block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element3_child"   record={record}  card={card}  field-name="mphMember"  label="MHP Member ID"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element2" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element0block_element2_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element2block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element0_child"   record={record}  card={card}  field-name="DOB"  label="Date of Birth"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":"#000000"}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element1_child"   record={record}  card={card}  field-name="Age"  label="Age"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":"#248ABB"}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element2_child"   record={record}  card={card}  field-name="Gender"  label="Gender"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element3_child"   record={record}  card={card}  field-name="MaritalStatus"  label="Marital Status"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element3" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element0block_element3_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element3block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element3block_element0_child"   record={record}  card={card}  field-name="AnnualHouseholdIncome"  label="Annual Household Income"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="currency"  format="M/D/YYYY"  locale="en-US"  currency="USD"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element3block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element3block_element1_child"   record={record}  card={card}  field-name="IncomeType"  label="Income Type"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element3block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element3block_element2_child"   record={record}  card={card}  field-name="IncomeFrequency"  label="Income Frequency"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element3block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element3block_element3_child"   record={record}  card={card}  field-name="Employer"  label="Employer"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element4" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element4_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element4block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element4block_element0_child"   record={record}  card={card}  field-name="PreferredContactMethod"  label="Preferred Contact Method"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element4block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element4block_element1_child"   record={record}  card={card}  field-name="PreferredContactTime"  label="Preferred Contact Time"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element4block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element4block_element2_child"   record={record}  card={card}  field-name="ScheduledAppointmentDateTime"  label="Scheduled Appointment Date & Time"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="datetime"  format="M/D/YYYY, h:mm a"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element4block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element4block_element3_child"   record={record}  card={card}  field-name="NumberofHouseholdMembers"  label="Number of Household Members"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element5" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element0block_element5_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element5block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element5block_element0_child"   record={record}  card={card}  field-name="LanguageRead"  label="Language Read"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element5block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element5block_element1_child"   record={record}  card={card}  field-name="LanguageSpoken"  label="Language Spoken"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element5block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element5block_element2_child"   record={record}  card={card}  field-name="DoNotCall"  label="Do Not Call"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element5block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element5block_element3_child"   record={record}  card={card}  field-name="EmailOptOut"  label="Email Opt Out"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element6" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element0block_element6_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element6block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element6block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Email"  field-name="Email"  styles='\{"label":{"color":""},"value":{"color":"#248ABB"}}'  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element6block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element6block_element1_child"   record={record}  card={card}  field-name="WorkEmail"  label="Work Email"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":"#248ABB"}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element6block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element6block_element2_child"   record={record}  card={card}  field-name="Mobile"  label="Mobile"  placeholder="--"  styles='\{"label":{"color":""}}'  type="number"  mask="(###) ###-####"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element6block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element6block_element3_child"   record={record}  card={card}  field-name="Phone"  label="Phone"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element7" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element0block_element7_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element7block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element7block_element0_child"   record={record}  card={card}  field-name="WorkPhone"  label="Work Phone"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element7block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element7block_element1_child"   record={record}  card={card}  field-name="Extension"  label="Extension"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element7block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0block_element7block_element2_child"   record={record}  card={card}  field-name="HealthInsuranceFor"  label="Health Insurance For"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element7block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element7block_element3_child"   record={record}  card={card}  field-name="RTCLead"  label="Reason to Close Lead"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element8" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element0block_element8_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element8block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element0block_element8block_element0_child"   record={record}  card={card}  field-name="mhpAccountName"  label="MHP Member Account Name"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col   slds-border_bottom slds-p-around_small recordDetails slds-size_12-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;     border-bottom: #DDDBDA 1px solid; 
+         " >
+    <vlocity_ins-block data-style-id="state0element1_child"  record={record}  card={card}  collapsed-by-default="true"  collapsible="true"  label="Address Information"  styles='\{"label":{"color":"#0C2172","fontSize":"16px"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element1block_element0_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0block_element0" class="slds-col   slds-size_2-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element0block_element0_child"   record={record}  card={card}  field-name="AddressType"  label="Address Type"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element0block_element1" class="slds-col   slds-size_4-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element0block_element1_child"   record={record}  card={card}  field-name="Address"  label="Address"  placeholder="--"  styles='\{"label":{"color":"","textDecoration":""},"value":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element0block_element2" class="slds-col   slds-size_2-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element0block_element2_child"   record={record}  card={card}  field-name="Zip4"  label="Zip +4"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element0block_element3" class="slds-col   slds-size_2-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element0block_element3_child"   record={record}  card={card}  field-name="Borough"  label="Borough"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element0block_element4" class="slds-col   slds-size_2-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element1block_element0block_element4_child"   record={record}  card={card}  field-name="County"  label="County"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-border_bottom slds-p-around_small recordDetails slds-size_12-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;     border-bottom: #DDDBDA 1px solid; 
+         " >
+    <vlocity_ins-block data-style-id="state0element2_child"  record={record}  card={card}  collapsed-by-default="true"  collapsible="true"  label="Additional Information"  styles='\{"label":{"fontSize":"16px","color":"#0C2172"}}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element2block_element0_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element0_child"   record={record}  card={card}  field-name="EnrollmentEncounter"  label="Enrollment Encounter"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1_child"   record={record}  card={card}  field-name="HICNumber"  label="HIC Number"  placeholder="--"  styles='\{"label":{"color":"","textDecoration":""},"value":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element2_child"   record={record}  card={card}  field-name="CIN"  label="CIN"  placeholder="--"  styles='\{"label":{"color":"","textDecoration":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element0block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element3_child"   record={record}  card={card}  field-name="ImmigrationStatus"  label="Immigration Status"  placeholder="--"  styles='\{"label":{"color":"","textDecoration":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element1" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element2block_element1_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element1block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element2block_element1block_element0_child"   record={record}  card={card}  field-name="LeadEnrollmentDate"  label="Lead/Enrollment Date"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element1block_element1_child"   record={record}  card={card}  field-name="DisclosureAgreementConsent"  label="Disclosure Agreement Consent Date"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element1block_element2_child"   record={record}  card={card}  field-name="AgentProducer"  label="Agent/ Producer"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element1block_element3_child"   record={record}  card={card}  field-name="LOB"  label="Line of Business"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  format="M/D/YYYY, h:mm a"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element2" class="slds-col   slds-p-around_x-small slds-m-left_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; " >
+    <vlocity_ins-block data-style-id="state0element2block_element2_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element2block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="     : #ccc 1px solid; 
+         " ><vlocity_ins-output-field data-style-id="state0element2block_element2block_element0_child"   record={record}  card={card}  field-name="LeadType"  label="Lead Type"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""}}'  type="text"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element2block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element2block_element2block_element1_child"   record={record}  card={card}  field-name="Notes"  label="Notes"  mask="(###) ###-####"  placeholder="--"  styles='\{"label":{"color":""},"value":{"color":""}}'  type="text"  format="M/D/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

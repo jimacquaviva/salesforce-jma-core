@@ -1,0 +1,78 @@
+.billingInvoicePayments .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    background: #FAFAF9;
+    font-size: 13px;
+    font-weight: bold;
+    border-bottom: solid 1px #DDDBDA;
+    border-top: solid 1px #DDDBDA;
+}
+
+.billingInvoicePayments .tableRowCell a{
+    color: #0070D2;
+    font-size: 13px;
+    /* color: #0070D2; */
+}
+
+.billingInvoicePayments .tableRowCell{
+    color: #000000;
+    font-size: 13px;
+}
+.billingInvoicePayments span{
+    overflow: inherit;
+}
+
+.billingInvoicePayments span> .sorted-icon.sort-direction,
+.billingInvoicePayments span> .hover-icon{
+    position: absolute !important;
+    top: 8px !important;
+}
+
+.billingInvoicePayments .vloc-ins-table-body {
+white-space: nowrap;
+}
+
+.billingTable > vlocity_ins-custom-lwc-wrapper > slot div.slds-is-relative{
+    overflow-x: auto;
+}
+
+/* CSS for Search */
+.billingInvoicePayments  .slds-grid .slds-form-element__label {
+    color: #000000;
+   font-size: 14px;
+}
+
+/* CSS for Collapsible block */
+.BillingTabBlockBalance .block-container .block-header[aria-label="Balance"] > .slds-button,
+.BillingTabBlock .block-container .block-header[aria-label="Invoices"] > .slds-button,
+.BillingTabBlock .block-container .block-header[aria-label="Payments"] > .slds-button  {
+  background-color: #F3F2F2;
+  border: 1px solid var(--mhp-brand-active, #F3F2F2);
+  width: 100%;
+  color: #3E3E3C;
+  font-size: 16px;
+  border-radius: 4px;
+}
+
+.BillingTabBlockBalance .block-container .block-header[aria-label="Balance"] > .slds-button:focus,
+.BillingTabBlock .block-container .block-header[aria-label="Invoices"] > .slds-button:focus,
+.BillingTabBlock .block-container .block-header[aria-label="Payments"] > .slds-button:focus {
+  -webkit-box-shadow: none;
+  -moz-box-shadow: none;
+  box-shadow: none;
+}
+.BillingTabContainer .blockSlot[vlocity_ins-block_block_slds] {
+  width: 100%;
+  padding: 0px;
+}
+
+.BillingTabContainer .BillingTabBlockBalance .blockSlot[vlocity_ins-block_block_slds] {
+  width: 100%;
+  padding-top: var(--lwc-spacingMedium,1rem);
+}
+
+.BillingTabContainer .block-container .block-header > button > span .blockLabel {
+  color: #3E3E3C;
+}
+.BillingTabContainer .block-container .block-header > button > span .blockLabel[vlocity_ins-block_block_slds] {
+  vertical-align: 0px;
+}

@@ -1,0 +1,15 @@
+.homePageCards{
+    padding: 0 1% 0 0;
+}
+.homePageCards:first-child{
+    padding: 0 1% 0 0;
+}
+.homePageCards:last-child{
+    padding-right: 0;
+}
+.homePageCards{
+	min-height: 220px;
+}
+.memberPageCards{
+    min-height:auto;
+}

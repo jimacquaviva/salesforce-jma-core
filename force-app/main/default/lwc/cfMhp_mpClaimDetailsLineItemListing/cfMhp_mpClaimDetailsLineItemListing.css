@@ -1,0 +1,13 @@
+.line-item-listing-mobile {
+    display: none;
+}
+
+@media screen and (max-width: 480px) {
+    .line-item-listing {
+        display: none;
+    }
+
+    .line-item-listing-mobile {
+        display: block;
+    }
+}

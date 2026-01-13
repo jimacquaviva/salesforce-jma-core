@@ -1,0 +1,47 @@
+.findCareInfo .slds-rich-text-editor__output{
+    line-height: 2;
+}
+
+.findCareResultsbottom{
+    justify-content: space-between;
+}
+
+.findCareResultsDataBox{
+    min-height: 130px;
+    padding-left: var(--lwc-spacingXLarge,2rem);
+}
+
+.findCareResultsDataBoxLeft{
+    min-height: 140px;
+}
+
+.block-right-container {
+    border-left: 1px solid #979797;
+}
+
+.keywords-container {
+    padding-left: var(--lwc-spacingLarge,1.5rem);
+}
+
+.distance-field {
+    padding-left: var(--lwc-spacingXxSmall,0.25rem);
+}
+
+@media screen and (max-width: 480px) {
+    .block-right-container {
+        border-left: none;
+    }
+
+    .findCareResultsDataBox{
+        min-height: 0;
+        padding-left: 0;
+    }
+
+    .findCareResultsDataBoxLeft{
+        min-height: 0;
+    }
+
+    .keywords-container, .distance-field {
+        padding-left: 0;
+    }
+}

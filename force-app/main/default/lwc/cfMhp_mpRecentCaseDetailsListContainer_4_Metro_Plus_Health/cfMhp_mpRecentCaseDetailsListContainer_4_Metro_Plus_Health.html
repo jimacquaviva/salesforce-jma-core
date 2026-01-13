@@ -1,0 +1,101 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-m-around_x-small " style="background-color:#FFFFFF;      
+         ">
+          <div data-style-id="state0element0" class="slds-col  slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size:14px;" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ECreated%20Date%20&amp;%20Time:%20%7BCreatedDate%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col  slds-p-top_x-small slds-p-bottom_x-small slds-p-left_x-small  slds-size_1-of-12  " data-rindex={rindex} style="      
+         font-size:14px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3ECase%20#:%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2" class="slds-col  slds-text-align_left slds-p-top_x-small slds-p-left_xx-small  slds-size_11-of-12  " data-rindex={rindex} style="      
+         width:auto;
+color: #0070D2;
+font-size:14px;" ><vlocity_ins-flex-action data-style-id="state0element2_child"  tracking-obj={_childCardTrackingObj}  class= "state0element2_child flexActionElement" 
+        data-action-element-class="state0element2_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actioncasenumberhyperlink"   state-obj={record}  card={card}  record={record}  label="\{CaseNumber}"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"flex-action-1653055131288","type":"Custom","targetType":"Record","openUrlIn":"New Tab/Window","Record":{"targetName":"Case","targetAction":"view","targetId":"{Id}"}},"key":"1653054828574-7wogimb4m","label":"Action","draggable":false,"isOpen":true,"actionIndex":0}]'  hide-action-icon="true"  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element3" class="slds-col  slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size:14px;" ><vlocity_ins-output-field data-style-id="state0element3_child"   card={card}  record={record}  merge-field="%3Cdiv%3EType:%20%7BType%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element4" class="slds-col  slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size:14px;" ><vlocity_ins-output-field data-style-id="state0element4_child"   card={card}  record={record}  merge-field="%3Cdiv%3ESub-Type:%20%7BSubType%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element5" class="slds-col  slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size:14px;" ><vlocity_ins-output-field data-style-id="state0element5_child"   card={card}  record={record}  merge-field="%3Cdiv%3EStatus:%20%7BStatus%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state><vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="1" data-rindex={rindex} class="cf-vlocity-state-1 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state1element0" class="slds-col   slds-size_12-of-12  " data-rindex={rindex} style="      
+         text-align: center;
+font-weight: 700;
+color: #444444;" ><vlocity_ins-output-field data-style-id="state1element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ENO%20RECORDS%20TO%20DISPLAY%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-m-around_x-small " style="background-color:#FFFFFF;      
+         ">
+          <div data-style-id="state0element0" class="slds-col  slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size:14px;" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ECreated%20Date%20&amp;%20Time:%20%7BCreatedDate%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col  slds-p-top_x-small slds-p-bottom_x-small slds-p-left_x-small  slds-size_1-of-12  " data-rindex={rindex} style="      
+         font-size:14px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3ECase%20#:%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2" class="slds-col  slds-text-align_left slds-p-top_x-small slds-p-left_xx-small  slds-size_11-of-12  " data-rindex={rindex} style="      
+         width:auto;
+color: #0070D2;
+font-size:14px;" ><vlocity_ins-flex-action data-style-id="state0element2_child"  tracking-obj={_childCardTrackingObj}  class= "state0element2_child flexActionElement" 
+        data-action-element-class="state0element2_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actioncasenumberhyperlink"   state-obj={record}  card={card}  record={record}  label="\{CaseNumber}"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"flex-action-1653055131288","type":"Custom","targetType":"Record","openUrlIn":"New Tab/Window","Record":{"targetName":"Case","targetAction":"view","targetId":"{Id}"}},"key":"1653054828574-7wogimb4m","label":"Action","draggable":false,"isOpen":true,"actionIndex":0}]'  hide-action-icon="true"  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element3" class="slds-col  slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size:14px;" ><vlocity_ins-output-field data-style-id="state0element3_child"   card={card}  record={record}  merge-field="%3Cdiv%3EType:%20%7BType%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element4" class="slds-col  slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size:14px;" ><vlocity_ins-output-field data-style-id="state0element4_child"   card={card}  record={record}  merge-field="%3Cdiv%3ESub-Type:%20%7BSubType%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element5" class="slds-col  slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size:14px;" ><vlocity_ins-output-field data-style-id="state0element5_child"   card={card}  record={record}  merge-field="%3Cdiv%3EStatus:%20%7BStatus%7D%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state><vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="1" data-rindex={rindex} class="cf-vlocity-state-1 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state1element0" class="slds-col   slds-size_12-of-12  " data-rindex={rindex} style="      
+         text-align: center;
+font-weight: 700;
+color: #444444;" ><vlocity_ins-output-field data-style-id="state1element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ENO%20RECORDS%20TO%20DISPLAY%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

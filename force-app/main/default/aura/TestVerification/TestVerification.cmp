@@ -1,0 +1,11 @@
+<aura:component implements="flexipage:availableForAllPageTypes,force:appHostable" access="global">
+    <!--Declare Attributes-->
+    <aura:attribute name="customerId" type="String" />
+    <aura:attribute name="aniVal" type="String" />
+    <!--Declare Handlers-->
+    <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+
+   <aura:attribute name="prefill" type="Object"/>
+    <c:mHPM360VerificationLauncherEnglish  layout="lightning" prefill="{!v.prefill}" onutilitybarclose="{!c.closeUtility}"  onopenspinner="{!c.openSpinner}"/>
+    
+</aura:component>

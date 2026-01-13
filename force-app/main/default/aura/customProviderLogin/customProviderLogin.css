@@ -1,0 +1,116 @@
+.THIS {
+  display: grid;
+  grid-template-rows: 60px 3fr 1fr 1fr;
+  min-height: 100vh;
+}
+
+.THIS .header {
+  width: 100%;
+  grid-row: 1/2;
+  background-color: var(--headerBackground, #3d3d3d);
+  display: flex;
+}
+
+.THIS .header-content {
+  margin: 12px 24px;
+}
+
+.THIS .main-background {
+  grid-row: 2 / 4;
+  grid-column: 1 / 2;
+  background: hsl(0, 0%, 34%);
+  background-image: url("/sfsites/c/resource/ProviderPortalLoginBackground");
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: right;
+}
+
+.THIS .footer {
+  grid-row: 4 / -1;
+  grid-column: 1 / 2;
+  background-color: #0C2172;
+  /*var(--footerColor, hsla(0, 0%, 24%, 1));*/
+}
+
+.THIS .main-content-container {
+  grid-row: 2 / -1;
+  grid-column: 1 / 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.THIS .floating-content {
+  margin-bottom: 10px;
+}
+
+.THIS .main-content {
+  grid-column: 1 / 2;
+  background: white;
+  border-radius: 5px;
+  min-width: var(--cardMinimumWidth, 450px);
+}
+
+.THIS .salesforceIdentityLoginForm2 > div:last-child {
+  	display: flex;
+  	flex-direction: column;
+  	align-items: center;
+  	vertical-align: middle;
+	justify-content: center;
+}
+
+.THIS .selfRegister {
+  display: none;
+}
+
+.THIS .salesforceIdentityLoginForm2 > div:last-child > span {
+  margin-bottom: 16px;
+}
+
+.THIS .salesforceIdentityLoginForm2 > div:last-child > span > a {
+  color: #0c2172; 
+}
+
+.THIS .inputContainer {
+  display: flex;
+  align-items: center;
+}
+
+.THIS .inputContainer > .uiInput {
+  width: 100%;
+  margin-right: 24px;
+}
+
+.THIS .inputContainer > .uiInput > .inputBox {
+  width: 100%;
+}
+
+.THIS .main-content-container .cb-section_row > .cb-section_column {
+  padding: 50px 36px 36px 36px;
+}
+
+.THIS .main-content-container .cb-section_row > .cb-section_column > div > div {
+  padding: 0 24px;
+}
+
+.THIS .main-content-container .cb-section_row > .cb-section_column > div > div:last-child {
+  padding: 0;
+}
+
+.THIS .main-content-container #sfdc_password_container {
+  margin-bottom: 48px;
+}
+
+.THIS .joinAction a{
+    min-height: auto !important;
+}
+
+.THIS .floating-content{
+    text-align: center;
+}
+
+.THIS .floating-content img{
+    max-width: 80% !important;
+    margin:auto;
+}

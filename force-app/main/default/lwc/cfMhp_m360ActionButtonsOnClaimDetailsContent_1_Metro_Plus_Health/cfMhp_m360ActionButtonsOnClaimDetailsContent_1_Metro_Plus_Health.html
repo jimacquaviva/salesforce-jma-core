@@ -1,0 +1,71 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-bottom_xx-small slds-p-top_xx-small " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col  slds-p-bottom_small slds-p-top_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 14px;
+line-height: 17px;" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EClick%20a%20button%20below%20to%20take%20action%20on%20this%20claim.%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col  slds-text-align_left  slds-p-top_small ClaimDetailsButton slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-style: normal;
+font-weight: bold;
+font-size: 14px;
+line-height: 17px;" ><vlocity_ins-flex-action data-style-id="state0element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element1_child flexActionElement" 
+        data-action-element-class="state0element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionexplanationofbenefits"   record={record}  card={card}  state-obj={record}  hide-action-icon="true"  styles='\{"label":{"textAlign":"","color":""}}'  display-as-button="true"  button-variant="outline-brand"  action-list='\[{"stateObj":"{record}","card":"{card}","record":"{record}","stateAction":{"id":"flex-action-1674573961181","type":"Event","displayName":"Explanation of Benefits","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","eventName":"ViewEOB","message":"viewEOBEvent","actionConditions":{"id":"state-condition-object","isParent":true,"group":[]},"hasExtraParams":true,"extraParams":{"memberNumber":"{Params.memberNumber}","claimNumber":"{Params.ClaimNumberReport}","EOBfired":"true","LOB":"{Params.LOB}"}},"hideActionIcon":true,"styles":{"label":{"textAlign":"","color":""}},"displayAsButton":true,"buttonVariant":"outline-brand","key":"1663222263500-bzv23d9z7","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  label="Download Explanation of Benefits"  icon-name="standard-default"  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-bottom_xx-small slds-p-top_xx-small " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col  slds-p-bottom_small slds-p-top_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 14px;
+line-height: 17px;" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3EClick%20a%20button%20below%20to%20take%20action%20on%20this%20claim.%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col  slds-text-align_left  slds-p-top_small ClaimDetailsButton slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-style: normal;
+font-weight: bold;
+font-size: 14px;
+line-height: 17px;" ><vlocity_ins-flex-action data-style-id="state0element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element1_child flexActionElement" 
+        data-action-element-class="state0element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionexplanationofbenefits"   record={record}  card={card}  state-obj={record}  hide-action-icon="true"  styles='\{"label":{"textAlign":"","color":""}}'  display-as-button="true"  button-variant="outline-brand"  action-list='\[{"stateObj":"{record}","card":"{card}","record":"{record}","stateAction":{"id":"flex-action-1674573961181","type":"Event","displayName":"Explanation of Benefits","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","eventName":"ViewEOB","message":"viewEOBEvent","actionConditions":{"id":"state-condition-object","isParent":true,"group":[]},"hasExtraParams":true,"extraParams":{"memberNumber":"{Params.memberNumber}","claimNumber":"{Params.ClaimNumberReport}","EOBfired":"true","LOB":"{Params.LOB}"}},"hideActionIcon":true,"styles":{"label":{"textAlign":"","color":""}},"displayAsButton":true,"buttonVariant":"outline-brand","key":"1663222263500-bzv23d9z7","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  label="Download Explanation of Benefits"  icon-name="standard-default"  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

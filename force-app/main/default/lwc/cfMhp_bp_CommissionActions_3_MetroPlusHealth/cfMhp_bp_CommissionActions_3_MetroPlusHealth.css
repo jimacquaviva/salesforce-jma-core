@@ -1,0 +1,15 @@
+.menu-item-label {
+    text-align: left !important;
+    color:#3C3C3C !important;
+}
+.menu-item-label:hover{
+    color:#248ABB !important;
+}
+
+.centerItem{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold !important;
+    border-color : #3c3c3c !important;
+}

@@ -1,0 +1,57 @@
+<template>
+    <div class="slds-grid slds-wrap">
+        <div class="slds-col slds-size_1-of-6"></div>
+
+        <div class="slds-col slds-size_2-of-6">
+            <template for:each={membersData} for:item="element">
+                <template if:false={selectAll}>
+                    <lightning-input key={element.memberNumber} if:false={element.isSelected} style="text-align: left;"
+                        type="checkbox" label={element.label} name={element.memberNumber} onchange={changeMethod}>
+                    </lightning-input>
+                    <lightning-input key={element.memberNumber} if:true={element.isSelected} style="text-align: left;"
+                        checked type="checkbox" label={element.label} name={element.memberNumber}
+                        onchange={changeMethod}></lightning-input>
+                </template>
+                <template if:true={selectAll}>
+                    <lightning-input key={element.memberNumber} style="text-align: left;" checked type="checkbox"
+                        label={element.label} data-id={element.memberNumber} name={element.memberNumber}
+                        onchange={changeMethod}></lightning-input>
+                </template>
+            </template>
+        </div>
+
+        <div class="slds-col slds-size_2-of-6">
+                <div class="slds-col slds-size_2-of-6">
+                    <lightning-button variant="base" label="Download" title="Looks like a link"
+                        onclick={onDownloadIdCard} class="slds-m-left_x-small"></lightning-button>
+                    <vlocity_ins-tooltip content="Click here to Download ID Cards" icon-name="utility:info">
+                    </vlocity_ins-tooltip>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <template for:each={membersData} for:item="ele">
+        <div key={ele.memberNumber} if:true={ele.isSelected}>
+            <div if:true={ele.imageFrontView}
+                class="imageBox slds-m-horizontal_large slds-grid slds-wrap slds-m-bottom_large">
+                <div if:true={ele.isSelected} class="slds-col slds-size_1-of-2">
+                    <img src={ele.imageFrontView} />
+                </div>
+                <div if:true={ele.isSelected} class="slds-col slds-size_1-of-2">
+                    <img src={ele.imageBackView} />
+                </div>
+                <br />
+            </div>
+        </div>
+        <div key={ele.memberNumber} if:true={ele.isSelected}>
+            <div if:false={ele.imageBackView} class="imageBox slds-m-horizontal_large slds-m-bottom_large">
+                ID card is not available for {ele.label}
+            </div>
+        </div>
+    </template>
+
+
+
+    <lightning-spinner if:true={showSpinner}></lightning-spinner>
+</template>

@@ -1,0 +1,81 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col   slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-weight: 400;
+font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3EIf%20you%20need%20to%20make%20any%20changes%20to%20your%20authorization%20request,%20please%20contact%20the%20UM%20Department%20at%201-800-303-9626.%20Requests%20for%20ongoing/concurrent%20services%20all%20ready%20in%20place%20cannot%20be%20submitted%20via%20portal.%20If%20you%20need%20to%20request%20an%20ongoing/concurrent%20authorization,%20please%20submit%20your%20request%20via%20fax%20utilizing%20the%20fax%20number%20associated%20with%20the%20specific%20service.%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         font-weight: 400;
+font-size: 16px;
+width:auto;" ><vlocity_ins-flex-action data-style-id="state0element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element1_child flexActionElement" 
+        data-action-element-class="state0element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionclickhere"   state-obj={record}  card={card}  record={record}  label="Click here"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"flex-action-1651665101778","type":"Flyout","openUrlIn":"Current Window","flyoutType":"childCard","openFlyoutIn":"Modal","channelName":"close_modal","cardNode":"","cardName":"mhp_ppDisplayFaxDetailsForCreateAuth","flyoutLwc":"mhp_ppDisplayFaxDetailsForCreateAuth"},"key":"1651664964519-uju2zwtl5","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  hide-action-icon="true"  styles='\{"label":{"color":"#0C2172","fontSize":"16px"}}'  flyout-channel="close_modal"  flyout-details='\{"openFlyoutIn":"Modal"}'  theme="slds"  ><div slot="modalflyout" class="actionclickhereaction0" > <c-cf-mhp_pp-display-fax-details-for-create-auth data-style-id="state0element1_child"  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  object-api-name={objectApiName}  parent-attribute='\{}'  ></c-cf-mhp_pp-display-fax-details-for-create-auth></div></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element2" class="slds-col   slds-large-size_11-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-weight: 400;
+font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&nbsp;for%20the%20list%20of%20faxes.%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3" class="slds-col   slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-weight: 400;
+font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element3_child"   card={card}  record={record}  merge-field="%3Cdiv%3EIf%20you%20need%20to%20submit%20an%20appeal,%20you%20can%20send%20the%20appeal%20by%20fax%20(1-212-908-8824)%20or%20by%20mail%20(Attention%20Appeals%20Coordinator,%20MetroPlusHealth%20Plan,%20Utilization%20Management%20Department,%2050%20Water%20Street.%207th%20Floor,%20New%20York,%20NY%2010004.%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col   slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-weight: 400;
+font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3EIf%20you%20need%20to%20make%20any%20changes%20to%20your%20authorization%20request,%20please%20contact%20the%20UM%20Department%20at%201-800-303-9626.%20Requests%20for%20ongoing/concurrent%20services%20all%20ready%20in%20place%20cannot%20be%20submitted%20via%20portal.%20If%20you%20need%20to%20request%20an%20ongoing/concurrent%20authorization,%20please%20submit%20your%20request%20via%20fax%20utilizing%20the%20fax%20number%20associated%20with%20the%20specific%20service.%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         font-weight: 400;
+font-size: 16px;
+width:auto;" ><vlocity_ins-flex-action data-style-id="state0element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element1_child flexActionElement" 
+        data-action-element-class="state0element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionclickhere"   state-obj={record}  card={card}  record={record}  label="Click here"  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"flex-action-1651665101778","type":"Flyout","openUrlIn":"Current Window","flyoutType":"childCard","openFlyoutIn":"Modal","channelName":"close_modal","cardNode":"","cardName":"mhp_ppDisplayFaxDetailsForCreateAuth","flyoutLwc":"mhp_ppDisplayFaxDetailsForCreateAuth"},"key":"1651664964519-uju2zwtl5","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  hide-action-icon="true"  styles='\{"label":{"color":"#0C2172","fontSize":"16px"}}'  flyout-channel="close_modal"  flyout-details='\{"openFlyoutIn":"Modal"}'  theme="slds"  ><div slot="modalflyout" class="actionclickhereaction0" > <c-cf-mhp_pp-display-fax-details-for-create-auth data-style-id="state0element1_child"  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  object-api-name={objectApiName}  parent-attribute='\{}'  ></c-cf-mhp_pp-display-fax-details-for-create-auth></div></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element2" class="slds-col   slds-large-size_11-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-weight: 400;
+font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&nbsp;for%20the%20list%20of%20faxes.%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3" class="slds-col   slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-weight: 400;
+font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element3_child"   card={card}  record={record}  merge-field="%3Cdiv%3EIf%20you%20need%20to%20submit%20an%20appeal,%20you%20can%20send%20the%20appeal%20by%20fax%20(1-212-908-8824)%20or%20by%20mail%20(Attention%20Appeals%20Coordinator,%20MetroPlusHealth%20Plan,%20Utilization%20Management%20Department,%2050%20Water%20Street.%207th%20Floor,%20New%20York,%20NY%2010004.%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

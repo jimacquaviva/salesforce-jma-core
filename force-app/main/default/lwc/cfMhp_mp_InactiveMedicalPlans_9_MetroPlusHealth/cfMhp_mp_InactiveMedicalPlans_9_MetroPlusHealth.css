@@ -1,0 +1,25 @@
+.inActiveMedicalPlans .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    background: #FAFAF9;
+    font-weight: bold;
+    border-bottom: solid 1px #DDDBDA;
+    border-top: solid 1px #DDDBDA;
+}
+
+.inActiveMedicalPlans .tableRowCell a{
+    color: #0C2172;
+    /* color: #0070D2; */
+}
+
+.inActiveMedicalPlans .tableRowCell{
+    color: #000000;
+}
+.inActiveMedicalPlans span{
+    overflow: inherit;
+}
+
+.inActiveMedicalPlans span> .sorted-icon.sort-direction,
+.inActiveMedicalPlans span> .hover-icon{
+    position: absolute !important;
+    top: 8px !important;
+}

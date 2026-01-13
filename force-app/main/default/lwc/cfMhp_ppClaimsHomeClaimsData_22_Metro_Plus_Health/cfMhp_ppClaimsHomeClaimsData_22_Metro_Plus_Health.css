@@ -1,0 +1,12 @@
+.claimsFilterWrapper .slds-grid{
+    align-items: flex-end;
+}
+
+.claimsChartWrapper .slds-grid{
+    align-items: center;
+}
+
+.submitButton button{
+    border: 1px solid #0C2172;
+    border-radius: 4px;
+}

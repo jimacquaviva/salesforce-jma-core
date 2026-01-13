@@ -1,0 +1,15 @@
+/*mhp_customLWCOpenNewWindow.css*/
+.customStyling{
+    background-color: transparent; 
+    background-repeat: no-repeat; 
+    overflow: hidden;  
+    /* outline: none;  */
+    background: none !important; 
+    border: none !important; 
+    color: #0C2172;
+    font-size: 16px;
+}
+
+lightning-button:focus {
+    outline: 1
+}

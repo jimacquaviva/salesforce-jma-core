@@ -1,0 +1,14 @@
+<template>
+    <lightning-progress-indicator
+        current-step={currentStep}
+        type="path" 
+        variant="base">
+            <template for:each={progressSteps} for:item="step">
+                <lightning-progress-step 
+                    label={step.label} 
+                    value={step.value} 
+                    key={step.label} class="newSteps">
+                </lightning-progress-step>
+            </template>
+    </lightning-progress-indicator>
+</template>

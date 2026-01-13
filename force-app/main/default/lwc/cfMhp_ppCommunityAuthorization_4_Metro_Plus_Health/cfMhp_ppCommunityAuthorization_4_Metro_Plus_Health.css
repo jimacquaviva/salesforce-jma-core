@@ -1,0 +1,13 @@
+.authorizationWrapper article{
+    border: none;
+}
+
+div[c-mhpppauthorizationtabenglish_mhpppauthorizationtabenglish]{
+    border: none !important;
+}
+
+@media only screen and (max-width: 1025px) {
+    .authorizationTabsButton{
+        min-width: 25%;
+    }
+}

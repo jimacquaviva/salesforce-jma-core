@@ -1,0 +1,68 @@
+.findCareToolTip{
+    position: absolute;
+    top: 0;
+    right: 0;
+    height: 41px;
+    text-align: right;
+}
+
+.findCareToolTipQuestion{
+    position: absolute;
+    right: 8px;
+    border: solid 2px #dddada;
+    border-radius: 100px;
+    width: 25px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.findCareToolTipText{
+    display: none;
+    min-width: 150px;
+}
+
+.findCareToolTip:hover .findCareToolTipText{
+    position: absolute;
+    width: 240px;
+    z-index: 1;
+    background: #dddada;
+    color: black;
+    border-radius: 5px;
+    text-align: center;
+    padding-top: 5px;
+    padding-bottom: 2px;
+    top: -46px;
+    right: -8px;
+    left: auto;
+    padding-left: 5px;
+    padding-right: 5px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.findCareToolTip:hover .findCareToolTipText:after{
+    content: '';
+    position: absolute;
+    bottom: -9px;
+    width: 0px;
+    height: 0px;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+    border-top: 10px solid #dddada;
+    left: auto;
+    right: 17px;
+}
+
+.findCareBoxfirst .findCareToolTip:hover .findCareToolTipText{
+    position: absolute;
+    right: -44px !important;
+}
+
+.findCareBoxfirst .findCareToolTip:hover .findCareToolTipText:after{
+    content: '';
+    position: absolute;
+    right: 54px !important;
+}

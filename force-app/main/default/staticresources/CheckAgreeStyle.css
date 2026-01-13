@@ -1,0 +1,72 @@
+.slds-modal{
+    text-align: left;
+    color: #000;
+}
+
+.slds-modal__container p{
+    font-size: 16px;
+}
+
+.vlc-separator[vlocity_ins-omniscriptStep_omniscriptStep] {
+    width: 11rem !important;
+}
+
+/* .vlocity-btn{
+    font-size: 16px;
+    padding-top: 3px;
+} */
+
+article[c-mhpsfnewleaddataenglish_mhpsfnewleaddataenglish]{
+    font-family: Roboto, Helvetica, Arial, sans-serif;
+}
+
+article[c-mhpsfnewleaddataenglish_mhpsfnewleaddataenglish] p,
+article[c-mhpsfnewleaddataenglish_mhpsfnewleaddataenglish] div{
+    font-size: 13px;
+}
+
+article[c-mhpsfnewleaddataenglish_mhpsfnewleaddataenglish] .slds-grid_align-end.omniscript-button-position{
+    margin-top: -40px;
+}
+
+/*.slds-relative-tooltip span[vlocity_ins-input_input_slds]{
+    color: red !important;
+    font-weight: 700 !important;
+}*/
+
+.forceChatterPublisherPresentationDesktop .vlc-separator[vlocity_ins-omniscriptStep_omniscriptStep]{
+    width: 9rem !important;
+}
+
+/*.slds-radio .slds-radio__label,
+.slds-checkbox__label{
+    display: block !important;
+}
+*/
+
+/* div[vlocity_ins-omniscriptstep_omniscriptstep] .slds-radio .slds-radio__label,
+div[vlocity_ins-omniscriptstep_omniscriptstep] .slds-checkbox__label{
+    display: block;
+} */
+
+
+label[for="input1-14"] span[vlocity_ins-input_input_slds],
+label[for="input1-16"] span[vlocity_ins-input_input_slds],
+label[for="input55-742"] span[vlocity_ins-input_input_slds],
+label[for="input1-434"] span[vlocity_ins-input_input_slds],
+label[for="input1-76"] span[vlocity_ins-input_input_slds]{
+    color:red !important;
+    font-weight:700 !important;
+}
+
+c-input .slds-form-element > .slds-grid {
+    align-items: center;
+}
+
+c-tooltip.slds-tooltip_container.slds-p-right_x-small.slds-form-element__label {
+    height: 16px;
+}
+
+c-tooltip.slds-tooltip_container.slds-p-right_x-small.slds-form-element__label > span {
+    bottom: 4px;
+}

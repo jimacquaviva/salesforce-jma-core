@@ -1,0 +1,20 @@
+<template>
+
+    <!-- <div class="slds-box"> -->
+    <div if:false={isLoaded}>
+        <vlocity_ins-spinner variant="brand" size="medium" alternative-text={labels.LoadingLC}>
+        </vlocity_ins-spinner>
+    </div>
+
+    <template if:false={noData}>
+        <br />
+        <!-- style="height: 300px;" -->
+        <div class="slds-border_top slds-border_right slds-border_left slds-border_bottom">
+            <lightning-datatable key-field="id" columns={columns} data={tableData} hide-checkbox-column
+                sorted-by={sortBy} sorted-direction={sortDirection} onsort={handleSortdata} onrowaction={handleClick}>
+            </lightning-datatable>
+        </div>
+    </template>
+    <!-- </div> -->
+
+</template>

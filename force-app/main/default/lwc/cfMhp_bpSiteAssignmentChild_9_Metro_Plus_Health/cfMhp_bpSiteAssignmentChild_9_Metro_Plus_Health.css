@@ -1,0 +1,11 @@
+/*.siteAssignmentWrapper:last-child{
+    border-bottom: none !important;
+    margin-bottom: auto;
+    padding-bottom: 0;
+}*/
+
+.cf-vlocity-state-0.cf-vlocity-state.slds-size_12-of-12::last-child .siteAssignmentWrapper{
+    border-bottom: none !important;
+    margin-bottom: auto;
+    padding-bottom: 0;
+}

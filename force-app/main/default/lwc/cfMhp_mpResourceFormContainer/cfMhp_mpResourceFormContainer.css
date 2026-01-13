@@ -1,0 +1,23 @@
+.slds-scope .slds-button {
+    color: black;
+}
+
+.accordianTitle .slds-text-heading_small.blockLabel{
+    font-size: 14px !important;
+    line-height: 17px !important;
+}
+
+.NameText:hover {
+  text-decoration: underline;
+  color: #000000;
+}
+
+.custom-lwc-container {
+  width: fit-content;
+}
+
+@media screen and (max-width: 480px) {
+    .custom-lwc-container {
+      width: 83.3333333333%
+    }
+}

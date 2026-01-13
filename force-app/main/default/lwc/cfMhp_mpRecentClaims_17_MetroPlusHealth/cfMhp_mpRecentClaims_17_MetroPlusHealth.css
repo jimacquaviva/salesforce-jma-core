@@ -1,0 +1,21 @@
+.tableRowCell a {
+  color: #760F82;
+  font-weight: bold;
+  font-size: 12px;
+}
+ .vloc-ins-table-body {
+  white-space: nowrap;
+}
+ .vloc-ins-table-head .vloc-ins-table-head-cell a span {
+  overflow: inherit;
+}
+ .recentClaims .vloc-ins-table-head-cell {
+  color: #080707;
+  background-color: #FFFFFF;
+  border-bottom: solid 1px #DDDBDA;
+  font-size: 13px;
+}
+ .recentClaims .dataTableCell .tableRowCell span {
+  color: #000000;
+  font-size: 12px;
+}

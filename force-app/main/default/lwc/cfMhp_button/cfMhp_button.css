@@ -1,0 +1,41 @@
+.member-button--brand .vlocity-btn {
+    background-color: #760F82;
+    border: 1px solid  #760F82;
+}
+
+.member-button--brand .vlocity-btn:hover {
+    background-color: var(--mhp-brand-active, #5c0c64);
+    border: 1px solid var(--mhp-brand-active, #5c0c64);
+}
+
+.member-button--outline .vlocity-btn {
+    color: var(--mhp-brand, #760F82);
+    border: 1px solid var(--mhp-brand, #760F82);
+}
+
+.member-button--outline .vlocity-btn:hover {
+    border: 1px solid var(--mhp-brand-active, #5c0c64);
+    color: var(--mhp-brand-active, #5c0c64);
+}
+
+.member-button--link .vlocity-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--mhp-brand, #760F82);
+}
+
+.member-button--link .vlocity-btn:hover {
+    color: var(--mhp-brand-active, #5c0c64);
+}
+
+.member-button--wide .vlocity-btn {
+    width: 100%;
+}
+
+.member-button--group {
+    width: max-content;
+}
+
+.member-button--border-thick .vlocity-btn {
+    border-width: 2px;
+}

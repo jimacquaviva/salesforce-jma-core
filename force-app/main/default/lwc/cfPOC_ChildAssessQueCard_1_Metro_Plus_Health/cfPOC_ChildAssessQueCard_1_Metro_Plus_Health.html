@@ -1,0 +1,59 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col  slds-p-right_x-small slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-flex-radio-input data-style-id="state0element0_child"   card={card}  record={record}  type="radiogroup.vertical"  property-obj='\{"options":[],"label":"","radioDisplayValue":"radiogroup.vertical","controlWidth":"100","controlHeight":"100","imageCountInRow":"3","enabledCaption":"true","name":"RadioButtonQuestions"}'  theme="slds"  ></vlocity_ins-flex-radio-input>
+      </div><div data-style-id="state0element1" class="slds-col  slds-p-right_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-3","field":"Type","operator":"==","value":"&#39;Multi-select&#39;","type":"custom","hasMergeField":false}]}' ><vlocity_ins-flex-multi-select-input data-style-id="state0element1_child"   card={card}  record={record}  type="checkboxgrouphorizontal"  property-obj='\{"label":"{Question}","fieldBinding":"{Parent.Response}","displayMode":"Horizontal","alignment":"horizontal"}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-3","field":"Type","operator":"==","value":"&#39;Multi-select&#39;","type":"custom","hasMergeField":false}]}'  theme="slds"  ></vlocity_ins-flex-multi-select-input>
+      </div><div data-style-id="state0element2" class="slds-col  slds-p-right_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-10","field":"Type","operator":"==","value":"&#39;Single Select&#39;","type":"custom","hasMergeField":false}]}' ><vlocity_ins-flex-radio-input data-style-id="state0element2_child"   card={card}  record={record}  type="radiogroup.horizontal"  property-obj='\{"options":[],"label":"{Question}","radioDisplayValue":"radiogroup.horizontal","controlWidth":"100","controlHeight":"100","imageCountInRow":"3","enabledCaption":"true","name":"SingleSelectQuestions","fieldBinding":"{Parent.Response}"}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-10","field":"Type","operator":"==","value":"&#39;Single Select&#39;","type":"custom","hasMergeField":false}]}'  theme="slds"  ></vlocity_ins-flex-radio-input>
+      </div><div data-style-id="state0element3" class="slds-col  slds-p-right_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-17","field":"Type","operator":"==","value":"&#39;Free-text&#39;","type":"custom","hasMergeField":false}]}' ><vlocity_ins-base-input-element data-style-id="state0element3_child"   card={card}  record={record}  type="text"  property-obj='\{"label":"{Parent.Question}","fieldBinding":"{Parent.Response}"}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-17","field":"Type","operator":"==","value":"&#39;Free-text&#39;","type":"custom","hasMergeField":false}]}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element4" class="slds-col  slds-p-right_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-24","field":"Type","operator":"==","value":"&#39;Date&#39;","type":"custom","hasMergeField":false}]}' ><vlocity_ins-base-input-element data-style-id="state0element4_child"   card={card}  record={record}  type="date"  property-obj='\{"label":"{Parent.Question}","format":"MM-DD-YYYY","outputFormat":"MM-DD-YYYY","name":"DateQuestions","fieldBinding":"{Parent.Response}"}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-24","field":"Type","operator":"==","value":"&#39;Date&#39;","type":"custom","hasMergeField":false}]}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col  slds-p-right_x-small slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-flex-radio-input data-style-id="state0element0_child"   card={card}  record={record}  type="radiogroup.vertical"  property-obj='\{"options":[],"label":"","radioDisplayValue":"radiogroup.vertical","controlWidth":"100","controlHeight":"100","imageCountInRow":"3","enabledCaption":"true","name":"RadioButtonQuestions"}'  theme="slds"  ></vlocity_ins-flex-radio-input>
+      </div><div data-style-id="state0element1" class="slds-col  slds-p-right_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-3","field":"Type","operator":"==","value":"&#39;Multi-select&#39;","type":"custom","hasMergeField":false}]}' ><vlocity_ins-flex-multi-select-input data-style-id="state0element1_child"   card={card}  record={record}  type="checkboxgrouphorizontal"  property-obj='\{"label":"{Question}","fieldBinding":"{Parent.Response}","displayMode":"Horizontal","alignment":"horizontal"}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-3","field":"Type","operator":"==","value":"&#39;Multi-select&#39;","type":"custom","hasMergeField":false}]}'  theme="slds"  ></vlocity_ins-flex-multi-select-input>
+      </div><div data-style-id="state0element2" class="slds-col  slds-p-right_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-10","field":"Type","operator":"==","value":"&#39;Single Select&#39;","type":"custom","hasMergeField":false}]}' ><vlocity_ins-flex-radio-input data-style-id="state0element2_child"   card={card}  record={record}  type="radiogroup.horizontal"  property-obj='\{"options":[],"label":"{Question}","radioDisplayValue":"radiogroup.horizontal","controlWidth":"100","controlHeight":"100","imageCountInRow":"3","enabledCaption":"true","name":"SingleSelectQuestions","fieldBinding":"{Parent.Response}"}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-10","field":"Type","operator":"==","value":"&#39;Single Select&#39;","type":"custom","hasMergeField":false}]}'  theme="slds"  ></vlocity_ins-flex-radio-input>
+      </div><div data-style-id="state0element3" class="slds-col  slds-p-right_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-17","field":"Type","operator":"==","value":"&#39;Free-text&#39;","type":"custom","hasMergeField":false}]}' ><vlocity_ins-base-input-element data-style-id="state0element3_child"   card={card}  record={record}  type="text"  property-obj='\{"label":"{Parent.Question}","fieldBinding":"{Parent.Response}"}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-17","field":"Type","operator":"==","value":"&#39;Free-text&#39;","type":"custom","hasMergeField":false}]}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element4" class="slds-col  slds-p-right_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-24","field":"Type","operator":"==","value":"&#39;Date&#39;","type":"custom","hasMergeField":false}]}' ><vlocity_ins-base-input-element data-style-id="state0element4_child"   card={card}  record={record}  type="date"  property-obj='\{"label":"{Parent.Question}","format":"MM-DD-YYYY","outputFormat":"MM-DD-YYYY","name":"DateQuestions","fieldBinding":"{Parent.Response}"}'  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-24","field":"Type","operator":"==","value":"&#39;Date&#39;","type":"custom","hasMergeField":false}]}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

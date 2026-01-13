@@ -1,0 +1,8 @@
+.buttonsWrapper .slds-grid{
+    justify-content: flex-end;
+}
+@media only screen and (max-width: 1240px) {
+    .resulttable{
+        width: auto;
+    }
+}

@@ -1,0 +1,21 @@
+.resultsTableWrapper .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #FAFAF9;
+    font-size: 14px;
+}
+
+.resultsTableWrapper .vloc-ins-table-row-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #000000;
+    font-size: 14px;
+}
+.resultsTableWrapper a p{
+    color: #0C2172;
+    font-size: 14px;
+    font-weight: bold;
+}
+.resultsTableWrapper button{
+    color: #0C2172;
+     font-size: 12px;
+}
+.resultsTableWrapper [data-field-name="Status"] {
+    font-weight: bold;
+}

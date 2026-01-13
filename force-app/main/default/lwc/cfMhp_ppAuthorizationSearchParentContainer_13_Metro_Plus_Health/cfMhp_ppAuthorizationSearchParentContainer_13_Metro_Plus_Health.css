@@ -1,0 +1,18 @@
+.buttonsWrapper .slds-grid{
+    justify-content: flex-end;
+}
+
+.memberTableWrapper .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+}
+
+.tableRowCell a{
+    color: #248ABB;
+}
+.Search .slds-button{
+    width: 100% !important;
+    justify-content: center;
+}
+.calendar-div.slds-datepicker {
+    transform: translateX(-40px) !important;
+}

@@ -1,0 +1,18 @@
+.buttonsWrapper .slds-grid{
+    justify-content: flex-end;
+}
+.blockWrapper .slds-grid{
+    align-items:flex-end;
+} 
+
+.member-button--outline .vlocity-btn {
+    color: var(--mhp-brand, #0070D2);
+    border: 1px solid var(--mhp-brand, #0070D2);
+    border-radius: 4px;
+}
+
+.member-button--outline .vlocity-btn:hover {
+    border: 1px solid var(--mhp-brand-active, #0070d2);
+    color: var(--mhp-brand-active, #0070D2);
+    border-radius: 4px;
+}

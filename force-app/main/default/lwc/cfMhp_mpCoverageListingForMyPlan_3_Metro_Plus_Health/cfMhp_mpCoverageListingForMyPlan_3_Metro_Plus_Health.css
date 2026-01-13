@@ -1,0 +1,15 @@
+.mhp-coverages-container__block > vlocity_ins-block > .block-container > .slds-grid.slds-wrap .slds-grid.slds-wrap > div:first-child {
+ display:none;
+}
+
+.mhp-coverages-container__block > vlocity_ins-block > .block-container > .slds-grid.slds-wrap .slds-grid.slds-wrap > div {
+ width:100%
+}
+
+.mhp-coverages-container__block > vlocity_ins-block > .block-container > .slds-grid.slds-wrap .slds-grid.slds-wrap > div:nth-child(2) {
+ font-weight: bold;
+}
+
+.mhp-coverages-container__block > vlocity_ins-block > .block-container > .slds-grid.slds-wrap .slds-grid.slds-wrap {
+    padding:8px 16px;
+}

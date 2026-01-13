@@ -1,0 +1,106 @@
+<template>
+    <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-m-bottom_large">
+        <template if:true={hasSearchOrFilters}>
+            <div class="slds-col slds-size_5-of-6">
+                <div class="slds-grid slds-wrap">
+                    <div if:true={issearchavailable}
+                        class="slds-col slds-size_1-of-1 slds-small-size_2-of-6 slds-p-right_small">
+                        <vlocity_ins-input icon-name-left="utility:search" theme={theme} label={labels.InsSearch}
+                            size="x-small" onkeyup={searchKeyChangeHandler} class="vloc-ins-search" value={searchInput}
+                            field-level-help={searchPlaceholder}></vlocity_ins-input>
+                    </div>
+                    <template for:each={filters} for:item="filter">
+                        <div key={filter.fieldName} class="slds-col slds-size_1-of-6 slds-p-right_small">
+                            <vlocity_ins-ins-field date-output-format={localizedDateFormat}
+                                date-format={localizedDateFormat} field={filter.filterSettings} theme={theme}
+                                channel={formChannel}></vlocity_ins-ins-field>
+                        </div>
+                    </template>
+                    <template for:each={customFilters} for:item="customFilter">
+                        <div key={customFilter.fieldName} class="slds-col slds-size_1-of-6 slds-p-right_small">
+                            <vlocity_ins-ins-field date-output-format={localizedDateFormat}
+                                date-format={localizedDateFormat} field={customFilter.filterSettings} theme={theme}
+                                channel={formChannel}></vlocity_ins-ins-field>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            <div class="slds-col slds-size_1-of-6 slds-text-align_right">
+                <vlocity_ins-button if:true={hasResetSearch} label={labels.InsResetSearch} onclick={resetSearch}
+                    variant="outline-brand"></vlocity_ins-button>
+            </div>
+        </template>
+    </div>
+    <div class="slds-is-relative slds-scrollable">
+        <div if:false={isLoaded}>
+            <vlocity_ins-spinner variant="brand" size="medium" alternative-text={labels.LoadingLC}>
+            </vlocity_ins-spinner>
+        </div>
+
+        <div class={tableClass}>
+            <div if:false={hideTableHeader} class="vloc-ins-table-head">
+                <div class="slds-line-height_reset vloc-ins-table-row">
+                    <template for:each={dataColumns} for:item="item" for:index="index">
+                        <div if:true={item.visible} data-label={item.label} key={item.id} class={tableHeaderClass}>
+                            <a onmouseenter={mouseoverHead} onmouseleave={mouseoutHead} if:true={issortavailable}
+                                class="slds-th__action slds-text-link_reset" data-reverse="false"
+                                data-field={item.fieldName} onclick={sortByField} data-sortable={item.sortable}
+                                role="button" tabindex="-1">
+                                <span class="slds-assistive-text">{labels.SortBy}: </span>
+                                <span class="slds-truncate vloc-ins-text-bold" title={item.label}>{item.label}</span>
+                                <div class="slds-icon_container">
+                                    <span aria-hidden="true">
+                                        <vlocity_ins-icon class="sorted-icon sort-direction"
+                                            if:true={item.sortingEnabled} icon-name={sortingIcon} baseurl={iconUrl}
+                                            size="x-small" theme={theme}>
+                                        </vlocity_ins-icon>
+                                        <vlocity_ins-icon class="hover-icon slds-transition-hide"
+                                            icon-name="utility:arrowdown" baseurl={iconUrl} size="x-small"
+                                            theme={theme}></vlocity_ins-icon>
+                                    </span>
+                                </div>
+                            </a>
+                            <a if:false={issortavailable} class="slds-th__action slds-text-link_reset">
+                                <span class="slds-truncate vloc-ins-text-bold" title={item.label}>{item.label}</span>
+                            </a>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            <div class="vloc-ins-table-body">
+                <template if:true={tablePageData.length} for:each={tablePageData} for:item="row" for:index="rowIndex">
+                    <div key={row.id} data-index={row.originalItemIndex} class="vloc-ins-table-row">
+                        <template for:each={row.columns} for:item="cell">
+                            <div key={cell.id}
+                                class="vloc-ins-table-row-cell slds-p-horizontal_medium slds-p-vertical_x-small">
+                                <vlocity_ins-ins-custom-handler-table-cell column-data={cell} cell-data={cell.data}
+                                    theme={theme} is-custom-ui date-format={cell.dateFormat}>
+                                </vlocity_ins-ins-custom-handler-table-cell>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+        </div>
+        <div class="slds-text-align_center slds-m-top_medium slds-text-title--caps" if:false={rowsAvailable}>
+            <b>{labels.NoRecordsToDisplay}</b>
+        </div>
+    </div>
+    <div if:true={isValidPagesize} class="slds-grid slds-m-around_medium slds-grid_align-center">
+        <div class="slds-col">
+            <div class="slds-button-group slds-text-heading_small" role="group">
+                <vlocity_ins-button if:true={pageNumbers.length} class="slds-p-horizontal_x-small" data-index="prev"
+                    title={translatedLabels.cmpPrevious} onmousedown={goToPage} disabled={prevDisabled}
+                    icon-name="utility:chevronleft" icon-size="x-small" theme={theme}></vlocity_ins-button>
+                <template for:each={pageNumbers} for:item="page">
+                    <button key={page.index} class={page.className} data-index={page.index} onclick={goToPage}>
+                        {page.index}
+                    </button>
+                </template>
+                <vlocity_ins-button if:true={pageNumbers.length} class="slds-p-horizontal_x-small" data-index="next"
+                    title={translatedLabels.cmpNext} onmousedown={goToPage} disabled={nextDisabled}
+                    icon-name="utility:chevronright" icon-size="x-small" theme={theme}></vlocity_ins-button>
+            </div>
+        </div>
+    </div>
+</template>

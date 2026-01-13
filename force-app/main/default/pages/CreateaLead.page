@@ -1,0 +1,18 @@
+<apex:page standardStylesheets="false" showHeader="false" sidebar="false" docType="html-5.0">
+    <div class="vlocity via-slds" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" ng-app="mhp/SFActionNewLeadData">
+        <vlocity_ins:BusinessProcessComponent strOmniScriptType="MHP"
+            strOmniScriptSubType="SFActionNewLeadData"
+            strOmniScriptLang="English"
+            previewMode="{!$CurrentPage.parameters.previewEmbedded}"
+            verticalMode="{!$CurrentPage.parameters.verticalMode}"
+            strOmniScriptId="{!$CurrentPage.parameters.designerPreviewId}"
+            scriptLayout="lightning"
+            />
+        <script type="text/javascript">
+            var modules = ['vlocity-business-process'];
+            var myModule = angular.module('mhp/SFActionNewLeadData', modules);
+        </script>
+
+    </div>
+    <vlocity_ins:VFActionFunction /> 
+</apex:page>

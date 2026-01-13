@@ -1,0 +1,39 @@
+.actionClass .vlocity-btn {
+    color: var(--mhp-brand, #760F82);
+    border: 1px solid var(--mhp-brand, #760F82);
+}
+
+.actionClass .vlocity-btn:hover {
+    border: 1px solid var(--mhp-brand-active, #5c0c64);
+    color: var(--mhp-brand-active, #5c0c64);
+}
+
+.TabsBlock slot[vlocity_ins-block_block_slds]>div.slds-grid.slds-wrap{
+    align-items: center;
+}
+
+@media screen and (max-width: 480px) {
+    .TabsBlock__details {
+        order: 2;
+        width: 50%;
+        flex: 1;
+        align-self: stretch;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+    }      
+
+    .TabsBlock__communication-preferences {
+        order: 3;
+        width: 50%;
+        flex: 1;
+        align-self: stretch;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+    }
+
+    .profile-card .profile-card__item {
+        width: auto;
+    }
+}

@@ -1,0 +1,171 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap " style="      
+         line-height:40px">
+          <div data-style-id="state0element0" class="slds-col  slds-text-align_center  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="background-color:#760F82;      
+        color:#ffffff; font-size: 16px;
+line-height: 19px;" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&nbsp;%3C/div%3E%0A%3Cdiv%3E%3Cstrong%3EID%20Card%3C/strong%3E%3C/div%3E%0A%3Cdiv%3E&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col    slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1block_element1" class="slds-col    slds-p-around_x-small  slds-large-size_10-of-12 slds-medium-size_10-of-12 slds-small-size_10-of-12 slds-size_10-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element1block_element0" class="slds-col  slds-p-vertical_large  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#404041; font-size: 14px;" ><vlocity_ins-output-field data-style-id="state0element1block_element1block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ESelect%20a%20family%20member%20and%20choose%20one%20or%20more%20ID%20cards%20to%20receive%20by%20mail.%20You%20can%20also%20print/download%20a%20temporary%20ID%20card%20for%20yourself,%20and%20print%20or%20download%20a%20temporary%20ID%20card%20for%20other%20members%20on%20the%20plan%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1block_element2" class="slds-col   slds-p-around_x-small  slds-large-size_1-of-12  slds-medium-size_2-of-12  slds-small-size_2-of-12  slds-size_2-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style="" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-mhp_mp-view-download-id-card" property='\{"recordId":"{Parent.userAccountId}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-mhp_mp-view-download-id-card   show-request-id-card="true" ></c-mhp_mp-view-download-id-card></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state><vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="1" data-rindex={rindex} class="cf-vlocity-state-1 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap " style="      
+         line-height:40px">
+          <div data-style-id="state1element0" class="slds-col  slds-text-align_center  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="background-color:#760F82;      
+        color:#ffffff; font-size: 16px;
+line-height: 19px;" ><vlocity_ins-output-field data-style-id="state1element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&nbsp;%3C/div%3E%0A%3Cdiv%3E%3Cstrong%3EID%20Card%3C/strong%3E%3C/div%3E%0A%3Cdiv%3E&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state1element1" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state1element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state1element1block_element0" class="slds-col    slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state1element1block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state1element1block_element1" class="slds-col    slds-p-around_x-small  slds-large-size_10-of-12 slds-medium-size_10-of-12 slds-small-size_10-of-12 slds-size_10-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state1element1block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state1element1block_element1block_element0" class="slds-col  slds-p-vertical_large  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#404041; font-size: 14px;" ><vlocity_ins-output-field data-style-id="state1element1block_element1block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ESelect%20a%20family%20member%20and%20choose%20one%20or%20more%20ID%20cards%20to%20receive%20by%20mail.%20You%20can%20also%20print/download%20a%20temporary%20ID%20card%20for%20yourself,%20and%20print%20or%20download%20a%20temporary%20ID%20card%20for%20other%20members%20on%20the%20plan%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state1element1block_element2" class="slds-col   slds-p-around_x-small  slds-large-size_1-of-12  slds-medium-size_2-of-12  slds-small-size_2-of-12  slds-size_2-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state1element1block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state1element2" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style="" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-mhp_mp-view-download-id-card" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-mhp_mp-view-download-id-card   record-id={record} ></c-mhp_mp-view-download-id-card></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap " style="      
+         line-height:40px">
+          <div data-style-id="state0element0" class="slds-col  slds-text-align_center  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="background-color:#760F82;      
+        color:#ffffff; font-size: 16px;
+line-height: 19px;" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&nbsp;%3C/div%3E%0A%3Cdiv%3E%3Cstrong%3EID%20Card%3C/strong%3E%3C/div%3E%0A%3Cdiv%3E&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col    slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1block_element1" class="slds-col    slds-p-around_x-small  slds-large-size_10-of-12 slds-medium-size_10-of-12 slds-small-size_10-of-12 slds-size_10-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element1block_element0" class="slds-col  slds-p-vertical_large  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#404041; font-size: 14px;" ><vlocity_ins-output-field data-style-id="state0element1block_element1block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ESelect%20a%20family%20member%20and%20choose%20one%20or%20more%20ID%20cards%20to%20receive%20by%20mail.%20You%20can%20also%20print/download%20a%20temporary%20ID%20card%20for%20yourself,%20and%20print%20or%20download%20a%20temporary%20ID%20card%20for%20other%20members%20on%20the%20plan%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1block_element2" class="slds-col   slds-p-around_x-small  slds-large-size_1-of-12  slds-medium-size_2-of-12  slds-small-size_2-of-12  slds-size_2-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style="" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-mhp_mp-view-download-id-card" property='\{"recordId":"{Parent.userAccountId}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-mhp_mp-view-download-id-card   show-request-id-card="true" ></c-mhp_mp-view-download-id-card></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state><vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="1" data-rindex={rindex} class="cf-vlocity-state-1 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap " style="      
+         line-height:40px">
+          <div data-style-id="state1element0" class="slds-col  slds-text-align_center  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="background-color:#760F82;      
+        color:#ffffff; font-size: 16px;
+line-height: 19px;" ><vlocity_ins-output-field data-style-id="state1element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&nbsp;%3C/div%3E%0A%3Cdiv%3E%3Cstrong%3EID%20Card%3C/strong%3E%3C/div%3E%0A%3Cdiv%3E&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state1element1" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state1element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state1element1block_element0" class="slds-col    slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state1element1block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state1element1block_element1" class="slds-col    slds-p-around_x-small  slds-large-size_10-of-12 slds-medium-size_10-of-12 slds-small-size_10-of-12 slds-size_10-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state1element1block_element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state1element1block_element1block_element0" class="slds-col  slds-p-vertical_large  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#404041; font-size: 14px;" ><vlocity_ins-output-field data-style-id="state1element1block_element1block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3ESelect%20a%20family%20member%20and%20choose%20one%20or%20more%20ID%20cards%20to%20receive%20by%20mail.%20You%20can%20also%20print/download%20a%20temporary%20ID%20card%20for%20yourself,%20and%20print%20or%20download%20a%20temporary%20ID%20card%20for%20other%20members%20on%20the%20plan%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state1element1block_element2" class="slds-col   slds-p-around_x-small  slds-large-size_1-of-12  slds-medium-size_2-of-12  slds-small-size_2-of-12  slds-size_2-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state1element1block_element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state1element2" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style="" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-mhp_mp-view-download-id-card" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-mhp_mp-view-download-id-card   record-id={record} ></c-mhp_mp-view-download-id-card></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      <div slot="flyout" class="listener0action0" if:true={action.listener0action0}><vlocity_ins-custom-lwc-wrapper element-name="c-m-h-p-mp-request-new-id-card-for-portal-english" property='\{"prefill":"{\"omniscriptEmbeddedSource\":\"flyout\",\"ContextId\":\"{action.ContextId}\",\"LaunchedFrom\":\"\\\"Request ID Card\\\"\"}"}' records={records} record-id={recordId} record={record}  card={card}  action={action.listener0action0} >
+     <c-m-h-p-mp-request-new-id-card-for-portal-english   layout='lightning'    ></c-m-h-p-mp-request-new-id-card-for-portal-english>
+    </vlocity_ins-custom-lwc-wrapper></div>
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

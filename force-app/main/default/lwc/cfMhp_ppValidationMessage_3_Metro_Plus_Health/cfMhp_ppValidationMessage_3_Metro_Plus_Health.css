@@ -1,0 +1,10 @@
+.messageBlock{
+    background: #fff5e6;
+    justify-content: center;
+    align-items: center;
+}
+
+.messageBlock .slds-wrap{
+    justify-content: center;
+    align-items: center;
+}

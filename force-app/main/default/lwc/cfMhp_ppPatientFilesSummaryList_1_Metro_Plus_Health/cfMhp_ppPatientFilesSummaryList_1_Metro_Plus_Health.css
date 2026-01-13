@@ -1,0 +1,21 @@
+.filesCardBorderClass{
+    border: 0.5px solid #DDDBDA;
+    box-sizing: border-box;
+    border-radius: 1px; 
+}
+
+.resultsTableWrapper .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    font-size: 14px;
+    background: #FAFAF9;
+}
+
+.tableRowCell a{
+    color: #0C2172;
+    font-size: 14px;
+}
+
+.tableRowCell{
+    color: #000000;
+    font-size: 14px;
+}

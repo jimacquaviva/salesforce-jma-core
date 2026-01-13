@@ -1,0 +1,114 @@
+.findCareInfo .slds-rich-text-editor__output {
+    line-height: 2;
+}
+
+.findCareResultsbottom {
+    justify-content: space-between;
+}
+
+.findCareResultsbottomWrapper div[vlocity_ins-block_block_slds].slds-grid.slds-wrap div.slds-col.slds-size_1-of-1 div[c-cfmhp_ppfindcaresearchresults_cfmhp_ppfindcaresearchresults].slds-grid.slds-wrap {
+    justify-content: space-between;
+}
+
+.getMilesGet div[vlocity_ins-block_block_slds].slds-grid.slds-wrap div[c-cfmhp_ppfindcaresearchresults_cfmhp_ppfindcaresearchresults].slds-grid.slds-wrap {
+    justify-content: flex-start !important;
+}
+
+.findCareResultsDataBox {
+    min-height: 120px;
+}
+
+.findCareResultsDataBoxLeft {
+    min-height: 160px;
+}
+
+.keyWordDisc {
+    width: auto;
+}
+
+.wheelChairIcon {
+    position: relative;
+    top: -4px;
+}
+
+.gender {
+    padding-bottom: var(--lwc-spacingXxLarge, 3rem);
+}
+
+
+.miles,
+.getDirection {
+    padding-top: var(--lwc-spacingXxLarge, 3rem);
+
+}
+
+.view-profile-container {
+    margin-top: var(--lwc-spacingXxLarge, 3rem);
+}
+
+.getMilesGet {
+    padding-left: var(--lwc-spacingLarge,1.5rem);
+}
+
+.provider-details-container {
+    border-left: 1px solid rgb(151, 151, 151);
+}
+
+@media only screen and (max-width: 1200px) {
+
+    .newSearchButton,
+    .getMilesGet {
+        width: auto !important;
+    }
+
+    .getDirection {
+        width: auto;
+    }
+
+    .findCareResultsDataBox {
+        width: 24%;
+    }
+
+    .findCareResultsKeyWord {
+        width: 26%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+
+    .findCareResultsDataBox,
+    .findCareResultsDataBoxLeft {
+        min-height: 0;
+        width: 100%;
+    }
+
+    .gender {
+        padding-bottom: 0;
+    }
+
+    .miles,
+    .getDirection {
+        padding-top: 0;
+    }
+
+    .view-profile-container {
+        margin-top: 0;
+    }
+
+    .getMilesGet {
+        padding-left: 0;
+    }
+
+    .provider-details-container {
+        border-left: none;
+    }
+
+    .provider-details-container .find-care-details__icon {
+        width: auto;
+        margin-right: 1rem;
+    }
+
+    .provider-details-container .find-care-details__field {
+        width: auto;
+    }
+}

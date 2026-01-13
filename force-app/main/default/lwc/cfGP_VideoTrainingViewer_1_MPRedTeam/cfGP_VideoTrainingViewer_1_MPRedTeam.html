@@ -1,0 +1,61 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-around_x-small slds-m-bottom_x-small " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-size_12-of-12  " data-rindex={rindex} style="background-color:#ffffff;      
+         " ><vlocity_ins-base-input-element data-style-id="state0element0_child"   record={record}  card={card}  action='\{"actionList":[{"actionIndex":0,"card":"{card}","draggable":false,"isOpen":true,"key":"1657911138516-iya6c4pw8","label":"Action","stateAction":{"displayName":"Action","eventName":"iFramePlayground","extraParams":{"url":"{iframeUrl}"},"hasExtraParams":true,"id":"flex-action-1658089504743","message":"data","openUrlIn":"Current Window","subType":"PubSub","type":"Event","vlocityIcon":"standard-default"}}],"eventType":"onchange","iconName":"standard-default","label":"Action","showSpinner":"false"}'  property-obj='\{"action":{"actionList":[{"actionIndex":0,"card":"{card}","draggable":false,"isOpen":true,"key":"1657911138516-iya6c4pw8","label":"Action","stateAction":{"displayName":"Action","eventName":"iFramePlayground","extraParams":{"url":"{iframeUrl}"},"hasExtraParams":true,"id":"flex-action-1658089504743","message":"data","openUrlIn":"Current Window","subType":"PubSub","type":"Event","vlocityIcon":"standard-default"}}],"eventType":"onchange","iconName":"standard-default","label":"Action","showSpinner":"false"},"customProperties":[{"id":0,"label":"options","value":"{options}"}],"fieldBinding":"{iframeUrl}","label":"Select Training Resource","options":[],"type":"combobox","value":""}'  styles='\{"label":{"color":"#000000","fontFamily":"arial","fontSize":"16px","textDecoration":"bold"},"value":{"backgroundColor":"#ffffff","color":"#000000","fontFamily":"arial","fontSize":"14px"}}'  type="combobox"  extraclass=" slds-text-link_reset"  theme="slds" onchange={executeAction} data-element-label="select0" ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1" class="slds-col   slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 " data-rindex={rindex} style="background-color:#000000; background-image:url(https://metroplushealth--appdevmain--vlocity-ins.visualforce.com/resource/1622138783000/vlocity_ins__InsuranceLogo?); background-repeat:no-repeat;  background-position:center;  
+     height:600px;  max-height:1500px;  " >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-i-frame-place-holder" property='\{"url":"{iframeUrl}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-i-frame-place-holder  ></c-i-frame-place-holder></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-around_x-small slds-m-bottom_x-small " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-size_12-of-12  " data-rindex={rindex} style="background-color:#ffffff;      
+         " ><vlocity_ins-base-input-element data-style-id="state0element0_child"   record={record}  card={card}  action='\{"actionList":[{"actionIndex":0,"card":"{card}","draggable":false,"isOpen":true,"key":"1657911138516-iya6c4pw8","label":"Action","stateAction":{"displayName":"Action","eventName":"iFramePlayground","extraParams":{"url":"{iframeUrl}"},"hasExtraParams":true,"id":"flex-action-1658089504743","message":"data","openUrlIn":"Current Window","subType":"PubSub","type":"Event","vlocityIcon":"standard-default"}}],"eventType":"onchange","iconName":"standard-default","label":"Action","showSpinner":"false"}'  property-obj='\{"action":{"actionList":[{"actionIndex":0,"card":"{card}","draggable":false,"isOpen":true,"key":"1657911138516-iya6c4pw8","label":"Action","stateAction":{"displayName":"Action","eventName":"iFramePlayground","extraParams":{"url":"{iframeUrl}"},"hasExtraParams":true,"id":"flex-action-1658089504743","message":"data","openUrlIn":"Current Window","subType":"PubSub","type":"Event","vlocityIcon":"standard-default"}}],"eventType":"onchange","iconName":"standard-default","label":"Action","showSpinner":"false"},"customProperties":[{"id":0,"label":"options","value":"{options}"}],"fieldBinding":"{iframeUrl}","label":"Select Training Resource","options":[],"type":"combobox","value":""}'  styles='\{"label":{"color":"#000000","fontFamily":"arial","fontSize":"16px","textDecoration":"bold"},"value":{"backgroundColor":"#ffffff","color":"#000000","fontFamily":"arial","fontSize":"14px"}}'  type="combobox"  extraclass=" slds-text-link_reset"  theme="slds" onchange={executeAction} data-element-label="select0" ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1" class="slds-col   slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 " data-rindex={rindex} style="background-color:#000000; background-image:url(https://metroplushealth--appdevmain--vlocity-ins.visualforce.com/resource/1622138783000/vlocity_ins__InsuranceLogo?); background-repeat:no-repeat;  background-position:center;  
+     height:600px;  max-height:1500px;  " >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-i-frame-place-holder" property='\{"url":"{iframeUrl}"}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-i-frame-place-holder  ></c-i-frame-place-holder></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

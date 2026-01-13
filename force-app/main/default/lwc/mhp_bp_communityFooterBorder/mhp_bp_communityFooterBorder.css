@@ -1,0 +1,43 @@
+/*mhp_bp_communityFooterBorder.css*/
+
+.footerBorder{
+	display: flex;
+}
+
+.colorBorder{
+    height: 7px;
+    width: 10%;
+}
+
+.colorGreen{
+	background: #8AC81A;
+	width: 15%;
+}
+.colorPink{
+	background: #F40362;
+	width: 10%;
+}
+.colorLightBlue{
+	background: #A1DBDF;
+	width: 12%;
+}
+.colorNavyBlue{
+	background: #0C2172;
+	width: 12%;
+}
+.colorBlue{
+	background: #248ABB;
+	width: 10%;
+}
+.colorOrange{
+	background: #FE7312;
+	width: 10%;
+}
+.colorViolet{
+	background: #760F82;
+	width: 8%;
+}
+.colorMagenta{
+	background: #F40362;
+	width: 8%;
+}

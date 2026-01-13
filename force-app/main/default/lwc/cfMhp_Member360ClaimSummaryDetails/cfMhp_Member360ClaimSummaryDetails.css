@@ -1,0 +1,36 @@
+.paidAccoridan svg{
+    fill: #0C2172;
+}
+.paidAccoridan .block-container .block-header button{
+  padding: 0px;
+}
+.ClaimTabBlock .block-container .block-header[aria-label="Financial Summary"] > .slds-button,
+.ClaimTabBlock .block-container .block-header[aria-label="All Claims"] > .slds-button {
+  background-color: #F3F2F2;
+  border: 1px solid var(--mhp-brand-active, #F3F2F2);
+  width: 100%;
+  color: #3E3E3C;
+  font-size: 16px;
+  border-radius: 4px;
+}
+
+.ClaimTabBlock .block-container .block-header[aria-label="Financial Summary"] > .slds-button:focus,
+.ClaimTabBlock .block-container .block-header[aria-label="All Claims"] > .slds-button:focus {
+  -webkit-box-shadow: none;
+  -moz-box-shadow: none;
+  box-shadow: none;
+}
+
+.ClaimTabContainer .blockSlot[vlocity_ins-block_block_slds] {
+  width: 100%;
+  padding: 0px;
+}
+
+.ClaimTabContainer .block-container .block-header > button > span .blockLabel[vlocity_ins-block_block_slds] {
+  vertical-align: 0px;
+}
+
+
+.vloc-ins-selected-page[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable] {
+  color: #0C2172 !important;
+}

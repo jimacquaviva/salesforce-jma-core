@@ -1,0 +1,20 @@
+.tableRowCell a{
+    color: #0C2172;
+    font-size: 14px;
+    font-weight: bold;
+}
+.vloc-ins-table-body{
+ white-space: nowrap;
+}
+.tableRowCell{
+    color: #000000;
+    font-size: 14px;
+}
+
+.authorizationRecords .vloc-ins-table-head-cell a span{
+    overflow: inherit;
+}
+
+.authorizationRecords .vloc-ins-table-head-cell .sorted-icon{
+    position: absolute;
+}

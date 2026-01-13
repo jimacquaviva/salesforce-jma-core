@@ -1,0 +1,63 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap providerList" style="background-color:#0C2172;      
+         ">
+          <div data-style-id="state0element0" class="slds-col  slds-text-align_right slds-p-top_x-large  slds-size_10-of-12  " data-rindex={rindex} style="      
+        color:#FFFFFF; font-size:16px;" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3EYou%20are%20currently%20viewing%20the%20portal%20as:&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col  slds-p-right_small slds-p-left_x-small slds-m-bottom_xx-small  slds-size_2-of-12  " data-rindex={rindex} style="      
+         font-size:16px;" ><vlocity_ins-base-input-element data-style-id="state0element1_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"Provider","type":"combobox","fieldBinding":"{Default}","customProperties":[{"label":"options","value":"{NonProvider}","id":0}],"action":{"label":"Action","iconName":"standard-default","eventType":"onchange","actionList":[{"key":"1668500207104-y8zdjr6le","label":"Action","draggable":true,"isOpen":false,"card":"{card}","stateAction":{"id":"flex-action-1668775763570","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","eventName":"customChannelName","subType":"PubSub","message":"CustomEventName","hasExtraParams":true,"extraParams":{"SelectedProviderId":"{Default}"},"actionConditions":{"id":"state-condition-object","isParent":true,"group":[]}},"actionIndex":0},{"key":"1668779517503-lldoblatm","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1668779530298","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","eventName":"reloadPage","message":"uploadPageEvent"},"actionIndex":1}],"showSpinner":"false"}}'  action='\{"label":"Action","iconName":"standard-default","eventType":"onchange","actionList":[{"key":"1668500207104-y8zdjr6le","label":"Action","draggable":true,"isOpen":false,"card":"{card}","stateAction":{"id":"flex-action-1668775763570","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","eventName":"customChannelName","subType":"PubSub","message":"CustomEventName","hasExtraParams":true,"extraParams":{"SelectedProviderId":"{Default}"},"actionConditions":{"id":"state-condition-object","isParent":true,"group":[]}},"actionIndex":0},{"key":"1668779517503-lldoblatm","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1668779530298","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","eventName":"reloadPage","message":"uploadPageEvent"},"actionIndex":1}],"showSpinner":"false"}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px"},"value":{"color":"#FFFFFF","fontSize":"16px"}}'  extraclass=" slds-text-link_reset"  theme="slds" onchange={executeAction} data-element-label="select" ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element2" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style="" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-mhp_on-load-pubsub" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-mhp_on-load-pubsub  ></c-mhp_on-load-pubsub></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap providerList" style="background-color:#0C2172;      
+         ">
+          <div data-style-id="state0element0" class="slds-col  slds-text-align_right slds-p-top_x-large  slds-size_10-of-12  " data-rindex={rindex} style="      
+        color:#FFFFFF; font-size:16px;" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3EYou%20are%20currently%20viewing%20the%20portal%20as:&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col  slds-p-right_small slds-p-left_x-small slds-m-bottom_xx-small  slds-size_2-of-12  " data-rindex={rindex} style="      
+         font-size:16px;" ><vlocity_ins-base-input-element data-style-id="state0element1_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"Provider","type":"combobox","fieldBinding":"{Default}","customProperties":[{"label":"options","value":"{NonProvider}","id":0}],"action":{"label":"Action","iconName":"standard-default","eventType":"onchange","actionList":[{"key":"1668500207104-y8zdjr6le","label":"Action","draggable":true,"isOpen":false,"card":"{card}","stateAction":{"id":"flex-action-1668775763570","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","eventName":"customChannelName","subType":"PubSub","message":"CustomEventName","hasExtraParams":true,"extraParams":{"SelectedProviderId":"{Default}"},"actionConditions":{"id":"state-condition-object","isParent":true,"group":[]}},"actionIndex":0},{"key":"1668779517503-lldoblatm","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1668779530298","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","eventName":"reloadPage","message":"uploadPageEvent"},"actionIndex":1}],"showSpinner":"false"}}'  action='\{"label":"Action","iconName":"standard-default","eventType":"onchange","actionList":[{"key":"1668500207104-y8zdjr6le","label":"Action","draggable":true,"isOpen":false,"card":"{card}","stateAction":{"id":"flex-action-1668775763570","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","eventName":"customChannelName","subType":"PubSub","message":"CustomEventName","hasExtraParams":true,"extraParams":{"SelectedProviderId":"{Default}"},"actionConditions":{"id":"state-condition-object","isParent":true,"group":[]}},"actionIndex":0},{"key":"1668779517503-lldoblatm","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1668779530298","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","eventName":"reloadPage","message":"uploadPageEvent"},"actionIndex":1}],"showSpinner":"false"}'  styles='\{"label":{"color":"#FFFFFF","fontSize":"16px"},"value":{"color":"#FFFFFF","fontSize":"16px"}}'  extraclass=" slds-text-link_reset"  theme="slds" onchange={executeAction} data-element-label="select" ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element2" class="slds-col   slds-size_12-of-12" data-rindex={rindex} style="" >
+    <vlocity_ins-custom-lwc-wrapper class="" element-name="c-mhp_on-load-pubsub" property='\{}' data-rindex={rindex} records={records} record={record} record-id={recordId} card={card} ><c-mhp_on-load-pubsub  ></c-mhp_on-load-pubsub></vlocity_ins-custom-lwc-wrapper>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

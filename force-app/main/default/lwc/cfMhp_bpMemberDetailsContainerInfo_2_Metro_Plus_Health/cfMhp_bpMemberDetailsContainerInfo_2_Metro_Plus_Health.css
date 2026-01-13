@@ -1,0 +1,19 @@
+.slds-scope .slds-button {
+    color: black;
+}
+
+.businessAccordian .vloc-ins-table-head-cell{
+    background: #dddbda;
+}
+
+.businessAccordian .vloc-ins-table-head-cell a{
+    color: #3c3c3c;
+}
+
+.slds-data-table[vlocity_ins-dataTable_dataTable_slds] .slds-data-table-head-cell[vlocity_ins-dataTable_dataTable_slds]{
+    background: #dddbda;
+}
+
+.slds-data-table[vlocity_ins-dataTable_dataTable_slds] .slds-data-table-head-cell[vlocity_ins-dataTable_dataTable_slds] a{
+    color: #3c3c3c;
+}

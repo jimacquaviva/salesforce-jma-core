@@ -1,0 +1,10 @@
+.inactivePlansHighlights .field-value{
+    font-size: 16px !important;
+    color:#FFFFFF !important;
+    font-weight: bold !important;
+}
+
+.inactivePlansHighlights .slds-form-element__label{
+    font-size: 14px !important;
+    color:#FFFFFF !important;
+}

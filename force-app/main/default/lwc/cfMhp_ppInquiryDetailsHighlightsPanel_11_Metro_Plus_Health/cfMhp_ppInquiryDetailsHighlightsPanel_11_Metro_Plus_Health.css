@@ -1,0 +1,10 @@
+.InquiryDetailsTabr{
+    border: solid 1px #DDDBDA;
+}
+.InquiryValue .field-value[vlocity_ins-outputField_outputField] {
+    font-weight: bold;
+}
+.userIcon svg{
+    background: #F2CF5B
+;
+}

@@ -1,0 +1,3 @@
+<aura:component implements="force:lightningQuickAction,lightning:availableForFlowActions">
+<aura:attribute name="caseId" type="String" />
+</aura:component>

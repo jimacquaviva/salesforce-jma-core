@@ -1,0 +1,3 @@
+let styleDefinition =
+      {"state0element0block_element1":[{"conditions":"default","styleObject":{"class":"slds-col  condition-element slds-text-align_left slds-p-right_xx-large slds-p-top_xx-small slds-p-left_x-large statusPanelBlocks slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  ","style":"      \n         \n","styleProperties":{"styles":{"value":{"color":" #00000","textDecoration":""}}}}}]};
+  export default styleDefinition

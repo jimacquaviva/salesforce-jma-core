@@ -1,0 +1,26 @@
+/*.submitButton button{
+    border: 1px solid #0C2172;
+    border-radius: 4px;
+}
+
+.newSearchButton{
+    margin-top: -10px;
+    width: auto;
+}*/
+.viewProvidersWrapper slot[vlocity_ins-block_block_slds] .slds-grid.slds-wrap{
+    justify-content: space-between;
+}
+
+/* .member-button--outline .vlocity-btn {
+    color: var(--mhp-brand, #760F82);
+    border: 1px solid var(--mhp-brand, #760F82);
+}
+
+.member-button--outline .vlocity-btn:hover {
+    border: 1px solid var(--mhp-brand-active, #5C0C64);
+    color: var(--mhp-brand-active, #5C0C64);
+} */
+
+div[c-cfmhp_mpmemberinquiriesheader_6_metro_plus_health_cfmhp_mpmemberinquiriesheader_6_metro_plus_health] .slds-grid.slds-wrap.slds-p-top_large{
+    justify-content: space-between;
+}

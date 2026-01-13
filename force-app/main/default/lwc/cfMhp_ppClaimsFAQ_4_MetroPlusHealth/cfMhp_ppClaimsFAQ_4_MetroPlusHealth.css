@@ -1,0 +1,16 @@
+.blockLabel[vlocity_ins-block_block_slds] {
+   color: #000000 !important;
+   font-size: 16px;
+   font-weight: bold;
+}
+.label-color-onexpand[vlocity_ins-block_block_slds] {
+    color: #000000 !important;
+    font-size: 16px;
+}
+.answerstyle{
+    font-size: 16px;
+    padding-right: 30px;
+}
+.answerstyle ul {
+    padding-right: 30px;
+}

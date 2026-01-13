@@ -1,0 +1,19 @@
+.accumulator {
+  width: 100%;
+  min-width: 200px;
+  --background-color: #DDDBDA;
+  --value-color: #248ABB;
+  --progress-bar-width: 0%;
+}
+
+.slds-progress-bar {
+  height: 32px;
+  /* border-radius: 16px; */
+  background-color: var(--background-color,#DDDBDA)
+}
+
+.slds-progress-bar__value {
+  border-radius: inherit;
+  background-color: var(--value-color,#248ABB);
+  width: var(--progress-bar-width, 0%);
+}

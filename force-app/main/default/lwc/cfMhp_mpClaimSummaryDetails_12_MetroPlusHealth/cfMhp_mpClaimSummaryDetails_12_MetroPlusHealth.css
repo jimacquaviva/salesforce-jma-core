@@ -1,0 +1,18 @@
+.paidAccoridan svg{
+    fill: #0C2172;
+}
+
+
+button.slds-button.slds-p-horizontal_x-small {
+    background-color: #F3F2F2;
+    border: 1px solid var(--mhp-brand-active, #F3F2F2);
+    width: 100%;
+    color: #3E3E3C;
+    font-size: 16px;
+    border-radius: 4px;
+}
+
+div[c-cfmhp_mpclaimsummarydetails_cfmhp_mpclaimsummarydetails].paidAccoridan button[vlocity_ins-block_block_slds]{
+    background: transparent !important;
+    border: none !important;
+}

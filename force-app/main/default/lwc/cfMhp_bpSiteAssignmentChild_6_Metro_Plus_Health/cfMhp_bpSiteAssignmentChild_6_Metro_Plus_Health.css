@@ -1,0 +1,5 @@
+.siteAssignmentWrapper:last-child{
+    border-bottom: none !important;
+    margin-bottom: auto;
+    padding-bottom: 0;
+}

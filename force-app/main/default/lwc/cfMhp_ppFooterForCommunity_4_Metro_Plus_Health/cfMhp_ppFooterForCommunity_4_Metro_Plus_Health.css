@@ -1,0 +1,12 @@
+.slds-map iframe{
+    max-width:70%;
+}
+
+.footerRibbon img{
+    width: 100% !important;
+}
+
+@media screen and (max-width: 767px) {
+  .footerParent{padding-left:15px;padding-right: 15px;}
+  .footerMap{padding-left: 15px !important;}
+}

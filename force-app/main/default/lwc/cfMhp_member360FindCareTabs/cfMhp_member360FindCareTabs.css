@@ -1,0 +1,41 @@
+.smallTabsCounter{
+    border: solid 1px #DDDBDA;
+    
+}
+
+.findCareBox{
+    -webkit-transition: all .09s ease-in;
+    -moz-transition: all .09s ease-in;
+    transition: all .09s ease-in;
+}
+
+.findCareBox:hover, .findCareBox.active{
+    border: 2px solid #0C2172;
+    -webkit-box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+
+}
+
+.findCareBox{
+    position: relative;
+}
+
+.findCareSmallBoxes{
+    padding-top: 45px!important;
+}
+.findCareSmallBoxes img{
+    height: 45px !important;
+}
+.findCareEyeIcon{
+    padding-top: 54px !important;
+}
+.findCareEyeIcon img{
+    height: 35px !important;
+}
+
+@media only screen and (max-width: 1200px) {
+    .findCareBox{
+        width: 23%;
+        min-height: 220px;
+    }
+}

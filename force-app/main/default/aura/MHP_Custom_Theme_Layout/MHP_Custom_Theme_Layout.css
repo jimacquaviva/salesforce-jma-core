@@ -1,0 +1,26 @@
+.THIS .metro {
+  --metro-font-family-brand: "Myriad Pro", Verdana, Geneva, Tahoma, sans-serif;
+  --metro-font-weight-regular: 400;
+  --metro-font-weight-bold: 700;
+  --metro-black: #000000;
+  --metro-grey: #A1DBDF;
+  --metro-white: #FFFFFF;
+  --metro-deep-blue: #0C2172;
+  --metro-light-blue: #A1DBDf;
+  --metro-blue: #248ABB;
+  --metro-purple: #760F82;
+  --metro-red: #F40362;
+  --metro-green: #8ac81a;
+  --metro-orange: #FE7312;
+  --metro-font-size-small: 14px;
+  --metro-font-size-regular: 16px;
+  --metro-font-size-large: 42px;
+  --metro-font-size-x-large: 48px;
+}
+
+.THIS .metro-t1 {
+  font-family: var(--metro-font-family-brand, "Myriad Pro");
+  font-size: var(--metro-font-size-large, 42px);
+  font-weight: var(--metro-font-weight-bold);
+  color: var(--metro-black, #000);
+}

@@ -1,0 +1,40 @@
+.statusInd .slds-is-current a{
+    color: #fff !important;
+}
+
+.statusInd .slds-is-incomplete:hover a{
+    color: #fff !important;
+}
+
+.statusInd .slds-is-incomplete:hover a{
+    color: #fff !important;
+}
+
+.statusInd .slds-is-complete .slds-path__link:hover{
+    cursor: auto;
+}
+
+.authorizationWrapper article{
+    border: none;
+}
+
+.authorizationWrapper .omniscript-body{
+    padding: 0;
+    margin: 0;
+}
+
+div[c-mhpppmemberstabenglish_mhpppmemberstabenglish]{
+    border: none !important;
+}
+
+.lookupIcon svg{
+    background: #0C2172;
+    width: 44px;
+    height: 44px;
+}
+
+@media only screen and (max-width: 1200px) {
+    .lookupIcon svg{
+        margin-right: 5px;
+    }
+}

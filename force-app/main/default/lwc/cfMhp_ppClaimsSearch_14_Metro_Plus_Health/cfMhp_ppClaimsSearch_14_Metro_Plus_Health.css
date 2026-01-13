@@ -1,0 +1,19 @@
+.buttonsWrapper .slds-grid{
+    justify-content: flex-end;
+}
+.blockWrapper .slds-grid{
+    justify-content:stretch;
+}
+.tableRowCell a{
+    color: #0C2172;
+    font-size: 14px;
+    font-weight: bold;
+}
+.tableRowCell{
+    color: #000000;
+    font-size: 14px;
+}
+.buttonStyleWrapper .slds-button{
+    width: 100% !important;
+    justify-content: center;
+}

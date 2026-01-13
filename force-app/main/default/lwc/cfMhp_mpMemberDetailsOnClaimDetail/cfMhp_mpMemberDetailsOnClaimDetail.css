@@ -1,0 +1,17 @@
+.ClaimDetailsMemberId{
+    color: #0c2172;
+}
+/* Removed this custom CSS as part of DOB and Gender Issue...
+@media(max-width: 480px){
+     .memberDetailsDOB{
+        padding-left:35px;
+    }
+    .memberDetailsGender{
+        padding-left:11px;
+    }
+}*/
+@media screen and (max-width: 480px){
+.MemberDetails{
+    padding-left: var(--lwc-spacingXLarge,2rem);
+}
+}

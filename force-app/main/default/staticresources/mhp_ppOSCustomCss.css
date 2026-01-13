@@ -1,0 +1,104 @@
+[data-omni-key="SetValuesPubsub"],
+[data-omni-key="SetValuesNoPubsub"],
+[data-omni-key="SetValuesPubsubRef"],
+[data-omni-key="SetValuesNoPubsubRef"],
+[data-omni-key="SetValuesPubsubFacility"],
+[data-omni-key="SetValuesNoPubsubFacility"],
+[data-omni-key="SetValuesServicingPubsub"],
+[data-omni-key="SetValuesServicingNoPubsub"],
+[data-omni-key="SetValuesServicingFacilityPubsub"],
+[data-omni-key="SetValuesServicingFacilityNoPubsub"]{
+  margin-top: 32px;
+}
+
+[data-omni-key="SetValuesPubsub"] button,
+[data-omni-key="SetValuesNoPubsub"] button,
+[data-omni-key="SetValuesPubsubRef"] button,
+[data-omni-key="SetValuesNoPubsubRef"] button,
+[data-omni-key="SetValuesPubsubFacility"] button,
+[data-omni-key="SetValuesNoPubsubFacility"] button,
+[data-omni-key="SetValuesServicingPubsub"] button,
+[data-omni-key="SetValuesServicingNoPubsub"] button,
+[data-omni-key="SetValuesServicingFacilityPubsub"] button,
+[data-omni-key="SetValuesServicingFacilityNoPubsub"] button,
+[data-omni-key="NavigateActionRestartOS"] button{
+  background: transparent !important;
+  color: #0070D2 !important;
+  border-style: solid;
+  border-radius: 3px;
+  border: 2px solid #0070D2;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+
+[data-omni-key="SetValuesPubsub"] button:focus,
+[data-omni-key="SetValuesNoPubsub"] button:focus,
+[data-omni-key="SetValuesPubsubRef"] button:focus,
+[data-omni-key="SetValuesNoPubsubRef"] button:focus,
+[data-omni-key="SetValuesPubsubFacility"] button:focus,
+[data-omni-key="SetValuesNoPubsubFacility"] button:focus,
+[data-omni-key="SetValuesServicingPubsub"] button:focus,
+[data-omni-key="SetValuesServicingNoPubsub"] button:focus,
+[data-omni-key="SetValuesServicingFacilityPubsub"] button:focus,
+[data-omni-key="SetValuesServicingFacilityNoPubsub"] button:focus,
+[data-omni-key="NavigateActionRestartOS"] button{
+  -webkit-box-shadow: none;
+  -moz-box-shadow: none;
+  box-shadow: none;
+}
+
+[data-omni-key="BlockInpatientBlock"] .slds-accordion__summary,
+[data-omni-key="selectMemeberFormWrapper"] .slds-accordion__summary,
+[data-omni-key="BlockRefProviderContainer"] .slds-accordion__summary,
+[data-omni-key="BlockFieldsContainer"] .slds-accordion__summary,
+[data-omni-key="BlockRefFacilityContainer"] .slds-accordion__summary,
+[data-omni-key="BlockRefFacilityFieldsContainer"] .slds-accordion__summary,
+[data-omni-key="BlockServicingProviderContainer"] .slds-accordion__summary,
+[data-omni-key="BlockServicingFieldsContainer"] .slds-accordion__summary,
+[data-omni-key="BlockServicingFacilityContainer"] .slds-accordion__summary,
+[data-omni-key="BlockServicingFacilityFieldsContainer"] .slds-accordion__summary,
+[data-omni-key="BlockWithCondition"] .slds-accordion__summary{
+  display: none;
+}
+
+[data-omni-key="BlockInpatientBlock"] fieldset[vlocity_ins-omniscriptblock_omniscriptblock].slds-accordion__content,
+[data-omni-key="selectMemeberFormWrapper"] fieldset[id="content-24"].slds-accordion__content.omni-block_content,
+[data-omni-key="BlockRefProviderContainer"] fieldset[vlocity_ins-omniscriptblock_omniscriptblock].slds-accordion__content,
+[data-omni-key="BlockFieldsContainer"] fieldset[id="content-24"].slds-accordion__content.omni-block_content,
+[data-omni-key="BlockRefFacilityContainer"] fieldset[vlocity_ins-omniscriptblock_omniscriptblock].slds-accordion__content,
+[data-omni-key="BlockRefFacilityFieldsContainer"] fieldset[id="content-24"].slds-accordion__content.omni-block_content,
+[data-omni-key="BlockServicingProviderContainer"] fieldset[vlocity_ins-omniscriptblock_omniscriptblock].slds-accordion__content,
+[data-omni-key="BlockServicingFieldsContainer"] fieldset[id="content-24"].slds-accordion__content.omni-block_content,
+[data-omni-key="BlockServicingFacilityContainer"] fieldset[vlocity_ins-omniscriptblock_omniscriptblock].slds-accordion__content,
+[data-omni-key="BlockServicingFacilityFieldsContainer"] fieldset[id="content-24"].slds-accordion__content.omni-block_content,
+[data-omni-key="BlockWithCondition"] fieldset[vlocity_ins-omniscriptblock_omniscriptblock].slds-accordion__content{
+  padding-left: 0;
+}
+
+[data-omni-key="BlockOuterContainer"] fieldset[vlocity_ins-omniscriptblock_omniscriptblock].slds-accordion__content{
+  padding-left: 75px;
+  padding-right: 75px;
+}
+
+[data-omni-key="EditBlockAddDiagnosis"] [role="button"] .slds-form-element__label,
+[data-omni-key="EditBlockAddProcedures"] [role="button"] .slds-form-element__label{
+font-weight: 700;
+font-size: 16px;
+color: #4F4F4F;
+}
+
+[data-omni-key="NavigateActionCloseOS"] button,
+[data-omni-key="NavigationActionCloseOS"] button{
+top:45px;
+}
+
+[data-omni-key="EditBlockAddProceduresCodesNonInPatient"] [vlocity_ins-omniscripteditblock_omniscripteditblock].slds-p-around_small.slds-truncate{
+white-space: initial;
+}
+
+[data-omni-key="EditBlockAddProceduresInPatient"] [vlocity_ins-omniscripteditblock_omniscripteditblock].slds-p-around_small.slds-truncate{
+white-space: initial;
+}
+
+

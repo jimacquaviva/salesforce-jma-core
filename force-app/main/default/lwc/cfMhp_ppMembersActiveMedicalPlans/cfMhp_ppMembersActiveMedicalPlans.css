@@ -1,0 +1,18 @@
+.resultsTableWrapper .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    background: #FAFAF9;
+    font-size: 14px;
+}
+
+.tableRowCell a{
+    color: #0C2172;
+}
+
+.tableRowCell{
+    font-size: 14px;
+    color: #000000;
+}
+
+.highlightsPannelValue .field-value{
+    font-weight: bold;
+}

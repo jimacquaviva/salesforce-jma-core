@@ -1,0 +1,11 @@
+.BottomContainer slot[vlocity_ins-block_block_slds]>div.slds-grid.slds-wrap{
+        align-items: center;
+}
+
+.TopContainer slot[vlocity_ins-block_block_slds]>div.slds-grid.slds-wrap{
+         align-items: center;
+}
+
+.TaskIcon svg{
+        background:#3C3C3C;
+}

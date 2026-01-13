@@ -1,0 +1,24 @@
+<template>
+    <template for:each={products} for:item="product" for:index="index">
+        <div
+            key={product.Id}
+            data-id={index}
+            class="slds-col slds-size_1-of-1 nds-col nds-size_1-of-1"
+        >
+            <c-sl-ins-os-grid-product-row
+                hidden-actions={hiddenActions}
+                onselected={selectProduct}
+                product={product}
+                show-config-inline={showConfigInline}
+                onexpand={expandProduct}
+                invalidate-cache={invalidateCache}
+                show-product-tile={showProductTile}
+                is-cart={isCart}
+                theme={theme}
+                root-channel={rootChannel}
+                reprice-action={repriceAction}
+            >
+            </c-sl-ins-os-grid-product-row>
+        </div>
+    </template>
+</template>

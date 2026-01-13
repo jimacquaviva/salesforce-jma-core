@@ -1,0 +1,17 @@
+span.slds-truncate{
+    font-size: 14px !important;
+    color: #514F4D !important;
+}
+
+span.field-value{
+    font-size: 14px !important;
+    color:#000000;
+    font-weight: normal !important;
+}
+
+a.field-value{
+    font-size: 14px !important;
+    color: #0C2172 !important;
+    text-decoration: none;
+    transition: color .1s linear;
+}

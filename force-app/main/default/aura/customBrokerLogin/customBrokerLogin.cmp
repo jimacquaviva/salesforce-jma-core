@@ -1,0 +1,26 @@
+<aura:component
+  implements="forceCommunity:themeLayout"
+  access="global"
+  description="Customized login component for Broker Portal"
+>
+  <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+  <aura:attribute name="newHeader" type="Aura.Component[]" required="false" />
+  <aura:attribute name="footer" type="Aura.Component[]" required="false" />
+  <aura:attribute name="headerColor" type="String" default="#3d3d3d" />
+  <aura:attribute name="footerColor" type="String" default="#3d3d3d" />
+  <aura:attribute name="cardMinimumWidth" type="String" default="450px" />
+  <aura:attribute
+    name="floatingContent"
+    type="Aura.Component[]"
+    required="false"
+  />
+  <div class="login-container">
+    <div class="header"><div class="header-content">{!v.newHeader}</div></div>
+    <div class="main-background"></div>
+    <div class="footer">{!v.footer}</div>
+    <div class="main-content-container">
+      <div class="floating-content">{!v.floatingContent}</div>
+      <div class="main-content">{!v.body}</div>
+    </div>
+  </div>
+</aura:component>

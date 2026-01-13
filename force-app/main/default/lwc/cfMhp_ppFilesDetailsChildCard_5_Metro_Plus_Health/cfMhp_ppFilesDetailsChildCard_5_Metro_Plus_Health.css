@@ -1,0 +1,16 @@
+.tableRowCell a{
+    color: #0C2172;
+    font-size: 14px;
+}
+
+.tableRowCell{
+    color: #000000;
+    font-size: 14px;
+}
+.resultsTableWrapper label {
+    color: #000000;
+    font-size: 14px;
+}
+.resultsTableWrapper .slds-input{
+     color: #000000;
+}

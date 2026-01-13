@@ -1,0 +1,3 @@
+let styleDefinition =
+      {"state0element2":[{"conditions":"default","styleObject":{"class":"slds-col  condition-element slds-text-align_center  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  ","style":"      \n         font-size: 16px;\nline-height: 19.2px;","styleProperties":{"styles":{"label":{"color":"#0070D2","textAlign":"right"}}}}}]};
+  export default styleDefinition

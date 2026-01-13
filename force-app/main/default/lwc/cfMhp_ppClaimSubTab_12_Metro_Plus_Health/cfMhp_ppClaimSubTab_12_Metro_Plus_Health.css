@@ -1,0 +1,57 @@
+.statusInd .slds-is-current a{
+    color: #fff !important;
+}
+
+.statusInd .slds-is-incomplete:hover a,
+.statusInd .slds-is-incomplete:hover a{
+    color: #fff !important;
+}
+
+.statusInd .slds-is-complete .slds-path__link:hover{
+    cursor: auto;
+}
+.authorizationWrapper article{
+    border: none;
+}
+.authorizationWrapper .omniscript-body{
+    padding: 0;
+    margin: 0;
+}
+div[c-mhpppclaimssearchenglish_mhpppclaimssearchenglish],
+article[c-mhpppclaimssearchenglish_mhpppclaimssearchenglish]{
+    border: none !important;
+    padding-left: 0px !important;
+}
+
+
+.tabSelected{
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 17px;
+    font-family: 'MyriadPro-Regular' !important;
+    color: #0C2172 !important;
+    
+}
+
+.tabNotSelected{
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 17px;
+    font-family: 'MyriadPro-Regular' !important;
+    color: #000000 !important;    
+}
+
+.claimsTabsButton{
+    min-width: 22%;
+}
+
+@media only screen and (max-width: 1200px) {
+    .claimsTabsButton{
+        min-width: 25%;
+    }
+
+    .tabSelected,
+    .tabNotSelected{
+        font-size: 12px;
+    }
+}

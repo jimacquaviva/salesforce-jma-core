@@ -1,0 +1,353 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap  slds-p-around_x-small " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col    slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-action data-style-id="state0element0block_element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1639662526170","type":"Custom","displayName":"Home","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Home"}}'  hide-action-icon="true"  styles='\{"label":{"fontSize":"14px","color":"#760F82"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element1" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+        color:#760F82; font-size:14px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&nbsp;&gt;&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-action data-style-id="state0element0block_element2_child"  tracking-obj={_childCardTrackingObj}  class= "state0element0block_element2_child flexActionElement" 
+        data-action-element-class="state0element0block_element2_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="blockbreadcrumbsresources"   record={record}  card={card}  state-obj={record}  hide-action-icon="true"  styles='\{"label":{"fontSize":"14px","color":"#760F82"}}'  action-list='\[{"stateObj":"{record}","card":"{card}","record":"{record}","stateAction":{"id":"flex-action-1650274902182","type":"Custom","displayName":"My Claims","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Quick_Resources_Page__c"}},"hideActionIcon":true,"styles":{"label":{"fontSize":"14px","color":"#760F82"}},"key":"1649911231184-j9e1ffi8m","label":"Action","draggable":false,"isOpen":true,"actionIndex":0}]'  label="Quick Resources"  icon-name="standard-default"  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col  slds-p-top_medium slds-p-bottom_small  slds-large-size_12-of-12  slds-medium-size_12-of-12  slds-small-size_12-of-12  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 36px;" ><vlocity_ins-output-field data-style-id="state0element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EQuick%20Resources%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2" class="slds-col   slds-border_top slds-border_right slds-border_left slds-border_bottom slds-p-right_x-small slds-p-left_xx-large slds-p-vertical_large slds-m-bottom_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col   BlockAlignItems slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element0" class="slds-col  slds-text-align_left GroupIcon slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element2block_element0block_element0_child"   card={card}  record={record}  color="#FFFFFF"  icon-type="Salesforce SVG"  icon-name="standard:groups"  size="large"  extraclass="slds-icon_container slds-icon-standard-groups "  variant="inverse"  imgsrc=""  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element2block_element0block_element1" class="slds-col   slds-large-size_10-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:20px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20&nbsp;%20&nbsp;Prescriptions/Pharmacy%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element1" class="slds-col  slds-p-top_medium  slds-large-size_9-of-12 slds-medium-size_9-of-12 slds-small-size_9-of-12 slds-size_9-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:16px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element2block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3ETo%20request%20medication%20refills,%20compare%20costs,%20get%20tips%20on%20saving%20money%20and%20more%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element2" class="slds-col  slds-p-top_medium slds-p-left_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  " data-rindex={rindex} style="      
+         width:auto;
+" ><vlocity_ins-flex-action data-style-id="state0element2block_element2_child"  tracking-obj={_childCardTrackingObj}  class= "state0element2block_element2_child flexActionElement" 
+        data-action-element-class="state0element2block_element2_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actiongotocvs"   state-obj={record}  card={card}  record={record}  label="go to CVS."  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"test-action","type":"Custom","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}}]'  hide-action-icon="true"  styles='\{"label":{"fontSize":"16px","color":"#760F82","textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element2block_element3" class="slds-col  slds-text-align_left slds-p-top_medium slds-p-left_x-small  slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element2block_element3_child"   card={card}  record={record}  color="#3C3C3C"  icon-type="Salesforce SVG"  icon-name="utility:new_window"  size="x-small"  extraclass="slds-icon_container slds-icon__svg--default  slds-text-link_reset"  variant="default"  imgsrc=""  action='\{"label":"Action","iconName":"standard-default","eventType":"onclick","actionList":[{"key":"1650277182287-jztu58dxn","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1650277182396","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"Custom","eventName":"DummyEve"},"actionIndex":0}],"showSpinner":"false"}'  theme="slds" onclick={executeAction} data-element-label="iconnewwindow" ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element2block_element4" class="slds-col  slds-p-top_medium  slds-large-size_10-of-12 slds-medium-size_10-of-12 slds-small-size_10-of-12 slds-size_10-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:14px;" ><vlocity_ins-output-field data-style-id="state0element2block_element4_child"   card={card}  record={record}  merge-field="%3Cdiv%3ENote:%20You%20will%20need%20to%20register%20for%20a%20CVS%20Caremark%20account.%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3" class="slds-col   slds-border_top slds-border_right slds-border_left slds-border_bottom slds-p-right_x-small slds-p-left_xx-large slds-p-vertical_large slds-m-vertical_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col   BlockAlignItems slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element3block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0block_element0" class="slds-col  slds-text-align_left GroupIcon slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element3block_element0block_element0_child"   card={card}  record={record}  color="#FFFFFF"  icon-type="Salesforce SVG"  icon-name="standard:groups"  size="large"  extraclass="slds-icon_container slds-icon-standard-groups "  variant="inverse"  imgsrc=""  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element3block_element0block_element1" class="slds-col   slds-large-size_10-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:20px;" ><vlocity_ins-output-field data-style-id="state0element3block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20&nbsp;%20&nbsp;Dental%20Care%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3block_element1" class="slds-col  slds-p-top_medium  slds-large-size_9-of-12 slds-medium-size_9-of-12 slds-small-size_9-of-12 slds-size_9-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:16px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element3block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3ETo%20check%20your%20dental%20spending,%20find%20a%20dentist%20or%20recieve%20oral%20health%20tips,%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element2" class="slds-col  slds-p-top_medium slds-p-left_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  " data-rindex={rindex} style="      
+         width:auto;
+" ><vlocity_ins-flex-action data-style-id="state0element3block_element2_child"  tracking-obj={_childCardTrackingObj}  class= "state0element3block_element2_child flexActionElement" 
+        data-action-element-class="state0element3block_element2_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionclickhere"   state-obj={record}  card={card}  record={record}  label="click here."  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"test-action","type":"Custom","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}}]'  hide-action-icon="true"  styles='\{"label":{"fontSize":"16px","color":"#760F82","textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element3block_element3" class="slds-col  slds-text-align_left slds-p-top_medium slds-p-left_x-small  slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element3block_element3_child"   card={card}  record={record}  color="#3C3C3C"  icon-type="Salesforce SVG"  icon-name="utility:new_window"  size="x-small"  extraclass="slds-icon_container slds-icon__svg--default  slds-text-link_reset"  variant="default"  imgsrc=""  action='\{"label":"Action","iconName":"standard-default","eventType":"onclick","actionList":[{"key":"1650277182287-jztu58dxn","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1650277182396","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"Custom","eventName":"DummyEve"},"actionIndex":0}],"showSpinner":"false"}'  theme="slds" onclick={executeAction} data-element-label="iconnewwindow" ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element3block_element4" class="slds-col  slds-p-top_medium  slds-large-size_10-of-12 slds-medium-size_10-of-12 slds-small-size_10-of-12 slds-size_10-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:14px;" ><vlocity_ins-output-field data-style-id="state0element3block_element4_child"   card={card}  record={record}  merge-field="%3Cdiv%3ENote:%20This%20will%20take%20you%20to%20an%20external%20website.%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element4" class="slds-col   slds-border_top slds-border_right slds-border_left slds-border_bottom slds-p-right_x-small slds-p-left_xx-large slds-p-vertical_large slds-m-vertical_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element4_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element4block_element0" class="slds-col   BlockAlignItems slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element4block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element4block_element0block_element0" class="slds-col  slds-text-align_left GroupIcon slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element4block_element0block_element0_child"   card={card}  record={record}  color="#FFFFFF"  icon-type="Salesforce SVG"  icon-name="standard:groups"  size="large"  extraclass="slds-icon_container slds-icon-standard-groups "  variant="inverse"  imgsrc=""  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element4block_element0block_element1" class="slds-col   slds-large-size_10-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:20px;" ><vlocity_ins-output-field data-style-id="state0element4block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20&nbsp;%20&nbsp;Enroll%20in%20360%20Member%20Care%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element4block_element1" class="slds-col  slds-p-top_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:16px;" ><vlocity_ins-output-field data-style-id="state0element4block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EOur%20Care%20Management%20Program%20is%20designed%20to%20help%20you%20stay%20healthy%20and%20give%20you%20additional%20support%20when%20you%20need%20it%20the%20most.%20The%20goal%20of%20our%20program%20is%20to%20work%20with%20you%20and%20your%20doctor%20to%20help%20manage%20health%20issues%20and%20help%20you%20get%20the%20services%20you%20need%20to%20remain%20independent%20and%20in%20control%20of%20your%20life.%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element4block_element2" class="slds-col  slds-p-top_medium  slds-large-size_9-of-12 slds-medium-size_9-of-12 slds-small-size_9-of-12 slds-size_9-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:16px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element4block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%3ECall%20today%20to%20enroll%20for%20free!%20%3Cspan%20style=%22text-decoration:%20underline;%20color:%20#760f82;%22%3E800-579-9798%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element5" class="slds-col   slds-border_top slds-border_right slds-border_left slds-border_bottom slds-p-right_x-small slds-p-vertical_large slds-p-left_xx-large slds-m-vertical_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element5_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element5block_element0" class="slds-col   BlockAlignItems slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element5block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element5block_element0block_element0" class="slds-col  slds-text-align_left GroupIcon slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element5block_element0block_element0_child"   card={card}  record={record}  color="#FFFFFF"  icon-type="Salesforce SVG"  icon-name="standard:groups"  size="large"  extraclass="slds-icon_container slds-icon-standard-groups "  variant="inverse"  imgsrc=""  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element5block_element0block_element1" class="slds-col   slds-large-size_10-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:20px;" ><vlocity_ins-output-field data-style-id="state0element5block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20&nbsp;%20&nbsp;Finity%20Rewards%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element5block_element1" class="slds-col  slds-p-top_x-large  slds-large-size_11-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+         width:auto;
+" ><vlocity_ins-flex-action data-style-id="state0element5block_element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element5block_element1_child flexActionElement" 
+        data-action-element-class="state0element5block_element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actiongotofinityrewards"   state-obj={record}  card={card}  record={record}  label="Go to Finity Rewards."  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"test-action","type":"Custom","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}}]'  hide-action-icon="true"  styles='\{"label":{"fontSize":"16px","color":"#760F82","textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element5block_element2" class="slds-col  slds-text-align_left slds-p-left_x-small slds-p-top_x-large  slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element5block_element2_child"   card={card}  record={record}  color="#3C3C3C"  icon-type="Salesforce SVG"  icon-name="utility:new_window"  size="x-small"  extraclass="slds-icon_container slds-icon__svg--default  slds-text-link_reset"  variant="default"  imgsrc=""  action='\{"label":"Action","iconName":"standard-default","eventType":"onclick","actionList":[{"key":"1650277182287-jztu58dxn","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1650277182396","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"Custom","eventName":"DummyEve"},"actionIndex":0}],"showSpinner":"false"}'  theme="slds" onclick={executeAction} data-element-label="iconnewwindow" ></vlocity_ins-flex-icon>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element6" class="slds-col   slds-border_top slds-border_right slds-border_left slds-border_bottom slds-p-right_x-small slds-p-vertical_large slds-p-left_xx-large slds-m-vertical_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element6_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element6block_element0" class="slds-col   BlockAlignItems slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element6block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element6block_element0block_element0" class="slds-col  slds-text-align_left GroupIcon slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element6block_element0block_element0_child"   card={card}  record={record}  color="#FFFFFF"  icon-type="Salesforce SVG"  icon-name="standard:groups"  size="large"  extraclass="slds-icon_container slds-icon-standard-groups "  variant="inverse"  imgsrc=""  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element6block_element0block_element1" class="slds-col   slds-large-size_10-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:20px;" ><vlocity_ins-output-field data-style-id="state0element6block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20&nbsp;%20&nbsp;Flex%20Benefits%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element6block_element1" class="slds-col  slds-p-top_x-large  slds-large-size_11-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+         width:auto;
+" ><vlocity_ins-flex-action data-style-id="state0element6block_element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element6block_element1_child flexActionElement" 
+        data-action-element-class="state0element6block_element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actiongotoflexbenefits"   state-obj={record}  card={card}  record={record}  label="Go to Flex Benefits."  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"test-action","type":"Custom","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}}]'  hide-action-icon="true"  styles='\{"label":{"fontSize":"16px","color":"#760F82","textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element6block_element2" class="slds-col  slds-text-align_left slds-p-left_x-small slds-p-top_x-large  slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element6block_element2_child"   card={card}  record={record}  color="#3C3C3C"  icon-type="Salesforce SVG"  icon-name="utility:new_window"  size="x-small"  extraclass="slds-icon_container slds-icon__svg--default  slds-text-link_reset"  variant="default"  imgsrc=""  action='\{"label":"Action","iconName":"standard-default","eventType":"onclick","actionList":[{"key":"1650277182287-jztu58dxn","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1650277182396","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"Custom","eventName":"DummyEve"},"actionIndex":0}],"showSpinner":"false"}'  theme="slds" onclick={executeAction} data-element-label="iconnewwindow" ></vlocity_ins-flex-icon>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element7" class="slds-col   slds-border_top slds-border_right slds-border_left slds-border_bottom slds-p-right_x-small slds-p-vertical_large slds-p-left_xx-large  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element7_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element7block_element0" class="slds-col   BlockAlignItems slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element7block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element7block_element0block_element0" class="slds-col  slds-text-align_left GroupIcon slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element7block_element0block_element0_child"   card={card}  record={record}  color="#FFFFFF"  icon-type="Salesforce SVG"  icon-name="standard:groups"  size="large"  extraclass="slds-icon_container slds-icon-standard-groups "  variant="inverse"  imgsrc=""  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element7block_element0block_element1" class="slds-col   slds-large-size_10-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:20px;" ><vlocity_ins-output-field data-style-id="state0element7block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20&nbsp;%20&nbsp;Discounts%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element7block_element1" class="slds-col  slds-p-top_x-large  slds-large-size_11-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+         
+width:auto;
+" ><vlocity_ins-flex-action data-style-id="state0element7block_element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element7block_element1_child flexActionElement" 
+        data-action-element-class="state0element7block_element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actiongotofinityrewards"   state-obj={record}  card={card}  record={record}  label="Go to List of Discounts."  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"test-action","type":"Custom","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}}]'  hide-action-icon="true"  styles='\{"label":{"fontSize":"16px","color":"#760F82","textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element7block_element2" class="slds-col  slds-text-align_left slds-p-top_x-large slds-p-left_x-small  slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element7block_element2_child"   card={card}  record={record}  color="#3C3C3C"  icon-type="Salesforce SVG"  icon-name="utility:new_window"  size="x-small"  extraclass="slds-icon_container slds-icon__svg--default  slds-text-link_reset"  variant="default"  imgsrc=""  action='\{"label":"Action","iconName":"standard-default","eventType":"onclick","actionList":[{"key":"1650277182287-jztu58dxn","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1650277182396","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"Custom","eventName":"DummyEve"},"actionIndex":0}],"showSpinner":"false"}'  theme="slds" onclick={executeAction} data-element-label="iconnewwindow" ></vlocity_ins-flex-icon>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap  slds-p-around_x-small " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col    slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-action data-style-id="state0element0block_element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1639662526170","type":"Custom","displayName":"Home","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Home"}}'  hide-action-icon="true"  styles='\{"label":{"fontSize":"14px","color":"#760F82"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element1" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+        color:#760F82; font-size:14px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&nbsp;&gt;&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-action data-style-id="state0element0block_element2_child"  tracking-obj={_childCardTrackingObj}  class= "state0element0block_element2_child flexActionElement" 
+        data-action-element-class="state0element0block_element2_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="blockbreadcrumbsresources"   record={record}  card={card}  state-obj={record}  hide-action-icon="true"  styles='\{"label":{"fontSize":"14px","color":"#760F82"}}'  action-list='\[{"stateObj":"{record}","card":"{card}","record":"{record}","stateAction":{"id":"flex-action-1650274902182","type":"Custom","displayName":"My Claims","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Quick_Resources_Page__c"}},"hideActionIcon":true,"styles":{"label":{"fontSize":"14px","color":"#760F82"}},"key":"1649911231184-j9e1ffi8m","label":"Action","draggable":false,"isOpen":true,"actionIndex":0}]'  label="Quick Resources"  icon-name="standard-default"  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col  slds-p-top_medium slds-p-bottom_small  slds-large-size_12-of-12  slds-medium-size_12-of-12  slds-small-size_12-of-12  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 36px;" ><vlocity_ins-output-field data-style-id="state0element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EQuick%20Resources%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2" class="slds-col   slds-border_top slds-border_right slds-border_left slds-border_bottom slds-p-right_x-small slds-p-left_xx-large slds-p-vertical_large slds-m-bottom_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col   BlockAlignItems slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0block_element0" class="slds-col  slds-text-align_left GroupIcon slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element2block_element0block_element0_child"   card={card}  record={record}  color="#FFFFFF"  icon-type="Salesforce SVG"  icon-name="standard:groups"  size="large"  extraclass="slds-icon_container slds-icon-standard-groups "  variant="inverse"  imgsrc=""  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element2block_element0block_element1" class="slds-col   slds-large-size_10-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:20px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20&nbsp;%20&nbsp;Prescriptions/Pharmacy%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2block_element1" class="slds-col  slds-p-top_medium  slds-large-size_9-of-12 slds-medium-size_9-of-12 slds-small-size_9-of-12 slds-size_9-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:16px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element2block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3ETo%20request%20medication%20refills,%20compare%20costs,%20get%20tips%20on%20saving%20money%20and%20more%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element2" class="slds-col  slds-p-top_medium slds-p-left_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  " data-rindex={rindex} style="      
+         width:auto;
+" ><vlocity_ins-flex-action data-style-id="state0element2block_element2_child"  tracking-obj={_childCardTrackingObj}  class= "state0element2block_element2_child flexActionElement" 
+        data-action-element-class="state0element2block_element2_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actiongotocvs"   state-obj={record}  card={card}  record={record}  label="go to CVS."  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"test-action","type":"Custom","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}}]'  hide-action-icon="true"  styles='\{"label":{"fontSize":"16px","color":"#760F82","textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element2block_element3" class="slds-col  slds-text-align_left slds-p-top_medium slds-p-left_x-small  slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element2block_element3_child"   card={card}  record={record}  color="#3C3C3C"  icon-type="Salesforce SVG"  icon-name="utility:new_window"  size="x-small"  extraclass="slds-icon_container slds-icon__svg--default  slds-text-link_reset"  variant="default"  imgsrc=""  action='\{"label":"Action","iconName":"standard-default","eventType":"onclick","actionList":[{"key":"1650277182287-jztu58dxn","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1650277182396","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"Custom","eventName":"DummyEve"},"actionIndex":0}],"showSpinner":"false"}'  theme="slds" onclick={executeAction} data-element-label="iconnewwindow" ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element2block_element4" class="slds-col  slds-p-top_medium  slds-large-size_10-of-12 slds-medium-size_10-of-12 slds-small-size_10-of-12 slds-size_10-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:14px;" ><vlocity_ins-output-field data-style-id="state0element2block_element4_child"   card={card}  record={record}  merge-field="%3Cdiv%3ENote:%20You%20will%20need%20to%20register%20for%20a%20CVS%20Caremark%20account.%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3" class="slds-col   slds-border_top slds-border_right slds-border_left slds-border_bottom slds-p-right_x-small slds-p-left_xx-large slds-p-vertical_large slds-m-vertical_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col   BlockAlignItems slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element3block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0block_element0" class="slds-col  slds-text-align_left GroupIcon slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element3block_element0block_element0_child"   card={card}  record={record}  color="#FFFFFF"  icon-type="Salesforce SVG"  icon-name="standard:groups"  size="large"  extraclass="slds-icon_container slds-icon-standard-groups "  variant="inverse"  imgsrc=""  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element3block_element0block_element1" class="slds-col   slds-large-size_10-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:20px;" ><vlocity_ins-output-field data-style-id="state0element3block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20&nbsp;%20&nbsp;Dental%20Care%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3block_element1" class="slds-col  slds-p-top_medium  slds-large-size_9-of-12 slds-medium-size_9-of-12 slds-small-size_9-of-12 slds-size_9-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:16px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element3block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3ETo%20check%20your%20dental%20spending,%20find%20a%20dentist%20or%20recieve%20oral%20health%20tips,%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element2" class="slds-col  slds-p-top_medium slds-p-left_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  " data-rindex={rindex} style="      
+         width:auto;
+" ><vlocity_ins-flex-action data-style-id="state0element3block_element2_child"  tracking-obj={_childCardTrackingObj}  class= "state0element3block_element2_child flexActionElement" 
+        data-action-element-class="state0element3block_element2_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionclickhere"   state-obj={record}  card={card}  record={record}  label="click here."  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"test-action","type":"Custom","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}}]'  hide-action-icon="true"  styles='\{"label":{"fontSize":"16px","color":"#760F82","textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element3block_element3" class="slds-col  slds-text-align_left slds-p-top_medium slds-p-left_x-small  slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element3block_element3_child"   card={card}  record={record}  color="#3C3C3C"  icon-type="Salesforce SVG"  icon-name="utility:new_window"  size="x-small"  extraclass="slds-icon_container slds-icon__svg--default  slds-text-link_reset"  variant="default"  imgsrc=""  action='\{"label":"Action","iconName":"standard-default","eventType":"onclick","actionList":[{"key":"1650277182287-jztu58dxn","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1650277182396","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"Custom","eventName":"DummyEve"},"actionIndex":0}],"showSpinner":"false"}'  theme="slds" onclick={executeAction} data-element-label="iconnewwindow" ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element3block_element4" class="slds-col  slds-p-top_medium  slds-large-size_10-of-12 slds-medium-size_10-of-12 slds-small-size_10-of-12 slds-size_10-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:14px;" ><vlocity_ins-output-field data-style-id="state0element3block_element4_child"   card={card}  record={record}  merge-field="%3Cdiv%3ENote:%20This%20will%20take%20you%20to%20an%20external%20website.%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element4" class="slds-col   slds-border_top slds-border_right slds-border_left slds-border_bottom slds-p-right_x-small slds-p-left_xx-large slds-p-vertical_large slds-m-vertical_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element4_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element4block_element0" class="slds-col   BlockAlignItems slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element4block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element4block_element0block_element0" class="slds-col  slds-text-align_left GroupIcon slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element4block_element0block_element0_child"   card={card}  record={record}  color="#FFFFFF"  icon-type="Salesforce SVG"  icon-name="standard:groups"  size="large"  extraclass="slds-icon_container slds-icon-standard-groups "  variant="inverse"  imgsrc=""  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element4block_element0block_element1" class="slds-col   slds-large-size_10-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:20px;" ><vlocity_ins-output-field data-style-id="state0element4block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20&nbsp;%20&nbsp;Enroll%20in%20360%20Member%20Care%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element4block_element1" class="slds-col  slds-p-top_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:16px;" ><vlocity_ins-output-field data-style-id="state0element4block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EOur%20Care%20Management%20Program%20is%20designed%20to%20help%20you%20stay%20healthy%20and%20give%20you%20additional%20support%20when%20you%20need%20it%20the%20most.%20The%20goal%20of%20our%20program%20is%20to%20work%20with%20you%20and%20your%20doctor%20to%20help%20manage%20health%20issues%20and%20help%20you%20get%20the%20services%20you%20need%20to%20remain%20independent%20and%20in%20control%20of%20your%20life.%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element4block_element2" class="slds-col  slds-p-top_medium  slds-large-size_9-of-12 slds-medium-size_9-of-12 slds-small-size_9-of-12 slds-size_9-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:16px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element4block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%3ECall%20today%20to%20enroll%20for%20free!%20%3Cspan%20style=%22text-decoration:%20underline;%20color:%20#760f82;%22%3E800-579-9798%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element5" class="slds-col   slds-border_top slds-border_right slds-border_left slds-border_bottom slds-p-right_x-small slds-p-vertical_large slds-p-left_xx-large slds-m-vertical_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element5_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element5block_element0" class="slds-col   BlockAlignItems slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element5block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element5block_element0block_element0" class="slds-col  slds-text-align_left GroupIcon slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element5block_element0block_element0_child"   card={card}  record={record}  color="#FFFFFF"  icon-type="Salesforce SVG"  icon-name="standard:groups"  size="large"  extraclass="slds-icon_container slds-icon-standard-groups "  variant="inverse"  imgsrc=""  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element5block_element0block_element1" class="slds-col   slds-large-size_10-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:20px;" ><vlocity_ins-output-field data-style-id="state0element5block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20&nbsp;%20&nbsp;Finity%20Rewards%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element5block_element1" class="slds-col  slds-p-top_x-large  slds-large-size_11-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+         width:auto;
+" ><vlocity_ins-flex-action data-style-id="state0element5block_element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element5block_element1_child flexActionElement" 
+        data-action-element-class="state0element5block_element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actiongotofinityrewards"   state-obj={record}  card={card}  record={record}  label="Go to Finity Rewards."  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"test-action","type":"Custom","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}}]'  hide-action-icon="true"  styles='\{"label":{"fontSize":"16px","color":"#760F82","textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element5block_element2" class="slds-col  slds-text-align_left slds-p-left_x-small slds-p-top_x-large  slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element5block_element2_child"   card={card}  record={record}  color="#3C3C3C"  icon-type="Salesforce SVG"  icon-name="utility:new_window"  size="x-small"  extraclass="slds-icon_container slds-icon__svg--default  slds-text-link_reset"  variant="default"  imgsrc=""  action='\{"label":"Action","iconName":"standard-default","eventType":"onclick","actionList":[{"key":"1650277182287-jztu58dxn","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1650277182396","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"Custom","eventName":"DummyEve"},"actionIndex":0}],"showSpinner":"false"}'  theme="slds" onclick={executeAction} data-element-label="iconnewwindow" ></vlocity_ins-flex-icon>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element6" class="slds-col   slds-border_top slds-border_right slds-border_left slds-border_bottom slds-p-right_x-small slds-p-vertical_large slds-p-left_xx-large slds-m-vertical_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element6_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element6block_element0" class="slds-col   BlockAlignItems slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element6block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element6block_element0block_element0" class="slds-col  slds-text-align_left GroupIcon slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element6block_element0block_element0_child"   card={card}  record={record}  color="#FFFFFF"  icon-type="Salesforce SVG"  icon-name="standard:groups"  size="large"  extraclass="slds-icon_container slds-icon-standard-groups "  variant="inverse"  imgsrc=""  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element6block_element0block_element1" class="slds-col   slds-large-size_10-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:20px;" ><vlocity_ins-output-field data-style-id="state0element6block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20&nbsp;%20&nbsp;Flex%20Benefits%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element6block_element1" class="slds-col  slds-p-top_x-large  slds-large-size_11-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+         width:auto;
+" ><vlocity_ins-flex-action data-style-id="state0element6block_element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element6block_element1_child flexActionElement" 
+        data-action-element-class="state0element6block_element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actiongotoflexbenefits"   state-obj={record}  card={card}  record={record}  label="Go to Flex Benefits."  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"test-action","type":"Custom","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}}]'  hide-action-icon="true"  styles='\{"label":{"fontSize":"16px","color":"#760F82","textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element6block_element2" class="slds-col  slds-text-align_left slds-p-left_x-small slds-p-top_x-large  slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element6block_element2_child"   card={card}  record={record}  color="#3C3C3C"  icon-type="Salesforce SVG"  icon-name="utility:new_window"  size="x-small"  extraclass="slds-icon_container slds-icon__svg--default  slds-text-link_reset"  variant="default"  imgsrc=""  action='\{"label":"Action","iconName":"standard-default","eventType":"onclick","actionList":[{"key":"1650277182287-jztu58dxn","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1650277182396","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"Custom","eventName":"DummyEve"},"actionIndex":0}],"showSpinner":"false"}'  theme="slds" onclick={executeAction} data-element-label="iconnewwindow" ></vlocity_ins-flex-icon>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element7" class="slds-col   slds-border_top slds-border_right slds-border_left slds-border_bottom slds-p-right_x-small slds-p-vertical_large slds-p-left_xx-large  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid; 
+    border-radius:4px;     " >
+    <vlocity_ins-block data-style-id="state0element7_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element7block_element0" class="slds-col   BlockAlignItems slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element7block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element7block_element0block_element0" class="slds-col  slds-text-align_left GroupIcon slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element7block_element0block_element0_child"   card={card}  record={record}  color="#FFFFFF"  icon-type="Salesforce SVG"  icon-name="standard:groups"  size="large"  extraclass="slds-icon_container slds-icon-standard-groups "  variant="inverse"  imgsrc=""  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element7block_element0block_element1" class="slds-col   slds-large-size_10-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size:20px;" ><vlocity_ins-output-field data-style-id="state0element7block_element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20&nbsp;%20&nbsp;Discounts%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element7block_element1" class="slds-col  slds-p-top_x-large  slds-large-size_11-of-12 slds-medium-size_11-of-12 slds-small-size_11-of-12 slds-size_11-of-12  " data-rindex={rindex} style="      
+         
+width:auto;
+" ><vlocity_ins-flex-action data-style-id="state0element7block_element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element7block_element1_child flexActionElement" 
+        data-action-element-class="state0element7block_element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actiongotofinityrewards"   state-obj={record}  card={card}  record={record}  label="Go to List of Discounts."  icon-name="standard-default"  action-list='\[{"stateAction":{"id":"test-action","type":"Custom","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}}]'  hide-action-icon="true"  styles='\{"label":{"fontSize":"16px","color":"#760F82","textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div><div data-style-id="state0element7block_element2" class="slds-col  slds-text-align_left slds-p-top_x-large slds-p-left_x-small  slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-icon data-style-id="state0element7block_element2_child"   card={card}  record={record}  color="#3C3C3C"  icon-type="Salesforce SVG"  icon-name="utility:new_window"  size="x-small"  extraclass="slds-icon_container slds-icon__svg--default  slds-text-link_reset"  variant="default"  imgsrc=""  action='\{"label":"Action","iconName":"standard-default","eventType":"onclick","actionList":[{"key":"1650277182287-jztu58dxn","label":"Action","draggable":false,"isOpen":true,"card":"{card}","stateAction":{"id":"flex-action-1650277182396","type":"Event","displayName":"Action","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"Custom","eventName":"DummyEve"},"actionIndex":0}],"showSpinner":"false"}'  theme="slds" onclick={executeAction} data-element-label="iconnewwindow" ></vlocity_ins-flex-icon>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

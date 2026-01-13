@@ -1,0 +1,11 @@
+.buttonsWrapper .slds-grid{
+    justify-content: flex-end;
+}
+.resetButtonWrapper .slds-grid{
+    align-items: center;
+    width: 129.82px; 
+    height: 42px;
+}
+.blockWrapper .slds-grid{
+    align-items:flex-end;
+}

@@ -1,0 +1,18 @@
+.tableRowCell{
+    font-size: 13px;
+}
+
+.tableRowCell a{
+    font-size: 13px;
+}
+
+.vloc-ins-table-head-cell {
+    font-size: 13px !important; 
+}
+
+.vloc-ins-table-body{
+    white-space: nowrap;
+}
+.vloc-ins-table-head .vloc-ins-table-head-cell a span {
+  overflow: inherit;
+}

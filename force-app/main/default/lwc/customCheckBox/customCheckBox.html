@@ -1,0 +1,15 @@
+<template>
+    <lightning-input if:false={checked}
+        type={type}    
+        label={label}     
+        style={customStyle}
+        onchange={eventHandler}>
+    </lightning-input>
+    <lightning-input if:true={checked}
+        type={type} 
+        label={label}
+        style={customStyle}
+        checked
+        disabled>
+    </lightning-input>
+</template>

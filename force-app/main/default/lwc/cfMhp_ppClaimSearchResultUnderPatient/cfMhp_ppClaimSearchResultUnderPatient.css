@@ -1,0 +1,13 @@
+.claimTableWrapper .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #514F4D;
+    background-color: #FAFAF9;
+}
+
+.tableRowCell a{
+    color: #0C2172;
+    font-weight: bold;
+}
+
+.claimTableWrapper [data-field-name="Status"] {
+    font-weight: bold;
+}

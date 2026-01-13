@@ -1,0 +1,8 @@
+.claimsFilterWrapper .slds-grid{
+    align-items: flex-end;
+}
+
+.submitButton button{
+    border: 1px solid #0C2172;
+    border-radius: 4px;
+}

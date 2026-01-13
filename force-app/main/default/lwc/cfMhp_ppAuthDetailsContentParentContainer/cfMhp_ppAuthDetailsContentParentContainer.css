@@ -1,0 +1,9 @@
+.slds-scope .slds-button {
+    color: #000000;
+}
+.accordianTitle .slds-text-heading_small.blockLabel{
+    font-size: 16px !important;
+    line-height: 17px !important;
+    color: #0C2172;
+    font-weight: bold;
+}

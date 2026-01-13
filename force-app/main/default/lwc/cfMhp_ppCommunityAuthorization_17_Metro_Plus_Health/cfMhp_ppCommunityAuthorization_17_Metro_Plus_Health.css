@@ -1,0 +1,17 @@
+.authorizationWrapper article{
+    border: none;
+}
+
+div[c-mHPPpAuthorizationTabEnglish_mHPPpAuthorizationTabEnglish]{
+    border: none !important;
+    padding-left: 0px !important;
+}
+
+@media only screen and (max-width: 1200px) {
+    .authorizationTabsButton{
+        min-width: 25%;
+    }
+    .subTabs{
+        font-size: 12px !important;
+    }
+}

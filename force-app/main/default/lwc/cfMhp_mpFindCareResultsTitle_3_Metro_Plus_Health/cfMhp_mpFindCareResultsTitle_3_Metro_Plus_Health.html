@@ -1,0 +1,159 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-top_large " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col    slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-action data-style-id="state0element0block_element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1639990680358","type":"Custom","displayName":"Home","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Home"}}'  hide-action-icon="true"  styles='\{"label":{"color":"#760F82","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element1" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+        color:#760F82; font-size:14px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&nbsp;&gt;&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-action data-style-id="state0element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1639991145736","type":"Custom","displayName":"Find Care","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"FindCare__c"}}'  hide-action-icon="true"  styles='\{"label":{"color":"#760F82","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element3" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+        color:#760F82; font-size:14px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element0block_element3_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&nbsp;&gt;&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element4" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-action data-style-id="state0element0block_element4_child"  tracking-obj={_childCardTrackingObj}  class= "state0element0block_element4_child flexActionElement" 
+        data-action-element-class="state0element0block_element4_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="blockbreadcrumbsresults"   record={record}  card={card}  state-obj={record}  hide-action-icon="true"  styles='\{"label":{"color":"#760F82","fontSize":"14px"}}'  action-list='\[{"stateObj":"{record}","card":"{card}","record":"{record}","stateAction":{"id":"flex-action-1652849922702","type":"Event","displayName":"Find Care","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","eventName":"backchannel","message":"backevent"},"hideActionIcon":true,"styles":{"label":{"color":"#760F82","fontSize":"14px"}},"key":"1652849908428-ov1r4k98u","label":"Action","draggable":false,"isOpen":true,"actionIndex":0}]'  label="Results"  icon-name="standard-default"  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col  slds-p-bottom_small slds-p-top_medium  slds-large-size_12-of-12  slds-medium-size_7-of-12  slds-small-size_7-of-12  slds-size_7-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 36px;
+ position: relative; left: -3px;" ><vlocity_ins-output-field data-style-id="state0element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EFind%20Care%20Results%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2" class="slds-col   slds-grid_align-spread viewProvidersWrapper slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col  slds-p-bottom_medium  slds-large-size_10-of-12  slds-medium-size_12-of-12  slds-small-size_12-of-12  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3EView%20Providers%20and%20Facilities,%20get%20directions,%20and%20more.%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1" class="slds-col  slds-text-align_center  submitButton newSearchButton slds-large-size_1-of-12 slds-medium-size_3-of-12 slds-small-size_3-of-12 slds-size_3-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;      
+    border-radius:2px;     font-weight:bold;" ><vlocity_ins-flex-action data-style-id="state0element2block_element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element2block_element1_child flexActionElement" 
+        data-action-element-class="state0element2block_element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionnewsearch"   record={record}  card={card}  state-obj={record}  hide-action-icon="true"  display-as-button="true"  styles='\{"label":{"fontSize":"14px","color":"#760F82"}}'  button-variant="neutral"  action-list='\[{"stateObj":"{record}","card":"{card}","record":"{record}","stateAction":{"id":"flex-action-1652847960083","type":"Custom","displayName":"New Search","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"FindCare__c"}},"hideActionIcon":true,"displayAsButton":true,"styles":{"label":{"fontSize":"13px","color":"#760F82"}},"buttonVariant":"neutral","key":"1652847945635-5pw0dveaw","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  label="New Search"  icon-name="standard-default"  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3" class="slds-col    slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  action='\null'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element3block_element0_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"View","type":"combobox","fieldBinding":"{isView}","placeholder":"Select","value":"","options":[{"label":"ALL","value":"ALL","group":"","id":0}],"customProperties":[{"label":"View","value":"{isView}","id":0}]}'  styles='\{"label":{"color":"#3C3C3E","fontSize":"14px"},"value":{"fontSize":"14px","color":"#000000"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element3block_element1" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element3block_element1_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"Specialty","type":"combobox","fieldBinding":"{isSpecialist}","placeholder":"Select","value":"","options":[{"label":"Adolescent Medicine","value":"Adolescent Medicine","group":"","id":0},{"label":"Family Practice","value":"Family Practice","group":"","id":1},{"label":"Geriatric Medicine","value":"Geriatric Medicine","group":"","id":2},{"label":"Internal Medicine ","value":"Internal Medicine ","group":"","id":3},{"label":"Pediatrics","value":"Pediatrics","group":"","id":4}]}'  styles='\{"label":{"color":"#3C3C3E","fontSize":"14px"},"value":{"fontSize":"14px","color":"#000000"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element3block_element2" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element3block_element2_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"Gender","type":"combobox","fieldBinding":"{isGender}","placeholder":"Select","value":"","options":[{"label":"Female","value":"Female","group":"","id":0},{"label":"Male","value":"Male","group":"","id":1}]}'  styles='\{"label":{"color":"#3C3C3E","fontSize":"14px"},"value":{"fontSize":"14px","color":"#000000"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element3block_element3" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element3block_element3_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"Borough","type":"combobox","fieldBinding":"{isBorough}","placeholder":"Select","value":"","options":[{"label":"Brooklyn","value":"Brooklyn","group":"","id":0},{"label":"Queens","value":"Queens","group":"","id":1},{"label":"Bronx","value":"Bronx","group":"","id":2},{"label":"Manhattan","value":"Manhattan","group":"","id":3},{"label":"Staten Island","value":"Staten Island","group":"","id":4},{"label":"Nassau","value":"Nassau","group":"","id":5}]}'  styles='\{"label":{"color":"#3C3C3E","fontSize":"14px"},"value":{"fontSize":"14px","color":"#000000"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element3block_element4" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element3block_element4_child"   card={card}  record={record}  type="text"  property-obj='\{"label":"Zip Code","fieldBinding":"{isZipCode}"}'  styles='\{"label":{"color":"#3C3C3E","fontSize":"14px"},"value":{"color":"#000000"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element3block_element5" class="slds-col  slds-p-top_large slds-m-vertical_x-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element3block_element5_child"   card={card}  record={record}  type="checkbox"  property-obj='\{"checked":false,"label":"H + H Providers Only","fieldBinding":"{isHHProviders}","required":false,"disabled":false,"fieldLevelHelp":"","customProperties":[]}'  styles='\{"label":{"color":"#3C3C3E","fontSize":"14px","fontFamily":""},"value":{"color":""}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element3block_element6" class="slds-col  slds-p-top_x-large slds-p-left_medium slds-p-left_large find-care__update-button slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element3block_element6_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1640088565731","type":"Custom","displayName":"Update","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  styles='\{"label":{"color":"#760F82","fontSize":"14px"}}'  hide-action-icon="true"  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element3block_element7" class="slds-col  slds-p-top_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><c-cf-mhp_pp-parent-container-find-care-results data-style-id="state0element3block_element7_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node="\{record}"  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-mhp_pp-parent-container-find-care-results>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-p-top_large " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col    slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-action data-style-id="state0element0block_element0_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1639990680358","type":"Custom","displayName":"Home","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"Home"}}'  hide-action-icon="true"  styles='\{"label":{"color":"#760F82","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element1" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+        color:#760F82; font-size:14px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element0block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&nbsp;&gt;&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-action data-style-id="state0element0block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1639991145736","type":"Custom","displayName":"Find Care","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"FindCare__c"}}'  hide-action-icon="true"  styles='\{"label":{"color":"#760F82","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element3" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+        color:#760F82; font-size:14px;
+width:auto;" ><vlocity_ins-output-field data-style-id="state0element0block_element3_child"   card={card}  record={record}  merge-field="%3Cdiv%3E&nbsp;&gt;&nbsp;%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element4" class="slds-col   slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="      
+         width:auto;" ><vlocity_ins-flex-action data-style-id="state0element0block_element4_child"  tracking-obj={_childCardTrackingObj}  class= "state0element0block_element4_child flexActionElement" 
+        data-action-element-class="state0element0block_element4_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="blockbreadcrumbsresults"   record={record}  card={card}  state-obj={record}  hide-action-icon="true"  styles='\{"label":{"color":"#760F82","fontSize":"14px"}}'  action-list='\[{"stateObj":"{record}","card":"{card}","record":"{record}","stateAction":{"id":"flex-action-1652849922702","type":"Event","displayName":"Find Care","vlocityIcon":"standard-default","openUrlIn":"Current Window","subType":"PubSub","eventName":"backchannel","message":"backevent"},"hideActionIcon":true,"styles":{"label":{"color":"#760F82","fontSize":"14px"}},"key":"1652849908428-ov1r4k98u","label":"Action","draggable":false,"isOpen":true,"actionIndex":0}]'  label="Results"  icon-name="standard-default"  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element1" class="slds-col  slds-p-bottom_small slds-p-top_medium  slds-large-size_12-of-12  slds-medium-size_7-of-12  slds-small-size_7-of-12  slds-size_7-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 36px;
+ position: relative; left: -3px;" ><vlocity_ins-output-field data-style-id="state0element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3EFind%20Care%20Results%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2" class="slds-col   slds-grid_align-spread viewProvidersWrapper slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col  slds-p-bottom_medium  slds-large-size_10-of-12  slds-medium-size_12-of-12  slds-small-size_12-of-12  slds-size_12-of-12  " data-rindex={rindex} style="      
+        color:#000000; font-size: 16px;" ><vlocity_ins-output-field data-style-id="state0element2block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3EView%20Providers%20and%20Facilities,%20get%20directions,%20and%20more.%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1" class="slds-col  slds-text-align_center  submitButton newSearchButton slds-large-size_1-of-12 slds-medium-size_3-of-12 slds-small-size_3-of-12 slds-size_3-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;      
+    border-radius:2px;     font-weight:bold;" ><vlocity_ins-flex-action data-style-id="state0element2block_element1_child"  tracking-obj={_childCardTrackingObj}  class= "state0element2block_element1_child flexActionElement" 
+        data-action-element-class="state0element2block_element1_child" onexecuteaction={performAction} data-show-spinner="false"
+        data-element-label="actionnewsearch"   record={record}  card={card}  state-obj={record}  hide-action-icon="true"  display-as-button="true"  styles='\{"label":{"fontSize":"14px","color":"#760F82"}}'  button-variant="neutral"  action-list='\[{"stateObj":"{record}","card":"{card}","record":"{record}","stateAction":{"id":"flex-action-1652847960083","type":"Custom","displayName":"New Search","vlocityIcon":"standard-default","targetType":"Community Named Page","openUrlIn":"Current Window","Community Named Page":{"targetName":"FindCare__c"}},"hideActionIcon":true,"displayAsButton":true,"styles":{"label":{"fontSize":"13px","color":"#760F82"}},"buttonVariant":"neutral","key":"1652847945635-5pw0dveaw","label":"Action","draggable":true,"isOpen":true,"actionIndex":0}]'  label="New Search"  icon-name="standard-default"  flyout-details='\{}'  theme="slds"  ></vlocity_ins-flex-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3" class="slds-col    slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  action='\null'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element3block_element0_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"View","type":"combobox","fieldBinding":"{isView}","placeholder":"Select","value":"","options":[{"label":"ALL","value":"ALL","group":"","id":0}],"customProperties":[{"label":"View","value":"{isView}","id":0}]}'  styles='\{"label":{"color":"#3C3C3E","fontSize":"14px"},"value":{"fontSize":"14px","color":"#000000"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element3block_element1" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element3block_element1_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"Specialty","type":"combobox","fieldBinding":"{isSpecialist}","placeholder":"Select","value":"","options":[{"label":"Adolescent Medicine","value":"Adolescent Medicine","group":"","id":0},{"label":"Family Practice","value":"Family Practice","group":"","id":1},{"label":"Geriatric Medicine","value":"Geriatric Medicine","group":"","id":2},{"label":"Internal Medicine ","value":"Internal Medicine ","group":"","id":3},{"label":"Pediatrics","value":"Pediatrics","group":"","id":4}]}'  styles='\{"label":{"color":"#3C3C3E","fontSize":"14px"},"value":{"fontSize":"14px","color":"#000000"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element3block_element2" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element3block_element2_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"Gender","type":"combobox","fieldBinding":"{isGender}","placeholder":"Select","value":"","options":[{"label":"Female","value":"Female","group":"","id":0},{"label":"Male","value":"Male","group":"","id":1}]}'  styles='\{"label":{"color":"#3C3C3E","fontSize":"14px"},"value":{"fontSize":"14px","color":"#000000"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element3block_element3" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element3block_element3_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"Borough","type":"combobox","fieldBinding":"{isBorough}","placeholder":"Select","value":"","options":[{"label":"Brooklyn","value":"Brooklyn","group":"","id":0},{"label":"Queens","value":"Queens","group":"","id":1},{"label":"Bronx","value":"Bronx","group":"","id":2},{"label":"Manhattan","value":"Manhattan","group":"","id":3},{"label":"Staten Island","value":"Staten Island","group":"","id":4},{"label":"Nassau","value":"Nassau","group":"","id":5}]}'  styles='\{"label":{"color":"#3C3C3E","fontSize":"14px"},"value":{"fontSize":"14px","color":"#000000"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element3block_element4" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element3block_element4_child"   card={card}  record={record}  type="text"  property-obj='\{"label":"Zip Code","fieldBinding":"{isZipCode}"}'  styles='\{"label":{"color":"#3C3C3E","fontSize":"14px"},"value":{"color":"#000000"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element3block_element5" class="slds-col  slds-p-top_large slds-m-vertical_x-small  slds-large-size_2-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element3block_element5_child"   card={card}  record={record}  type="checkbox"  property-obj='\{"checked":false,"label":"H + H Providers Only","fieldBinding":"{isHHProviders}","required":false,"disabled":false,"fieldLevelHelp":"","customProperties":[]}'  styles='\{"label":{"color":"#3C3C3E","fontSize":"14px","fontFamily":""},"value":{"color":""}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element3block_element6" class="slds-col  slds-p-top_x-large slds-p-left_medium slds-p-left_large find-care__update-button slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_6-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element3block_element6_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1640088565731","type":"Custom","displayName":"Update","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"}}'  styles='\{"label":{"color":"#760F82","fontSize":"14px"}}'  hide-action-icon="true"  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element3block_element7" class="slds-col  slds-p-top_medium  slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="      
+         " ><c-cf-mhp_pp-parent-container-find-care-results data-style-id="state0element3block_element7_child"  tracking-obj={_childCardTrackingObj}  is-inside-parent={insideParent} parent-uniquekey={uniqueKey}  card-node="\{record}"  parent-record={record}  records={_records}  parent-mergefields={card}  record-id={recordId}  is-child-card-tracking-enabled="false"  object-api-name={objectApiName}  theme="slds"   onupdateparent={updateParentData}></c-cf-mhp_pp-parent-container-find-care-results>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

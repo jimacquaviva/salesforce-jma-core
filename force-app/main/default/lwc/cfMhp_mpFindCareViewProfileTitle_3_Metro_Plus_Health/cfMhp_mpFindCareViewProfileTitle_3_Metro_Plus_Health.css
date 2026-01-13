@@ -1,0 +1,19 @@
+.submitButton button{
+    border: 1px solid #760F82;
+    border-radius: 4px;
+}
+
+.newSearchButton{
+    margin-top: -10px;
+    width: auto;
+}
+input[readonly][role=combobox] {
+    font-size: 14px;
+}
+.slds-listbox__option-text_entity[vlocity_ins-combobox_combobox_slds]{
+    font-size: 14px;
+}
+
+.viewProvidersWrapper slot[vlocity_ins-block_block_slds] .slds-grid.slds-wrap{
+    justify-content: space-between;
+}

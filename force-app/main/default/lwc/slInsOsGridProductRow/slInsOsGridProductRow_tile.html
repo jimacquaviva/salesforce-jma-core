@@ -1,0 +1,175 @@
+<template>
+  <div class={productRowTileClasses}>
+    <div
+      if:true={renewalOldProduct}
+      class="
+        slds-text-align_center
+        slds-p-top_x-small
+        nds-text-align_center
+        nds-p-top_x-small
+        vloc-ins-renewal-banner
+      "
+    >
+      <span class="slds-m-right_small nds-m-right_small vloc-ins-renewal-label"
+        >{replacesLabel}</span
+      >
+      <c-sl-custom-button
+        theme={theme}
+        label={labels.InsViewChanges}
+        extraclass="slds-button_icon-inverse nds-button_icon-inverse"
+        onclick={viewChanges}
+      ></c-sl-custom-button>
+    </div>
+    <div
+      class="
+        slds-size_3-of-4
+        slds-p-top_x-small
+        slds-p-left_x-small
+        nds-size_3-of-4
+        nds-p-top_x-small
+        nds-p-left_x-small
+        vloc-ins-product-info
+      "
+    >
+      <div
+        class="
+          slds-truncate
+          slds-text-align_left
+          nds-truncate
+          nds-text-align_left
+          vloc-ins-product-bold
+        "
+      >
+        <span class={productColor}>{product.Name}</span>
+      </div>
+      <div class="slds-m-top_small nds-m-top_small">
+        <div class="row">
+          <button class="plan-link" onclick={openDetailsProduct}>
+            <lightning-icon
+              icon-name="standard:customer_portal_users"
+              alternative-text="Plan Details Link Icon"
+              title="Plan Details Link Icon"
+              class="plan-link_icon slds-var-m-right_xx-small"
+              size="xx-small"
+            ></lightning-icon>
+            <span class="plan-link_label">{labels.InsPlanDetails}</span>
+          </button>
+          <template if:true={coveredDrugsUrl}>
+            <a href={coveredDrugsUrl} target="_blank" class="plan-link">
+              <lightning-icon
+                icon-name="standard:customer_portal_users"
+                alternative-text="Covered Drugs Link Icon"
+                title="Covered Drugs Link Icon"
+                class="plan-link_icon slds-var-m-right_xx-small"
+                size="xx-small"
+              ></lightning-icon>
+              <span class="plan-link_label">List of Covered Drugs</span>
+            </a>
+          </template>
+          <template if:true={summaryOfBenefitsUrl}>
+            <a href={summaryOfBenefitsUrl} target="_blank" class="plan-link">
+              <lightning-icon
+                icon-name="standard:customer_portal_users"
+                alternative-text="Summary of Benefits Link Icon"
+                title="Summary of Benefits Link Icon"
+                class="plan-link_icon slds-var-m-right_xx-small"
+                size="xx-small"
+              ></lightning-icon>
+              <span class="plan-link_label">Summary of Benefits</span>
+            </a>
+          </template>
+
+          <template if:true={evidenceOfCoverageUrl}>
+            <a href={evidenceOfCoverageUrl} target="_blank" class="plan-link">
+              <lightning-icon
+                icon-name="standard:customer_portal_users"
+                alternative-text="Evidence of Coverage Link Icon"
+                title="Evidence of Coverage Link Icon"
+                class="plan-link_icon slds-var-m-right_xx-small"
+                size="xx-small"
+              ></lightning-icon>
+              <span class="plan-link_label">Evidence of Coverage</span>
+            </a>
+          </template>
+        </div>
+      </div>
+      <div
+        class="
+          vloc-ins-product-features
+          slds-m-vertical_small
+          nds-m-vertical_small
+        "
+      >
+        <span class="vloc-ins-product-features-text"
+          >{labels.InsStandoutFeatures}</span
+        >
+      </div>
+      <div
+        class="
+          vloc-ins-product-attributes
+          slds-grid slds-wrap
+          nds-grid nds-wrap
+        "
+      >
+        <template for:each={parsedAttributes} for:item="attribute">
+          <div
+            if:false={attribute.hidden}
+            class="
+              slds-p-vertical_small
+              slds-size_1-of-3
+              nds-p-vertical_small
+              nds-size_1-of-3
+            "
+            key={attribute.attributeId}
+          >
+            <c-sl-ins-os-grid-product-attribute
+              theme={theme}
+              attribute={attribute}
+              is-cart={isCart}
+              root-channel={rootChannel}
+            >
+            </c-sl-ins-os-grid-product-attribute>
+          </div>
+        </template>
+      </div>
+    </div>
+    <div class="slds-size_1-of-4 nds-size_1-of-4 vloc-ins-action-container">
+      <div if:true={showCompareAction}>
+        <c-sl-custom-input
+          type="checkbox"
+          checked={product.isSelectedForCompare}
+          theme={theme}
+          label={labels.InsCompare}
+          onchange={toggleCompare}
+          disabled={isCompareDisabled}
+        ></c-sl-custom-input>
+      </div>
+      <div class="vloc-ins-product-bold slds-truncate nds-truncate">
+        <span class={productColor}>
+          <lightning-formatted-text
+            value={price}
+          ></lightning-formatted-text>
+          <span class="vloc-ins-lowercase">/{labels.InsMonthAbrv}</span>
+        </span>
+      </div>
+      <div class="vloc-ins-product-actions">
+        <div if:true={showCartAction}>
+          <c-sl-custom-button
+            variant="brand"
+            extraclass={isSelectedForCartClasses}
+            onclick={selectProduct}
+            onmouseenter={addHoverState}
+            onmouseleave={removeHoverState}
+            icon-name={isSelectedForCartIcon}
+            icon-position="left"
+            icon-fill="#ffffff"
+            theme={theme}
+            label={isSelectedForCartLabel}
+            aria-live="assertive"
+          >
+          </c-sl-custom-button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>

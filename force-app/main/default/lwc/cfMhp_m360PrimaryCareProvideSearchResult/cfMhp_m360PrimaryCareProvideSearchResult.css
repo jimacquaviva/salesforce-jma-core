@@ -1,0 +1,73 @@
+.findCareInfo .slds-rich-text-editor__output {
+  line-height: 2;
+}
+
+.findCareResultsDataBox {
+  min-height: 130px;
+}
+
+.findCareResultsDataBoxLeft {
+  min-height: 140px;
+}
+
+.keyWordDisc {
+  width: auto;
+}
+
+.right-container {
+  border-left: 1px solid rgb(151, 151, 151);
+  border-radius: 1px;
+}
+
+.address-container,
+.language-container,
+.keywords-container,
+.distance-container {
+  padding-left: var(--lwc-spacingLarge, 1.5rem);
+}
+
+.left-container {
+  padding-left: var(--lwc-spacingXSmall, 0.5rem);
+}
+
+.gender-container {
+  padding-bottom: var(--lwc-spacingMedium, 1rem);
+}
+
+@media screen and (max-width: 480px) {
+  .findCareResultsDataBox,
+  .findCareResultsDataBoxLeft {
+    min-height: auto;
+  }
+
+  .address-container,
+  .language-container,
+  .distance-container,
+  .keywords-container,
+  .left-container {
+    padding-left: 0;
+  }
+
+  .left-container {
+      margin-bottom: 1rem;
+  }
+
+  .address-container,
+  .language-container,
+  .keywords-container {
+      margin-bottom: .5rem;
+  }
+
+  .right-container {
+    border-left: none;
+  }
+
+  .gender-container {
+    padding-bottom: 0;
+  }
+
+  .address-icon {
+    width: auto;
+    align-self: flex-start;
+  }
+}

@@ -1,0 +1,146 @@
+.BlockTopSectionHeadercontainer {
+    width: auto;
+}
+
+.BlockRightSide {
+    margin-left: 1.5rem;
+}
+
+.BlockTopSection {
+    padding-left: 1.5rem;
+}
+
+.BlockKeywords {
+    margin-bottom: 3rem;
+}
+
+.BlockForBottom {
+    position: relative;
+    height : 55px;
+    margin-top: -15px
+}
+
+.TextBoroughDetails {
+    padding-left: 2rem;
+}
+
+.findCareInfo .slds-rich-text-editor__output{
+    line-height: 2;
+}
+
+.findCareResultsbottom{
+    justify-content: space-between;
+}
+/*
+.findCareResultsbottomWrapper div[vlocity_ins-block_block_slds].slds-grid.slds-wrap div.slds-col.slds-size_1-of-1 div[c-cfmhp_ppfindcaresearchresults_cfmhp_ppfindcaresearchresults].slds-grid.slds-wrap{
+    justify-content: space-between;
+}
+
+.getMilesGet div[vlocity_ins-block_block_slds].slds-grid.slds-wrap div[c-cfmhp_ppfindcaresearchresults_cfmhp_ppfindcaresearchresults].slds-grid.slds-wrap{
+    justify-content: flex-start !important;
+}*/
+
+.findCareResultsDataBox{
+    min-height: 60px;
+}
+
+.findCareResultsDataBoxLeft{
+    min-height: 160px;
+}
+
+.keyWordDisc{
+    width: auto;
+}
+
+.wheelChairIcon{
+    position: relative;
+    top: -4px;
+}
+
+.innerwheelChairIcon{
+    position: relative;
+    top: 0px;
+}
+
+.findCareMap .slds-map:before{
+    padding-top: 0;
+}
+.acceptingCretiria{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+}
+.slds-map iframe{
+    position: realtive;
+}
+
+.findcareBorder{
+box-shadow: inset 0px 1px 0px rgba(221, 219, 218, 0.45);
+filter: drop-shadow(0px 1px 1px rgba(184, 175, 175, 0.5));
+}
+
+@media only screen and (max-width: 1200px) {
+    .newSearchButton, .getMilesGet{
+        width: auto !important;
+    }
+
+    .getDirection{
+        width: auto;
+    }
+}
+
+.myPCPButton button{
+    border: 1px solid #760F82;
+    border-radius: 4px;
+}
+
+.makeMyPCPButton{
+    margin-top: 10px;
+    width: auto;
+}
+
+@media only screen and (max-width: 480px) {
+    .BlockTopSectionHeadercontainer {
+        width: 100%;
+    }
+
+    .BlockRightSide {
+        margin-left: 0;
+        padding-left: 1rem;
+        order: 4;
+    }
+
+    .BlockTopSection {
+        padding-left: 0;
+    }
+
+    .BlockLanguage {
+        padding: .5rem;
+    }
+
+    .TextBoroughDetails {
+        padding-left: 0;
+    }
+
+    .address-icon {
+        width: auto;
+    }
+
+    .BlockKeywords {
+        margin-bottom: 0;
+    }
+
+    .BlockTopSectionHeader {
+        order: 1;
+    }
+
+    .BlockForBottom {
+        order: 2;
+        margin-top: 1rem;
+    }
+
+    .BlockLeftSideContainer {
+        order: 3;
+    }
+}

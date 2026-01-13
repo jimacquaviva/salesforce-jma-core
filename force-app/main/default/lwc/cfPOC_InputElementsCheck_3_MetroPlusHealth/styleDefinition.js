@@ -1,0 +1,3 @@
+let styleDefinition =
+      {"state0element4":[{"conditions":"default","styleObject":{"class":"slds-col  condition-element slds-p-right_x-small slds-size_6-of-12  ","style":"","styleProperties":""}}],"state0element8":[{"conditions":"default","styleObject":{"class":"slds-col  condition-element slds-p-right_x-small slds-size_6-of-12  ","style":"","styleProperties":""}}]};
+  export default styleDefinition

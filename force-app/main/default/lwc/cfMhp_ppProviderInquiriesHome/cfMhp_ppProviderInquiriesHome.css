@@ -1,0 +1,16 @@
+.submitButton button{
+    border: 1px solid #0C2172;
+    border-radius: 4px;
+}
+
+.newSearchButton{
+    margin-top: -10px;
+    width: auto;
+}
+.viewProvidersWrapper slot[vlocity_ins-block_block_slds] .slds-grid.slds-wrap{
+    justify-content: space-between;
+}
+
+div[c-cfmhp_ppproviderinquirieshome_cfmhp_ppproviderinquirieshome] .slds-grid.slds-wrap.slds-p-top_large{
+    justify-content: space-between;
+}

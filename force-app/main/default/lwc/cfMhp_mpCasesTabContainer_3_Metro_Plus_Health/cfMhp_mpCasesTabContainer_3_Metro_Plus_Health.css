@@ -1,0 +1,66 @@
+.CasesTabBlock .block-container .block-header[aria-label="All Cases"]>.slds-button, .CasesTabBlock .block-container .block-header[aria-label="Open Cases"]>.slds-button{
+background-color: #F3F2F2;
+    border: 1px solid var(--mhp-brand-active, #F3F2F2);
+    width: 100%;
+    color: #3E3E3C;
+    font-size: 16px;
+    border-radius: 4px;
+}
+
+
+.AllCases  .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable] {
+  color: #514F4D;
+  font-size: 13px;
+  background-color: #FAFAF9;
+  border-top: 1px solid #DDDBDA;
+  border-bottom: 1px solid #DDDBDA;
+}
+.AllCases  .vloc-ins-table-row-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable] {
+  color: #000000;
+  font-size: 14px;
+}
+.AllCases  a p {
+  color: #0C2172;
+  font-size: 14px;
+  font-weight: bold;
+}
+.AllCases  [data-field-name="CaseId"] {
+color: #0C2172;
+  font-size: 14px;
+  font-weight: bold;
+}
+.AllCases  span {
+  overflow: inherit;
+}
+.AllCases  span > .sorted-icon.sort-direction,
+.AllCases  span > .hover-icon {
+  position: absolute !important;
+  top: 8px !important;
+}
+.vloc-ins-selected-page[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable] {
+  color: #0C2172 !important;
+}
+
+.CasesTabBlock .block-container .block-header[aria-label="All Cases"]>.slds-button:focus, .CasesTabBlock .block-container .block-header[aria-label="Open Cases"]>.slds-button:focus{
+    -webkit-box-shadow: none;
+    -moz-box-shadow: none;
+    box-shadow: none;
+}
+
+.CasesTabContainer .blockSlot[vlocity_ins-block_block_slds] {
+    width: 100%;
+    padding: 0px;
+    /* padding-top:10px */
+}
+
+.AllCases .slds-grid .slds-form-element__label {
+  color: #000000;
+  font-size: 14px;
+}
+
+.CasesTabContainer .block-container .block-header>button>span .blockLabel {
+color: #3E3E3C;
+}
+.CasesTabContainer .block-container .block-header>button>span .blockLabel[vlocity_ins-block_block_slds]{
+vertical-align: 0px;
+}

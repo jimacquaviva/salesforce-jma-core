@@ -1,0 +1,9 @@
+/* fieldSetViewEdit */
+
+.field-set-view-edit .form-element_view .slds-button__icon {
+    fill: rgb(236, 235, 234);
+}
+
+.field-set-view-edit .form-element_view:hover .slds-button__icon {
+    fill: rgb(112, 110, 107);
+}

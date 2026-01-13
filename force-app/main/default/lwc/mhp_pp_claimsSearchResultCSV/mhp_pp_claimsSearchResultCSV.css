@@ -1,0 +1,18 @@
+/*mhp_pp_claimsSearchResultCSV.css*/
+.SearchResult{
+    font-family: MyriadPro-Regular;
+    font-style: normal;
+    font-weight: bold;
+    font-size: 16px;
+    color: #3C3C3C;
+    padding-right: 20px;
+}
+
+.ExportResult{
+    font-family: MyriadPro-Regular;
+    font-style: normal;
+    font-weight: normal;
+    font-size: 14px;
+    line-height: 17px;
+    color: #0C2172;
+}

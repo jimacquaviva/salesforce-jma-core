@@ -1,0 +1,6 @@
+@media screen and (max-width: 480px) {
+    .line-item-field {
+        padding-left: 0;
+        padding-right: 0;
+    }
+}

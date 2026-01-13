@@ -1,0 +1,271 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2012pt;%22%3EReferral%20Source%20Information%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element1block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Application Name"  field-name="MAPAppName"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element1block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="MAP ID"  field-name="MAPID"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element1block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Status"  field-name="Status"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element1block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Lead"  field-name="MAPLead"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element2block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Referring Agency/Organization"  field-name="MAPReferringAgencyOrg"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element2block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Referring Agency/Org Contact Name"  field-name="MAPReferringAgencyName"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element2block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Job Title"  field-name="JobTitle"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element2block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Phone"  field-name="MAPPhone"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element3block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Email"  field-name="MAPemail"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element3block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Fax"  field-name="MAPFax"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element4" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element4_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20Address%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element5" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element5_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element5block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element5block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Street"  field-name="MAPBillStreet"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element5block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element5block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="City"  field-name="MAPBillCity"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element5block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element5block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Zip"  field-name="MAPBillZip"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element5block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element5block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="State"  field-name="MAPBillState"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element6" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element6_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element6block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element6block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Country"  field-name="MAPBillCountry"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element6block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element6block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="County"  field-name="MAPBillCounty"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element7" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element7_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2012pt;%22%3EClient/Prospect%20Information%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element8" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element8_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element8block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element8block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Last Name"  field-name="MAPLastName"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element8block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element8block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="First Name"  field-name="MAPFirstName"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element8block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element8block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="MI"  field-name="MAPMI"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element8block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element8block_element3_child"   card={card}  record={record}  placeholder="--"  type="date"  label="Date of Birth"  field-name="MAPdateofbirth"  format="MM/DD/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element9" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element9_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element9block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element9block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Emergency contact Last Name"  field-name="EmergencycontactLastName"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element9block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element9block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Emergency contact First Name"  field-name="EmergencycontactFirstName"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element9block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element9block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Gender"  field-name="Gender"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element9block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element9block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Relationship"  field-name="Relationship"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element10" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element10_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element10block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element10block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Phone"  field-name="MAPLeadPhone"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element11" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element11_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20Address%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element12" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element12_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element12block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element12block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Street"  field-name="MAPROStreet"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element12block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element12block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="City"  field-name="MAPROCity"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element12block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element12block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="State"  field-name="MAPROState"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element12block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element12block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Zip"  field-name="MAPROZip"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element13" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element13_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element13block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element13block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Country"  field-name="MAPROCountry"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element13block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element13block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="County"  field-name="MAPROCounty"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element14" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element14_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element14block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element14block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Medicaid Number"  field-name="MAPMedicaidNumber"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element14block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element14block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="If No Medicaid, client wants to apply?"  field-name="MAPIfNoMedicaidclientwantstoapply?"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element14block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element14block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Medicare Number"  field-name="MAPMedicareNumber"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element14block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element14block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Current Services in the home? "  field-name="MAPCurrentServicesinthehome?"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element15" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element15_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element15block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element15block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Broker Name"  field-name="MAPBrokerName"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element16" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element16_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2012pt;%22%3EPrimary%20Care%20Physician%20(PCP)%20Details%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element17" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element17_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element17block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element17block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="PCP Name"  field-name="MAPPCPName"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element17block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element17block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Phone"  field-name="MAPPCPPhone"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element17block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element17block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Network status"  field-name="MAPPCPNetworkstatus"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element18" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element18_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20Address%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element19" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element19_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element19block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element19block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Street"  field-name="MAPPCPStreet"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element19block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element19block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="City"  field-name="MAPPCPCity"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element19block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element19block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="State"  field-name="MAPPCPState"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element19block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element19block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Zip"  field-name="MAPPCPZip"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element20" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element20_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element20block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element20block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Country"  field-name="MAPPCPCountry"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element20block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element20block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="County"  field-name="MAPPCPCounty"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2012pt;%22%3EReferral%20Source%20Information%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element1block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Application Name"  field-name="MAPAppName"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element1block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="MAP ID"  field-name="MAPID"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element1block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Status"  field-name="Status"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element1block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Lead"  field-name="MAPLead"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element2block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Referring Agency/Organization"  field-name="MAPReferringAgencyOrg"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element2block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Referring Agency/Org Contact Name"  field-name="MAPReferringAgencyName"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element2block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Job Title"  field-name="JobTitle"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element2block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element2block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Phone"  field-name="MAPPhone"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element3block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Email"  field-name="MAPemail"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element3block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element3block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Fax"  field-name="MAPFax"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element4" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element4_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20Address%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element5" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element5_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element5block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element5block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Street"  field-name="MAPBillStreet"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element5block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element5block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="City"  field-name="MAPBillCity"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element5block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element5block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Zip"  field-name="MAPBillZip"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element5block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element5block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="State"  field-name="MAPBillState"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element6" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element6_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element6block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element6block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Country"  field-name="MAPBillCountry"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element6block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element6block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="County"  field-name="MAPBillCounty"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element7" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element7_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2012pt;%22%3EClient/Prospect%20Information%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element8" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element8_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element8block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element8block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Last Name"  field-name="MAPLastName"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element8block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element8block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="First Name"  field-name="MAPFirstName"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element8block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element8block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="MI"  field-name="MAPMI"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element8block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element8block_element3_child"   card={card}  record={record}  placeholder="--"  type="date"  label="Date of Birth"  field-name="MAPdateofbirth"  format="MM/DD/YYYY"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element9" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element9_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element9block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element9block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Emergency contact Last Name"  field-name="EmergencycontactLastName"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element9block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element9block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Emergency contact First Name"  field-name="EmergencycontactFirstName"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element9block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element9block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Gender"  field-name="Gender"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element9block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element9block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Relationship"  field-name="Relationship"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element10" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element10_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element10block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element10block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Phone"  field-name="MAPLeadPhone"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element11" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element11_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20Address%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element12" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element12_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element12block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element12block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Street"  field-name="MAPROStreet"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element12block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element12block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="City"  field-name="MAPROCity"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element12block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element12block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="State"  field-name="MAPROState"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element12block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element12block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Zip"  field-name="MAPROZip"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element13" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element13_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element13block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element13block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Country"  field-name="MAPROCountry"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element13block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element13block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="County"  field-name="MAPROCounty"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element14" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element14_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element14block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element14block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Medicaid Number"  field-name="MAPMedicaidNumber"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element14block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element14block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="If No Medicaid, client wants to apply?"  field-name="MAPIfNoMedicaidclientwantstoapply?"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element14block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element14block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Medicare Number"  field-name="MAPMedicareNumber"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element14block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element14block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Current Services in the home? "  field-name="MAPCurrentServicesinthehome?"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element15" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element15_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element15block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element15block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Broker Name"  field-name="MAPBrokerName"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element16" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element16_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22font-size:%2012pt;%22%3EPrimary%20Care%20Physician%20(PCP)%20Details%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element17" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element17_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element17block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element17block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="PCP Name"  field-name="MAPPCPName"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element17block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element17block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Phone"  field-name="MAPPCPPhone"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element17block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element17block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Network status"  field-name="MAPPCPNetworkstatus"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element18" class="slds-col   slds-size_12-of-12 " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element18_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cstrong%3E&nbsp;%20Address%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element19" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element19_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element19block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element19block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Street"  field-name="MAPPCPStreet"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element19block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element19block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="City"  field-name="MAPPCPCity"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element19block_element2" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element19block_element2_child"   card={card}  record={record}  placeholder="--"  type="text"  label="State"  field-name="MAPPCPState"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element19block_element3" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element19block_element3_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Zip"  field-name="MAPPCPZip"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element20" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element20_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element20block_element0" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element20block_element0_child"   card={card}  record={record}  placeholder="--"  type="text"  label="Country"  field-name="MAPPCPCountry"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element20block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element20block_element1_child"   card={card}  record={record}  placeholder="--"  type="text"  label="County"  field-name="MAPPCPCounty"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

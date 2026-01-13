@@ -1,0 +1,55 @@
+<aura:component implements="flexipage:availableForAllPageTypes,force:appHostable" access="global" >
+   
+  <aura:handler name="init" value="{!this}" action="{!c.doInit}"/>
+  
+  <p>VerificationLauncher</p>
+	<lightning:utilityBarAPI aura:id="UtilityBarEx" /> 
+    <!-- <aura:handler event="c:SL_ScreenPopEvt" action="{!c.handleScreenPop}"/> -->
+    <aura:attribute name="eventResponse" type="String" default=""/>
+    
+    <aura:attribute name="userId" type="String"/>
+    <aura:attribute name="userRecord" type="Object"/>
+    <aura:attribute name="recordError" type="String"/>
+    
+    <force:recordData aura:id="recordLoader"
+      fields="Name,Phone,Profile.Name,UserRole.Name"
+      recordId="{!v.userId}"
+      targetFields="{!v.userRecord}"
+      targetError="{!v.recordError}"
+      recordUpdated="{!c.handleRecordUpdated}"
+      mode="VIEW"
+      />
+    
+    <!--Event Handler {!v.eventResponse}
+    
+    <lightning:button variant="brand" label="Click to get contacts" title="Brand action" onclick="{!c.handleClick }" />
+    
+    -->
+
+    <lightning:empApi aura:id="empApi"/>
+    <aura:attribute name="subscription" type="Map" />
+
+    <!--
+    <lightning:input aura:id="channel" label="channel" name="channel" type="text" value="/data/TaskChangeEvent"/>
+    <lightning:button label="Subscribe" onclick="{! c.subscribe }" />
+    <lightning:button label="Unsubscribe" onclick="{! c.unsubscribe }" disabled="{!empty(v.subscription)}"/>
+    -->
+
+    <!-- <iframe id="CallAuth" src="/apex/vlocity_ins__OmniScriptUniversalPage?callerType=member&amp;CaseOrigin=Phone&amp;CaseStatus=Open&amp;subscriberId=12345&amp;subId=123456789&amp;OmniScriptType=VerificationLauncher&amp;OmniScriptSubType=AuthenticateCaller&amp;OmniScriptLang=English&amp;PrefillDataRaptorBundle=&amp;scriptMode=vertical&amp;layout=lightning" style="border:0px #ffffff none;" 
+            name="CallAuth" scrolling="yes" frameborder="1" marginheight="0px" marginwidth="0px" height="800" width="100%" allowfullscreen="true">
+    </iframe> -->
+
+    <aura:attribute name="prefill" type="Object"/>
+    <aura:attribute name="isDisplayOS" type="Boolean" default="true"/>
+
+   <!-- <aura:if isTrue="{!v.isDisplayOS}">
+    <c:mHPM360VerificationLauncherEnglish  layout="lightning" prefill="{!v.prefill}" onutilitybarclose="{!c.closeUtility}"  onopenspinner="{!c.openSpinner}"/>
+    </aura:if> -->
+
+    <aura:attribute name="loaded" type="Boolean" default="false" />
+
+    <aura:if isTrue="{! v.loaded }">        
+                <lightning:spinner alternativeText="Loading" variant="brand"  size="medium"/>        
+    </aura:if>
+
+</aura:component>

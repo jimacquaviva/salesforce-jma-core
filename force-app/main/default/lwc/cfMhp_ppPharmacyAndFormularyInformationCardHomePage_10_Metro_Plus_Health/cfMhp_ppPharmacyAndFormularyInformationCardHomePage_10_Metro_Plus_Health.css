@@ -1,0 +1,12 @@
+.homeFourSmallCardsInnerBox{
+    justify-content: space-between;
+    position: relative;
+}
+
+.gotoPageIcon{
+    position: absolute;
+    top: 8px;
+    right: 4px;
+    z-index: 1;
+    width: auto;
+}

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>45.0</apiVersion>
+    <description>Field Set View Edit</description>
+    <isExposed>true</isExposed>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightning__AppPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage, lightning__AppPage">
+            <property name="title" type="String" label="Title" description="Specify the title of the component."></property>
+            <property name="fieldSetName" type="String" label="Field Set" description="Specify the field set name. If you specify Parent Id Field, then this will be the field set related to the parent record."></property>
+            <property name="relatedLookupField" type="String" label="Related Lookup Field" datasource="apex://FieldSetViewEditDynamicPicklist" description="If you would like to display the field set of a related record, specify the name of the related field here. Otherwise, leave this field blank."></property>
+            <property name="numberOfColumns" type="Integer" label="Number of Columns" description="Specify how many columns the field set should be displayed in." default="2"></property>
+            <property name="isReadOnly" type="Boolean" label="Read Only Mode" description="Specify if you would like all of the data in this component to be read-only"></property>
+            <supportedFormFactors>
+                <supportedFormFactor type="Small"></supportedFormFactor>
+                <supportedFormFactor type="Large"></supportedFormFactor>
+            </supportedFormFactors>
+        </targetConfig>
+    </targetConfigs>
+    <masterLabel>Field Set View/Edit</masterLabel>
+</LightningComponentBundle>

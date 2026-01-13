@@ -1,0 +1,117 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:false={cardLoaded} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: white; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col  slds-p-bottom_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 14px;" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3ESearch%20for%20claims%20to%20see%20total%20charges,%20status,%20and%20more.&nbsp;%20If%20searching%20by%20Patient%20Name,%20you%20must%20provide%20First%20Name,%20Last%20Name%20and%20Date%20of%20Birth.%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_3-of-12 slds-medium-size_3-of-12 slds-small-size_3-of-12 slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element1block_element0_child"   card={card}  record={record}  type="text"  property-obj='\{"label":"Claim #","fieldBinding":"{claimNo}"}'  styles='\{"label":{"fontSize":"14px","color":"#000000"},"value":{"color":"#3C3C3C","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1block_element1" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_3-of-12 slds-medium-size_3-of-12 slds-small-size_3-of-12 slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element1block_element1_child"   card={card}  record={record}  type="text"  property-obj='\{"label":"Member ID ","fieldBinding":"{memberId}"}'  styles='\{"label":{"fontSize":"14px","color":"#000000"},"value":{"fontSize":"14px","color":"#3C3C3C"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1block_element2" class="slds-col  slds-p-right_x-small slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-base-input-element data-style-id="state0element1block_element2_child"   card={card}  record={record}  type="text"  property-obj='\{"label":"Patient First Name","fieldBinding":"{patientFirstName}"}'  styles='\{"value":{"color":"#3C3C3C","fontSize":"14px"},"label":{"fontSize":"14px","color":"#000000"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1block_element3" class="slds-col  slds-p-right_x-small slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-base-input-element data-style-id="state0element1block_element3_child"   card={card}  record={record}  type="text"  property-obj='\{"label":"Patient Last Name","fieldBinding":"{patientLastName}"}'  styles='\{"label":{"color":"#000000","fontSize":"14px"},"value":{"fontSize":"14px","color":"#3C3C3C"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1block_element4" class="slds-col  slds-p-right_x-small slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-base-input-element data-style-id="state0element1block_element4_child"   card={card}  record={record}  type="date"  property-obj='\{"label":"Date of Birth","format":"MM-DD-YYYY","outputFormat":"MM-DD-YYYY","name":"Block-1-Date-4","fieldBinding":"{DOB}"}'  styles='\{"value":{"color":"#3C3C3C","fontSize":"14px"},"label":{"fontSize":"14px","color":"#000000"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-3","field":"showMessage","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-3","field":"showMessage","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col  slds-text-align_center  slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;      
+         " ><vlocity_ins-flex-icon data-style-id="state0element2block_element0_child"   card={card}  record={record}  color="#F72121"  icon-type="Salesforce SVG"  icon-name="utility:error"  size="medium"  extraclass="slds-icon-standard-default"  variant="default"  imgsrc=""  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element2block_element1" class="slds-col   slds-size_10-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element2block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#e03e2d;%22%3EIf%20searching%20by%20Patient%20Name,%20you%20must%20provide%20First%20Name,%20Last%20Name%20and%20Date%20of%20Birth.%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3" class="slds-col   slds-text-align_right slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col   slds-p-around_x-small slds-size_6-of-12  " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element3block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3block_element1" class="slds-col  slds-text-align_center  slds-large-size_3-of-12 slds-medium-size_3-of-12 slds-small-size_3-of-12 slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element3block_element1_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1637912189895","type":"cardAction","displayName":"Reset Search","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"updatedatasource","fieldValues":[{"fieldName":"ClaimNo","fieldValue":"NULL"},{"fieldName":"memberId","fieldValue":"123"},{"fieldName":"patientFirstName","fieldValue":"123"},{"fieldName":"patientLastName","fieldValue":"13"},{"fieldName":"DOB","fieldValue":"123"}],"message":"{\"type\":\"DataRaptor\",\"value\":{\"dsDelay\":\"\",\"bundle\":\"mhp_transform_setClaimSeatchReset\",\"bundleType\":\"\",\"resultVar\":\"\"},\"orderBy\":{\"name\":\"\",\"isReverse\":false},\"contextVariables\":[]}"}'  display-as-button="true"  hide-action-icon="true"  styles='\{"label":{"color":"#0C2172","fontSize":"14px"}}'  theme="slds"   onselectcards={updateSelectedCards} onsetvalue={updateAction} ></vlocity_ins-action>
+      </div><div data-style-id="state0element3block_element2" class="slds-col  slds-text-align_center slds-p-bottom_xxx-small slds-p-top_xxx-small slds-p-top_x-small  slds-size_3-of-12  " data-rindex={rindex} style="background-color:#0C2172;      
+         " ><vlocity_ins-action data-style-id="state0element3block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638174585664","type":"cardAction","displayName":"Search","vlocityIcon":"standard-default","openUrlIn":"Current Window","eventName":"updatedatasource","message":"{\"type\":\"IntegrationProcedures\",\"value\":{\"dsDelay\":\"\",\"ipMethod\":\"mhp_IP_validateHomeClaimSearch\",\"vlocityAsync\":false,\"inputMap\":{\"DOB\":\"{DOB}\",\"memberId\":\"{memberId}\",\"patientFirstName\":\"{patientFirstName}\",\"patientLastName\":\"{patientLastName}\",\"claimNo\":\"{claimNo}\"},\"resultVar\":\"\"},\"orderBy\":{\"name\":\"\",\"isReverse\":false},\"contextVariables\":[{\"name\":\"DOB\",\"val\":\"123\",\"id\":2},{\"name\":\"memberId\",\"val\":\"&#39;\",\"id\":3},{\"name\":\"patientFirstName\",\"val\":\"test\",\"id\":7},{\"name\":\"patientLastName\",\"val\":\"test\",\"id\":8},{\"name\":\"claimNo\",\"val\":\"&#39;\",\"id\":9}]}"}'  display-as-button="false"  hide-action-icon="true"  styles='\{"label":{"color":"#FFFFFF","fontSize":"14px"}}'  button-variant="brand"  theme="slds"   onselectcards={updateSelectedCards} onsetvalue={updateAction} ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col  slds-p-bottom_medium  slds-size_12-of-12  " data-rindex={rindex} style="      
+         font-size: 14px;" ><vlocity_ins-output-field data-style-id="state0element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#000000;%22%3ESearch%20for%20claims%20to%20see%20total%20charges,%20status,%20and%20more.&nbsp;%20If%20searching%20by%20Patient%20Name,%20you%20must%20provide%20First%20Name,%20Last%20Name%20and%20Date%20of%20Birth.%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element1" class="slds-col    slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element1_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element1block_element0" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_3-of-12 slds-medium-size_3-of-12 slds-small-size_3-of-12 slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element1block_element0_child"   card={card}  record={record}  type="text"  property-obj='\{"label":"Claim #","fieldBinding":"{claimNo}"}'  styles='\{"label":{"fontSize":"14px","color":"#000000"},"value":{"color":"#3C3C3C","fontSize":"14px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1block_element1" class="slds-col  slds-p-right_small slds-m-bottom_xx-small  slds-large-size_3-of-12 slds-medium-size_3-of-12 slds-small-size_3-of-12 slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element1block_element1_child"   card={card}  record={record}  type="text"  property-obj='\{"label":"Member ID ","fieldBinding":"{memberId}"}'  styles='\{"label":{"fontSize":"14px","color":"#000000"},"value":{"fontSize":"14px","color":"#3C3C3C"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1block_element2" class="slds-col  slds-p-right_x-small slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-base-input-element data-style-id="state0element1block_element2_child"   card={card}  record={record}  type="text"  property-obj='\{"label":"Patient First Name","fieldBinding":"{patientFirstName}"}'  styles='\{"value":{"color":"#3C3C3C","fontSize":"14px"},"label":{"fontSize":"14px","color":"#000000"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1block_element3" class="slds-col  slds-p-right_x-small slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-base-input-element data-style-id="state0element1block_element3_child"   card={card}  record={record}  type="text"  property-obj='\{"label":"Patient Last Name","fieldBinding":"{patientLastName}"}'  styles='\{"label":{"color":"#000000","fontSize":"14px"},"value":{"fontSize":"14px","color":"#3C3C3C"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element1block_element4" class="slds-col  slds-p-right_x-small slds-size_3-of-12  " data-rindex={rindex} style="" ><vlocity_ins-base-input-element data-style-id="state0element1block_element4_child"   card={card}  record={record}  type="date"  property-obj='\{"label":"Date of Birth","format":"MM-DD-YYYY","outputFormat":"MM-DD-YYYY","name":"Block-1-Date-4","fieldBinding":"{DOB}"}'  styles='\{"value":{"color":"#3C3C3C","fontSize":"14px"},"label":{"fontSize":"14px","color":"#000000"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-3","field":"showMessage","operator":"==","value":"true","type":"custom","hasMergeField":false}]}' >
+    <vlocity_ins-block data-style-id="state0element2_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[{"id":"state-new-condition-3","field":"showMessage","operator":"==","value":"true","type":"custom","hasMergeField":false}]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element2block_element0" class="slds-col  slds-text-align_center  slds-large-size_1-of-12 slds-medium-size_1-of-12 slds-small-size_1-of-12 slds-size_1-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;      
+         " ><vlocity_ins-flex-icon data-style-id="state0element2block_element0_child"   card={card}  record={record}  color="#F72121"  icon-type="Salesforce SVG"  icon-name="utility:error"  size="medium"  extraclass="slds-icon-standard-default"  variant="default"  imgsrc=""  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element2block_element1" class="slds-col   slds-size_10-of-12  " data-rindex={rindex} style="" ><vlocity_ins-output-field data-style-id="state0element2block_element1_child"   card={card}  record={record}  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#e03e2d;%22%3EIf%20searching%20by%20Patient%20Name,%20you%20must%20provide%20First%20Name,%20Last%20Name%20and%20Date%20of%20Birth.%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3" class="slds-col   slds-text-align_right slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element3block_element0" class="slds-col   slds-p-around_x-small slds-size_6-of-12  " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element3block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element3block_element1" class="slds-col  slds-text-align_center  slds-large-size_3-of-12 slds-medium-size_3-of-12 slds-small-size_3-of-12 slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-action data-style-id="state0element3block_element1_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1637912189895","type":"cardAction","displayName":"Reset Search","vlocityIcon":"standard-default","targetType":"Web Page","openUrlIn":"Current Window","Web Page":{"targetName":"/apex"},"eventName":"updatedatasource","fieldValues":[{"fieldName":"ClaimNo","fieldValue":"NULL"},{"fieldName":"memberId","fieldValue":"123"},{"fieldName":"patientFirstName","fieldValue":"123"},{"fieldName":"patientLastName","fieldValue":"13"},{"fieldName":"DOB","fieldValue":"123"}],"message":"{\"type\":\"DataRaptor\",\"value\":{\"dsDelay\":\"\",\"bundle\":\"mhp_transform_setClaimSeatchReset\",\"bundleType\":\"\",\"resultVar\":\"\"},\"orderBy\":{\"name\":\"\",\"isReverse\":false},\"contextVariables\":[]}"}'  display-as-button="true"  hide-action-icon="true"  styles='\{"label":{"color":"#0C2172","fontSize":"14px"}}'  theme="slds"   onselectcards={updateSelectedCards} onsetvalue={updateAction} ></vlocity_ins-action>
+      </div><div data-style-id="state0element3block_element2" class="slds-col  slds-text-align_center slds-p-bottom_xxx-small slds-p-top_xxx-small slds-p-top_x-small  slds-size_3-of-12  " data-rindex={rindex} style="background-color:#0C2172;      
+         " ><vlocity_ins-action data-style-id="state0element3block_element2_child"  tracking-obj={_childCardTrackingObj}   record={record}  card={card}  state-obj={record}  state-action='\{"id":"flex-action-1638174585664","type":"cardAction","displayName":"Search","vlocityIcon":"standard-default","openUrlIn":"Current Window","eventName":"updatedatasource","message":"{\"type\":\"IntegrationProcedures\",\"value\":{\"dsDelay\":\"\",\"ipMethod\":\"mhp_IP_validateHomeClaimSearch\",\"vlocityAsync\":false,\"inputMap\":{\"DOB\":\"{DOB}\",\"memberId\":\"{memberId}\",\"patientFirstName\":\"{patientFirstName}\",\"patientLastName\":\"{patientLastName}\",\"claimNo\":\"{claimNo}\"},\"resultVar\":\"\"},\"orderBy\":{\"name\":\"\",\"isReverse\":false},\"contextVariables\":[{\"name\":\"DOB\",\"val\":\"123\",\"id\":2},{\"name\":\"memberId\",\"val\":\"&#39;\",\"id\":3},{\"name\":\"patientFirstName\",\"val\":\"test\",\"id\":7},{\"name\":\"patientLastName\",\"val\":\"test\",\"id\":8},{\"name\":\"claimNo\",\"val\":\"&#39;\",\"id\":9}]}"}'  display-as-button="false"  hide-action-icon="true"  styles='\{"label":{"color":"#FFFFFF","fontSize":"14px"}}'  button-variant="brand"  theme="slds"   onselectcards={updateSelectedCards} onsetvalue={updateAction} ></vlocity_ins-action>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

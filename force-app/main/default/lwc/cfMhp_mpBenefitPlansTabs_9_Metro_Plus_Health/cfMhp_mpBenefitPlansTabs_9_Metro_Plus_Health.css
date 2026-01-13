@@ -1,0 +1,17 @@
+@media only screen and (max-width: 480px) {
+    .tabs-container>vlocity_ins-block>.block-container>div>div>slot>.slds-grid.slds-wrap {
+        flex-wrap: nowrap;
+    }
+
+    .tabs-container>vlocity_ins-block>.block-container>div>div>slot>.slds-grid.slds-wrap>div {
+        flex: 1;
+        align-self: stretch;
+        padding: 0.5rem .25rem;
+    }
+
+    .tabs-container>vlocity_ins-block>.block-container>div>div>slot>.slds-grid.slds-wrap>div>vlocity_ins-block>div {
+        height: 100%;
+        display: flex;
+        align-items: center;
+    }
+}

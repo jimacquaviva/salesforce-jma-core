@@ -1,0 +1,11 @@
+.prospectTabsWrapper{
+    margin-top: -2%;
+}
+
+.MenuContainerAction .btnLabel{
+    color: #0C2172 !important;
+}
+
+.MenuContainerAction .slds-button__icon{
+    fill: #0C2172 !important;
+}

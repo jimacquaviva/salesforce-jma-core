@@ -1,0 +1,22 @@
+.claimsTable .tableRowCell{
+    font-size: 13px;
+}
+
+.claimsTable .tableRowCell a{
+    font-size: 13px;
+}
+
+.claimsTable .tableRowCell p{
+    color: #0C2172 !important;
+}
+
+.claimsTable .vloc-ins-table-head-cell {
+    font-size: 13px !important; 
+}
+
+.claimsTable .vloc-ins-table-body{
+    white-space: nowrap;
+}
+.claimsTable .vloc-ins-table-head .vloc-ins-table-head-cell a span {
+  overflow: inherit;
+}

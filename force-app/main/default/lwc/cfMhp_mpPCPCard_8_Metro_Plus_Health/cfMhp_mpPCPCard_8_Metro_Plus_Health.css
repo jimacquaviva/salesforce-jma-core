@@ -1,0 +1,39 @@
+.primarycareprovider-requestchange-text-card{
+       width: auto;
+   }
+@media only screen and (max-width:767px){
+    .primarycareprovider-name-card-container{
+        padding-left: 16px;
+        border: none !important;
+        
+    }
+   .primarycareprovider-requestchange-text-card{
+       width: 100% !important;
+   }
+   .primarycareprovider-name-card{
+       padding-bottom: 0px!important;
+   }
+   .primarycareprovider-address-card{
+       padding-top: 0px!important;
+       padding-bottom: 0px!important;
+       min-height: auto!important;
+    }
+    .primarycareprovider-map-phone-card{
+       padding-top: 5px;
+  
+
+   }
+   .primarycareprovider-requestchange-parent-card{
+       display: flex!important;
+       padding-left: 16px;
+       padding-top: 18px;
+   }
+   .primarycareprovider-phone-card{
+       min-height: auto!important;
+   }
+   
+   
+   .request-parent{
+       display: flex;
+   }
+}

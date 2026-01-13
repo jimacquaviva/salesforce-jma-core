@@ -1,0 +1,9 @@
+.IconColor svg{
+    background: #449488;
+}
+
+@media only screen and (max-width: 1040px) {
+    .statusPanelBlocks{
+        max-width: 14%;
+    }
+}

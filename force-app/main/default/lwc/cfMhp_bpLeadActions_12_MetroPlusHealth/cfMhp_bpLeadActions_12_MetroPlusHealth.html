@@ -1,0 +1,565 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         max-width: 600px;" >
+    <vlocity_ins-block data-style-id="state0element0_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-2","operator":">","type":"custom","value":"0"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-2","operator":">","type":"custom","value":"0"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:14px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element0block_element0_child"   record={record}  card={card}  color="#04844B"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="utility:check"  icon-type="Salesforce SVG"  imgsrc=""  size="small"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element0block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-weight: bold;
+font-size: 16px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#000000;%22%3EProduct%20of%20Interest%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-weight: bold;
+font-style: normal;
+font-weight: bold;
+font-size: 16px;
+line-height: 20px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ECompleted%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element1" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         "  data-conditions='\{"group":[{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-101","operator":"==","type":"custom","value":"0"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element1_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-101","operator":"==","type":"custom","value":"0"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element1block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element1block_element0_child"   record={record}  card={card}  color="#000000"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element1block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#0C2172; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-action data-style-id="state0element0block_element1block_element1_child"  tracking-obj={_childCardTrackingObj}   state-obj={record}  record={record}  card={card}  context-id="\{recordId}"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  hide-action-icon="true"  state-action='\{"Community Named Page":{"targetName":"ProductOfInterest__c"},"displayName":"Product of Interest","hasExtraParams":true,"id":"flex-action-1644491329011","openUrlIn":"Current Window","targetParams":{"ContextId":"{recordId}"},"targetType":"Community Named Page","type":"Custom","vlocityIcon":"standard-default"}'  styles='\{"label":{"textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element1block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ECompleted%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-42","operator":">","type":"custom","value":"0"},{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-8","logicalOperator":"&&","operator":"==","type":"custom","value":"Medicare"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element2_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-42","operator":">","type":"custom","value":"0"},{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-8","logicalOperator":"&&","operator":"==","type":"custom","value":"Medicare"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element2block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:14px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element2block_element0_child"   record={record}  card={card}  color="#04844B"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="utility:check"  icon-type="Salesforce SVG"  imgsrc=""  size="small"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element2block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-weight: bold;
+font-size: 16px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3EScope%20of%20Appointment%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+line-height: 20px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ECompleted%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element3" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-42","operator":"==","type":"custom","value":"Medicare"},{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-46","logicalOperator":"&&","operator":"==","type":"custom","value":"0"},{"field":"LeastOneSOA","hasMergeField":false,"id":"state-new-condition-59","logicalOperator":"&&","operator":"==","type":"custom","value":"false"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element3_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-42","operator":"==","type":"custom","value":"Medicare"},{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-46","logicalOperator":"&&","operator":"==","type":"custom","value":"0"},{"field":"LeastOneSOA","hasMergeField":false,"id":"state-new-condition-59","logicalOperator":"&&","operator":"==","type":"custom","value":"false"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element3block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element3block_element0_child"   record={record}  card={card}  color="#000000"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element3block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#0C2172; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3.5px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-action data-style-id="state0element0block_element3block_element1_child"  tracking-obj={_childCardTrackingObj}   state-obj={record}  record={record}  card={card}  context-id="\{recordId}"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  hide-action-icon="true"  state-action='\{"Community Named Page":{"targetName":"ScopeOfAppointment__c"},"displayName":"Scope of Appointment","hasExtraParams":true,"id":"flex-action-1644491378977","openUrlIn":"Current Window","targetParams":{"ContextId":"{recordId}"},"targetType":"Community Named Page","type":"Custom","vlocityIcon":"standard-default"}'  styles='\{"label":{"textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element3block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#F40362; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element3block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3EReady%20to%20Start%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element4" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         font-style: normal;
+font-weight: bold;
+font-size: 16px;
+line-height: 20px;"  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-42","operator":"==","type":"custom","value":"Medicare"},{"field":"LeastOneSOA","hasMergeField":false,"id":"state-new-condition-72","logicalOperator":"&&","operator":"==","type":"custom","value":"true"},{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-82","logicalOperator":"&&","operator":"==","type":"custom","value":"0"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element4_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-42","operator":"==","type":"custom","value":"Medicare"},{"field":"LeastOneSOA","hasMergeField":false,"id":"state-new-condition-72","logicalOperator":"&&","operator":"==","type":"custom","value":"true"},{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-82","logicalOperator":"&&","operator":"==","type":"custom","value":"0"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element4block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element4block_element0_child"   record={record}  card={card}  color="#000000"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element4block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#0C2172; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3.5px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-action data-style-id="state0element0block_element4block_element1_child"  tracking-obj={_childCardTrackingObj}   state-obj={record}  record={record}  card={card}  context-id="\{recordId}"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  hide-action-icon="true"  state-action='\{"Community Named Page":{"targetName":"ScopeOfAppointment__c"},"displayName":"Scope of Appointment","hasExtraParams":true,"id":"flex-action-1644491410664","openUrlIn":"Current Window","targetParams":{"ContextId":"{recordId}"},"targetType":"Community Named Page","type":"Custom","vlocityIcon":"standard-default"}'  styles='\{"label":{"textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element4block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-weight: bold;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element4block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ECompleted%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element5" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"MapRefferalFormNotReady","hasMergeField":false,"id":"state-new-condition-10","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element5_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"MapRefferalFormNotReady","hasMergeField":false,"id":"state-new-condition-10","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element5block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element5block_element0_child"   record={record}  card={card}  color="#D3D0D0"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element5block_element1" class="slds-col   slds-large-size_3-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#767676; font-style: normal;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element5block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#767676;%22%3EMap%20Referral%20Form%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element5block_element2" class="slds-col   slds-large-size_8-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#767676; font-style: normal;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element5block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3E%3Cspan%20style=%22color:%20#767676;%22%3ENot%20Ready%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element6" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"MapRefferalReadyToStart","hasMergeField":false,"id":"state-new-condition-49","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element6_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"MapRefferalReadyToStart","hasMergeField":false,"id":"state-new-condition-49","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element6block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element6block_element0_child"   record={record}  card={card}  color="#000000"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element6block_element1" class="slds-col   slds-large-size_3-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#0C2172; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-action data-style-id="state0element0block_element6block_element1_child"  tracking-obj={_childCardTrackingObj}   state-obj={record}  record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  hide-action-icon="true"  state-action='\{"Community Named Page":{"targetName":"MAPReferalForm__c"},"displayName":"Map Referral Form","hasExtraParams":true,"id":"flex-action-1646312293991","openUrlIn":"Current Window","targetParams":{"ContextId":"{recordId}"},"targetType":"Community Named Page","type":"Custom","vlocityIcon":"standard-default"}'  styles='\{"label":{"textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element6block_element2" class="slds-col   slds-large-size_8-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#F40362; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element6block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3EReady%20to%20Start%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element7" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"MapRefferalFormApproved","hasMergeField":false,"id":"state-new-condition-217","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element7_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"MapRefferalFormApproved","hasMergeField":false,"id":"state-new-condition-217","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element7block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element7block_element0_child"   record={record}  card={card}  color="#000000"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element7block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element7block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3EMap%20Referral%20Form%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element7block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element7block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3EApproved%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element8" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; "  data-conditions='\{"group":[{"field":"MapRefferalSubmitForApproval","hasMergeField":false,"id":"state-new-condition-49","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element8_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"MapRefferalSubmitForApproval","hasMergeField":false,"id":"state-new-condition-49","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element8block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element8block_element0_child"   record={record}  card={card}  color="#000000"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element8block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+         font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element8block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3EMap%20Referral%20Form%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element8block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element8block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ESubmitted%20for%20Approval%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element9" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"MapCompletedwithLink","hasMergeField":false,"id":"state-new-condition-49","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element9_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"MapCompletedwithLink","hasMergeField":false,"id":"state-new-condition-49","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element9block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element9block_element0_child"   record={record}  card={card}  color="#000000"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element9block_element1" class="slds-col   slds-large-size_3-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#0C2172; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-action data-style-id="state0element0block_element9block_element1_child"  tracking-obj={_childCardTrackingObj}   state-obj={record}  record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  hide-action-icon="true"  state-action='\{"Community Named Page":{"targetName":"MAPReferalForm__c"},"displayName":"Map Referral Form","hasExtraParams":true,"id":"flex-action-1646312343315","openUrlIn":"Current Window","targetParams":{"ContextId":"{recordId}"},"targetType":"Community Named Page","type":"Custom","vlocityIcon":"standard-default"}'  styles='\{"label":{"textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element9block_element2" class="slds-col   slds-large-size_8-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element9block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ECompleted%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element10" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         "  data-conditions='\{"group":[{"field":"MapCompletedWithoutLink","hasMergeField":false,"id":"state-new-condition-56","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element10_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"MapCompletedWithoutLink","hasMergeField":false,"id":"state-new-condition-56","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element10block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:14px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element10block_element0_child"   record={record}  card={card}  color="#04844B"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="utility:check"  icon-type="Salesforce SVG"  imgsrc=""  size="small"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element10block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-weight: bold;
+font-size: 16px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element10block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3EMap%20Referral%20Form%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element10block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+line-height: 20px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element10block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ECompleted%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element11" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         "  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-56","operator":"==","type":"custom","value":"Medicare"},{"field":"ApprovedForEnrollmentMA","hasMergeField":false,"id":"state-new-condition-402","logicalOperator":"&&","operator":"==","type":"custom","value":"true"},{"id":"state-new-condition-0","field":"showMedicare","operator":"==","value":"true","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element11_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-56","operator":"==","type":"custom","value":"Medicare"},{"field":"ApprovedForEnrollmentMA","hasMergeField":false,"id":"state-new-condition-402","logicalOperator":"&&","operator":"==","type":"custom","value":"true"},{"id":"state-new-condition-0","field":"showMedicare","operator":"==","value":"true","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element11block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:14px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element11block_element0_child"   record={record}  card={card}  color="#04844B"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="utility:check"  icon-type="Salesforce SVG"  imgsrc=""  size="small"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element11block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-weight: bold;
+font-size: 16px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element11block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3EMedicare%20Application%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element11block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+line-height: 20px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element11block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ECompleted%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element12" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"MedicareReadyToStart","hasMergeField":false,"id":"state-new-condition-17","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element12_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"MedicareReadyToStart","hasMergeField":false,"id":"state-new-condition-17","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element12block_element0" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="      
+     height:20px;    " ><vlocity_ins-flex-icon data-style-id="state0element0block_element12block_element0_child"   record={record}  card={card}  color="#000000"  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element12block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#0C2172; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-action data-style-id="state0element0block_element12block_element1_child"  tracking-obj={_childCardTrackingObj}   state-obj={record}  record={record}  card={card}  context-id="\{recordId}"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  hide-action-icon="true"  state-action='\{"Community Named Page":{"targetName":"MedicareApplication__c"},"displayName":"Medicare Application","hasExtraParams":true,"id":"flex-action-1644491425385","openUrlIn":"Current Window","targetParams":{"ContextId":"{recordId}"},"targetType":"Community Named Page","type":"Custom","vlocityIcon":"standard-default"}'  styles='\{"label":{"textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element12block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#F40362; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element12block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3EReady%20to%20Start%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element13" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-56","operator":"==","type":"custom","value":"Medicare"},{"field":"InProgressMA","hasMergeField":false,"id":"state-new-condition-412","logicalOperator":"&&","operator":"==","type":"custom","value":"true"},{"id":"state-new-condition-40","field":"showMedicare","operator":"==","value":"true","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element13_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-56","operator":"==","type":"custom","value":"Medicare"},{"field":"InProgressMA","hasMergeField":false,"id":"state-new-condition-412","logicalOperator":"&&","operator":"==","type":"custom","value":"true"},{"id":"state-new-condition-40","field":"showMedicare","operator":"==","value":"true","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element13block_element0" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="      
+     height:20px;    " ><vlocity_ins-flex-icon data-style-id="state0element0block_element13block_element0_child"   record={record}  card={card}  color="#000000"  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element13block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#0C2172; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-action data-style-id="state0element0block_element13block_element1_child"  tracking-obj={_childCardTrackingObj}   state-obj={record}  record={record}  card={card}  context-id="\{recordId}"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  hide-action-icon="true"  state-action='\{"Web Page":{"targetName":"{RelativeResumeLink}"},"displayName":"Medicare Application","id":"flex-action-1644490107940","openUrlIn":"Current Window","targetType":"Web Page","type":"Custom","vlocityIcon":"standard-default"}'  styles='\{"label":{"textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element13block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#F40362; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element13block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3EIn%20Progress%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element14" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"id":"state-new-condition-53","field":"MedicareNotReady","operator":"==","value":"true","type":"custom","hasMergeField":false}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element14_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"id":"state-new-condition-53","field":"MedicareNotReady","operator":"==","value":"true","type":"custom","hasMergeField":false}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element14block_element0" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="      
+     height:20px;    " ><vlocity_ins-flex-icon data-style-id="state0element0block_element14block_element0_child"   record={record}  card={card}  color="#D3D0D0"  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element14block_element1" class="slds-col   slds-large-size_4-of-12  slds-medium-size_2-of-12  slds-small-size_2-of-12  slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#767676; font-style: normal;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element14block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#767676;%22%3EMedicare%20Application%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element14block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#767676; font-style: normal;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element14block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3E%3Cspan%20style=%22color:%20#767676;%22%3ENot%20Ready%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element15" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"id":"state-new-condition-53","field":"SubmittedMA","operator":"==","value":"true","type":"custom","hasMergeField":false},{"id":"state-new-condition-2","field":"ProductOfInterest","operator":"==","value":"Medicare","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element15_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"id":"state-new-condition-53","field":"SubmittedMA","operator":"==","value":"true","type":"custom","hasMergeField":false},{"id":"state-new-condition-2","field":"ProductOfInterest","operator":"==","value":"Medicare","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element15block_element0" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="      
+     height:20px;    " ><vlocity_ins-flex-icon data-style-id="state0element0block_element15block_element0_child"   record={record}  card={card}  color="#D3D0D0"  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element15block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-weight: bold;
+font-size: 16px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element15block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3EMedicare%20Application%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element15block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-weight: bold;
+font-size: 16px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element15block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3E%3Cspan%20style=%22color:%20#767676;%22%3E%7BMAStatus%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12"  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap slds-card slds-p-around_x-small slds-m-bottom_x-small" style="">
+          <div data-style-id="state0element0" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         max-width: 600px;" >
+    <vlocity_ins-block data-style-id="state0element0_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-2","operator":">","type":"custom","value":"0"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-2","operator":">","type":"custom","value":"0"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:14px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element0block_element0_child"   record={record}  card={card}  color="#04844B"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="utility:check"  icon-type="Salesforce SVG"  imgsrc=""  size="small"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element0block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-weight: bold;
+font-size: 16px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3E%3Cstrong%3E%3Cspan%20style=%22color:%20#000000;%22%3EProduct%20of%20Interest%3C/span%3E%3C/strong%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-weight: bold;
+font-style: normal;
+font-weight: bold;
+font-size: 16px;
+line-height: 20px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ECompleted%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element1" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         "  data-conditions='\{"group":[{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-101","operator":"==","type":"custom","value":"0"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element1_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-101","operator":"==","type":"custom","value":"0"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element1block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element1block_element0_child"   record={record}  card={card}  color="#000000"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element1block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#0C2172; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-action data-style-id="state0element0block_element1block_element1_child"  tracking-obj={_childCardTrackingObj}   state-obj={record}  record={record}  card={card}  context-id="\{recordId}"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  hide-action-icon="true"  state-action='\{"Community Named Page":{"targetName":"ProductOfInterest__c"},"displayName":"Product of Interest","hasExtraParams":true,"id":"flex-action-1644491329011","openUrlIn":"Current Window","targetParams":{"ContextId":"{recordId}"},"targetType":"Community Named Page","type":"Custom","vlocityIcon":"standard-default"}'  styles='\{"label":{"textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element1block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element1block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ECompleted%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element2" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-42","operator":">","type":"custom","value":"0"},{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-8","logicalOperator":"&&","operator":"==","type":"custom","value":"Medicare"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element2_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-42","operator":">","type":"custom","value":"0"},{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-8","logicalOperator":"&&","operator":"==","type":"custom","value":"Medicare"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element2block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:14px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element2block_element0_child"   record={record}  card={card}  color="#04844B"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="utility:check"  icon-type="Salesforce SVG"  imgsrc=""  size="small"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element2block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-weight: bold;
+font-size: 16px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3EScope%20of%20Appointment%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+line-height: 20px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ECompleted%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element3" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-42","operator":"==","type":"custom","value":"Medicare"},{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-46","logicalOperator":"&&","operator":"==","type":"custom","value":"0"},{"field":"LeastOneSOA","hasMergeField":false,"id":"state-new-condition-59","logicalOperator":"&&","operator":"==","type":"custom","value":"false"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element3_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-42","operator":"==","type":"custom","value":"Medicare"},{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-46","logicalOperator":"&&","operator":"==","type":"custom","value":"0"},{"field":"LeastOneSOA","hasMergeField":false,"id":"state-new-condition-59","logicalOperator":"&&","operator":"==","type":"custom","value":"false"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element3block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element3block_element0_child"   record={record}  card={card}  color="#000000"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element3block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#0C2172; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3.5px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-action data-style-id="state0element0block_element3block_element1_child"  tracking-obj={_childCardTrackingObj}   state-obj={record}  record={record}  card={card}  context-id="\{recordId}"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  hide-action-icon="true"  state-action='\{"Community Named Page":{"targetName":"ScopeOfAppointment__c"},"displayName":"Scope of Appointment","hasExtraParams":true,"id":"flex-action-1644491378977","openUrlIn":"Current Window","targetParams":{"ContextId":"{recordId}"},"targetType":"Community Named Page","type":"Custom","vlocityIcon":"standard-default"}'  styles='\{"label":{"textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element3block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#F40362; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element3block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3EReady%20to%20Start%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element4" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         font-style: normal;
+font-weight: bold;
+font-size: 16px;
+line-height: 20px;"  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-42","operator":"==","type":"custom","value":"Medicare"},{"field":"LeastOneSOA","hasMergeField":false,"id":"state-new-condition-72","logicalOperator":"&&","operator":"==","type":"custom","value":"true"},{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-82","logicalOperator":"&&","operator":"==","type":"custom","value":"0"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element4_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-42","operator":"==","type":"custom","value":"Medicare"},{"field":"LeastOneSOA","hasMergeField":false,"id":"state-new-condition-72","logicalOperator":"&&","operator":"==","type":"custom","value":"true"},{"field":"FilteredMACount","hasMergeField":false,"id":"state-new-condition-82","logicalOperator":"&&","operator":"==","type":"custom","value":"0"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element4block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element4block_element0_child"   record={record}  card={card}  color="#000000"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element4block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#0C2172; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3.5px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-action data-style-id="state0element0block_element4block_element1_child"  tracking-obj={_childCardTrackingObj}   state-obj={record}  record={record}  card={card}  context-id="\{recordId}"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  hide-action-icon="true"  state-action='\{"Community Named Page":{"targetName":"ScopeOfAppointment__c"},"displayName":"Scope of Appointment","hasExtraParams":true,"id":"flex-action-1644491410664","openUrlIn":"Current Window","targetParams":{"ContextId":"{recordId}"},"targetType":"Community Named Page","type":"Custom","vlocityIcon":"standard-default"}'  styles='\{"label":{"textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element4block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-weight: bold;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element4block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ECompleted%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element5" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"MapRefferalFormNotReady","hasMergeField":false,"id":"state-new-condition-10","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element5_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"MapRefferalFormNotReady","hasMergeField":false,"id":"state-new-condition-10","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element5block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element5block_element0_child"   record={record}  card={card}  color="#D3D0D0"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element5block_element1" class="slds-col   slds-large-size_3-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#767676; font-style: normal;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element5block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#767676;%22%3EMap%20Referral%20Form%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element5block_element2" class="slds-col   slds-large-size_8-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#767676; font-style: normal;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element5block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3E%3Cspan%20style=%22color:%20#767676;%22%3ENot%20Ready%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element6" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"MapRefferalReadyToStart","hasMergeField":false,"id":"state-new-condition-49","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element6_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"MapRefferalReadyToStart","hasMergeField":false,"id":"state-new-condition-49","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element6block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element6block_element0_child"   record={record}  card={card}  color="#000000"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element6block_element1" class="slds-col   slds-large-size_3-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#0C2172; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-action data-style-id="state0element0block_element6block_element1_child"  tracking-obj={_childCardTrackingObj}   state-obj={record}  record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  hide-action-icon="true"  state-action='\{"Community Named Page":{"targetName":"MAPReferalForm__c"},"displayName":"Map Referral Form","hasExtraParams":true,"id":"flex-action-1646312293991","openUrlIn":"Current Window","targetParams":{"ContextId":"{recordId}"},"targetType":"Community Named Page","type":"Custom","vlocityIcon":"standard-default"}'  styles='\{"label":{"textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element6block_element2" class="slds-col   slds-large-size_8-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#F40362; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element6block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3EReady%20to%20Start%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element7" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"MapRefferalFormApproved","hasMergeField":false,"id":"state-new-condition-217","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element7_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"MapRefferalFormApproved","hasMergeField":false,"id":"state-new-condition-217","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element7block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element7block_element0_child"   record={record}  card={card}  color="#000000"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element7block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element7block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3EMap%20Referral%20Form%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element7block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element7block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3EApproved%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element8" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; "  data-conditions='\{"group":[{"field":"MapRefferalSubmitForApproval","hasMergeField":false,"id":"state-new-condition-49","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element8_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"MapRefferalSubmitForApproval","hasMergeField":false,"id":"state-new-condition-49","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element8block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element8block_element0_child"   record={record}  card={card}  color="#000000"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element8block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+         font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element8block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3EMap%20Referral%20Form%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element8block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element8block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ESubmitted%20for%20Approval%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element9" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"MapCompletedwithLink","hasMergeField":false,"id":"state-new-condition-49","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element9_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"MapCompletedwithLink","hasMergeField":false,"id":"state-new-condition-49","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element9block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:20px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element9block_element0_child"   record={record}  card={card}  color="#000000"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element9block_element1" class="slds-col   slds-large-size_3-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#0C2172; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-action data-style-id="state0element0block_element9block_element1_child"  tracking-obj={_childCardTrackingObj}   state-obj={record}  record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  hide-action-icon="true"  state-action='\{"Community Named Page":{"targetName":"MAPReferalForm__c"},"displayName":"Map Referral Form","hasExtraParams":true,"id":"flex-action-1646312343315","openUrlIn":"Current Window","targetParams":{"ContextId":"{recordId}"},"targetType":"Community Named Page","type":"Custom","vlocityIcon":"standard-default"}'  styles='\{"label":{"textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element9block_element2" class="slds-col   slds-large-size_8-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element9block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ECompleted%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element10" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         "  data-conditions='\{"group":[{"field":"MapCompletedWithoutLink","hasMergeField":false,"id":"state-new-condition-56","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element10_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"MapCompletedWithoutLink","hasMergeField":false,"id":"state-new-condition-56","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element10block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:14px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element10block_element0_child"   record={record}  card={card}  color="#04844B"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="utility:check"  icon-type="Salesforce SVG"  imgsrc=""  size="small"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element10block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-weight: bold;
+font-size: 16px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element10block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3EMap%20Referral%20Form%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element10block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+line-height: 20px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element10block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ECompleted%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element11" class="slds-col   slds-p-around_x-small  slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         "  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-56","operator":"==","type":"custom","value":"Medicare"},{"field":"ApprovedForEnrollmentMA","hasMergeField":false,"id":"state-new-condition-402","logicalOperator":"&&","operator":"==","type":"custom","value":"true"},{"id":"state-new-condition-0","field":"showMedicare","operator":"==","value":"true","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element11_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-56","operator":"==","type":"custom","value":"Medicare"},{"field":"ApprovedForEnrollmentMA","hasMergeField":false,"id":"state-new-condition-402","logicalOperator":"&&","operator":"==","type":"custom","value":"true"},{"id":"state-new-condition-0","field":"showMedicare","operator":"==","value":"true","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element11block_element0" class="slds-col   slds-size_1-of-12  condition-element" data-rindex={rindex} style="      
+     height:14px;    "  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-flex-icon data-style-id="state0element0block_element11block_element0_child"   record={record}  card={card}  color="#04844B"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  extraclass=""  icon-name="utility:check"  icon-type="Salesforce SVG"  imgsrc=""  size="small"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element11block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-weight: bold;
+font-size: 16px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element11block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3EMedicare%20Application%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element11block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#04844B; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+line-height: 20px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element11block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3ECompleted%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element12" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"MedicareReadyToStart","hasMergeField":false,"id":"state-new-condition-17","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element12_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"MedicareReadyToStart","hasMergeField":false,"id":"state-new-condition-17","operator":"==","type":"custom","value":"true"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element12block_element0" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="      
+     height:20px;    " ><vlocity_ins-flex-icon data-style-id="state0element0block_element12block_element0_child"   record={record}  card={card}  color="#000000"  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element12block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#0C2172; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-action data-style-id="state0element0block_element12block_element1_child"  tracking-obj={_childCardTrackingObj}   state-obj={record}  record={record}  card={card}  context-id="\{recordId}"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  hide-action-icon="true"  state-action='\{"Community Named Page":{"targetName":"MedicareApplication__c"},"displayName":"Medicare Application","hasExtraParams":true,"id":"flex-action-1644491425385","openUrlIn":"Current Window","targetParams":{"ContextId":"{recordId}"},"targetType":"Community Named Page","type":"Custom","vlocityIcon":"standard-default"}'  styles='\{"label":{"textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element12block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#F40362; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element12block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3EReady%20to%20Start%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element13" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-56","operator":"==","type":"custom","value":"Medicare"},{"field":"InProgressMA","hasMergeField":false,"id":"state-new-condition-412","logicalOperator":"&&","operator":"==","type":"custom","value":"true"},{"id":"state-new-condition-40","field":"showMedicare","operator":"==","value":"true","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element13_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"field":"ProductOfInterest","hasMergeField":false,"id":"state-new-condition-56","operator":"==","type":"custom","value":"Medicare"},{"field":"InProgressMA","hasMergeField":false,"id":"state-new-condition-412","logicalOperator":"&&","operator":"==","type":"custom","value":"true"},{"id":"state-new-condition-40","field":"showMedicare","operator":"==","value":"true","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element13block_element0" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="      
+     height:20px;    " ><vlocity_ins-flex-icon data-style-id="state0element0block_element13block_element0_child"   record={record}  card={card}  color="#000000"  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element13block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#0C2172; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-action data-style-id="state0element0block_element13block_element1_child"  tracking-obj={_childCardTrackingObj}   state-obj={record}  record={record}  card={card}  context-id="\{recordId}"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  hide-action-icon="true"  state-action='\{"Web Page":{"targetName":"{RelativeResumeLink}"},"displayName":"Medicare Application","id":"flex-action-1644490107940","openUrlIn":"Current Window","targetType":"Web Page","type":"Custom","vlocityIcon":"standard-default"}'  styles='\{"label":{"textDecoration":"underline"}}'  theme="slds"  ></vlocity_ins-action>
+        </div><div data-style-id="state0element0block_element13block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#F40362; font-style: normal;
+font-weight: bold;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element13block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3EIn%20Progress%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element14" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"id":"state-new-condition-53","field":"MedicareNotReady","operator":"==","value":"true","type":"custom","hasMergeField":false}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element14_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"id":"state-new-condition-53","field":"MedicareNotReady","operator":"==","value":"true","type":"custom","hasMergeField":false}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element14block_element0" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="      
+     height:20px;    " ><vlocity_ins-flex-icon data-style-id="state0element0block_element14block_element0_child"   record={record}  card={card}  color="#D3D0D0"  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element14block_element1" class="slds-col   slds-large-size_4-of-12  slds-medium-size_2-of-12  slds-small-size_2-of-12  slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#767676; font-style: normal;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element14block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3E%3Cspan%20style=%22color:%20#767676;%22%3EMedicare%20Application%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element14block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#767676; font-style: normal;
+font-size: 16px;
+padding-top: 3px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element14block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3E%3Cspan%20style=%22color:%20#767676;%22%3ENot%20Ready%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element15" class="slds-col   slds-p-around_x-small slds-size_12-of-12 condition-element" data-rindex={rindex} style=""  data-conditions='\{"group":[{"id":"state-new-condition-53","field":"SubmittedMA","operator":"==","value":"true","type":"custom","hasMergeField":false},{"id":"state-new-condition-2","field":"ProductOfInterest","operator":"==","value":"Medicare","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"id":"state-condition-object","isParent":true}' >
+    <vlocity_ins-block data-style-id="state0element0block_element15_child"  record={record}  card={card}  collapsed-by-default="false"  collapsible="false"  data-conditions='\{"group":[{"id":"state-new-condition-53","field":"SubmittedMA","operator":"==","value":"true","type":"custom","hasMergeField":false},{"id":"state-new-condition-2","field":"ProductOfInterest","operator":"==","value":"Medicare","type":"custom","hasMergeField":false,"logicalOperator":"&&"}],"id":"state-condition-object","isParent":true}'  label="Block"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element15block_element0" class="slds-col   slds-size_1-of-12  " data-rindex={rindex} style="      
+     height:20px;    " ><vlocity_ins-flex-icon data-style-id="state0element0block_element15block_element0_child"   record={record}  card={card}  color="#D3D0D0"  extraclass=""  icon-name="custom:custom18"  icon-type="Salesforce SVG"  imgsrc=""  size="medium"  variant="inverse"  theme="slds"  ></vlocity_ins-flex-icon>
+      </div><div data-style-id="state0element0block_element15block_element1" class="slds-col   slds-large-size_4-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-weight: bold;
+font-size: 16px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element15block_element1_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%3EMedicare%20Application%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element15block_element2" class="slds-col   slds-large-size_7-of-12 slds-medium-size_2-of-12 slds-small-size_2-of-12 slds-size_2-of-12  condition-element" data-rindex={rindex} style="      
+        color:#000000; font-style: normal;
+font-weight: bold;
+font-size: 16px;"  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}' ><vlocity_ins-output-field data-style-id="state0element0block_element15block_element2_child"   record={record}  card={card}  data-conditions='\{"group":[],"id":"state-condition-object","isParent":true}'  merge-field="%3Cdiv%20class=%22slds-text-align_right%22%3E%3Cspan%20style=%22color:%20#767676;%22%3E%7BMAStatus%7D%3C/span%3E%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

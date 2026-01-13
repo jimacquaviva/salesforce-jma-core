@@ -1,0 +1,13 @@
+/* .actionClass .vlocity-btn {
+    color: var(--mhp-brand, #760F82);
+    border: 1px solid var(--mhp-brand, #760F82);
+}
+
+.actionClass .vlocity-btn:hover {
+    border: 1px solid var(--mhp-brand-active, #5c0c64);
+    color: var(--mhp-brand-active, #5c0c64);
+} */
+
+.GroupIcon svg {
+  background: #760f82;
+}

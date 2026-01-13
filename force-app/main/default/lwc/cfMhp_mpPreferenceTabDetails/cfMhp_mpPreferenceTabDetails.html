@@ -1,0 +1,177 @@
+<template>
+            <div class="slds-grid slds-wrap slds-is-relative ">
+            <div style="position: fixed;z-index: 999999;top: 0;right: 0;">
+  <vlocity_ins-toast class="flexcard-toast-element" theme="slds" title="" message="" styletype=""> </vlocity_ins-toast>
+</div>
+            <div if:true={showLoader} class="slds-is-absolute vloc-loader_override" style="height: 100%; width: 100%; min-height:50px; background: transparent; z-index: 99;">
+  <div>
+   <vlocity_ins-spinner
+      variant="brand"
+      alternative-text="Loading content..."
+      size="medium"
+      theme="slds"
+      ></vlocity_ins-spinner>
+  </div>
+</div>
+            <template if:false={hasPermission}>
+              You don't have required permissions to view this card.
+            </template>
+            <template if:true={hasPermission}>
+              <template if:true={hasRecords}>
+                        <template for:each={_records} for:item="record" for:index="rindex">
+                            <vlocity_ins-flex-card-state if:true={record}  key={record._flex.uniqueKey} data-recordid={record.Id} record={record} data-statue="true"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_large PreferenceTabContainer slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px;     box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);" >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   PreferenceTabBlock slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  card={card}  record={record}  label="Language Preferences"  collapsible="true"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col   slds-p-left_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0block_element0" class="slds-col  slds-p-top_small slds-p-bottom_small  slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#3E3E3C; font-size: 13px;
+font-family: 'Arial';" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3EWritten%20materials%20and%20plan%20information%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element0block_element0block_element0block_element1_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"     ","type":"combobox","placeholder":"English","fieldBinding":"{PlanInfo}","options":[{"label":"{PlanInfo}","value":"{PlanInfo}","group":"","id":0}],"value":"","readOnly":true}'  styles='\{"value":{"color":"#3E3E3C","fontFamily":"&#39;Arial&#39;","fontSize":"12px","textAlign":""}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element0block_element0block_element0block_element2" class="slds-col  slds-p-top_small slds-p-bottom_small  slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#3E3E3C; font-size: 13px;
+font-family: 'Arial';" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%3ESpoken%20or%20over%20the%20phone%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element3" class="slds-col   slds-large-size_3-of-12  slds-medium-size_3-of-12  slds-small-size_3-of-12  slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element0block_element0block_element0block_element3_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"    ","type":"combobox","placeholder":"English","fieldBinding":"{OverThePhone}","value":"","options":[{"label":"{OverThePhone}","value":"{OverThePhone}","group":"","id":0}],"readOnly":true}'  styles='\{"value":{"color":"#3E3E3C","fontFamily":"&#39;Arial&#39;","fontSize":"12px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element0block_element1_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element2" class="slds-col   PreferenceTabBlock slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}' >
+    <vlocity_ins-block data-style-id="state0element0block_element2_child"  card={card}  record={record}  label="Communication Preferences"  collapsible="true"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element2block_element0" class="slds-col   slds-p-left_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element2block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element2block_element0block_element0" class="slds-col  slds-p-top_small slds-p-bottom_small  slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#3E3E3C; font-size: 13px;
+font-family: 'Arial';" ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3EPreferred%20Contact%20Method%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element0block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element0block_element2block_element0block_element1_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"     ","type":"combobox","placeholder":"English","fieldBinding":"{ContactMethod}","value":"","options":[{"label":"{ContactMethod}","value":"{ContactMethod}","group":"","id":0}],"readOnly":true}'  styles='\{"value":{"color":"#3E3E3C","fontFamily":"&#39;Arial&#39;","fontSize":"12px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element0block_element2block_element0block_element2" class="slds-col  slds-p-top_small slds-p-bottom_small  slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#3E3E3C; font-size: 13px;
+font-family: 'Arial';" ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element0block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%3EPreferred%20Contact%20Time%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element0block_element3" class="slds-col   slds-large-size_3-of-12  slds-medium-size_3-of-12  slds-small-size_3-of-12  slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element0block_element2block_element0block_element3_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"    ","type":"combobox","placeholder":"Afternoon","fieldBinding":"{ContactTime}","value":"","options":[{"label":"{ContactTime}","value":"{ContactTime}","group":"","id":0}],"readOnly":true}'  styles='\{"value":{"color":"#3E3E3C","fontFamily":"&#39;Arial&#39;","fontSize":"12px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element0block_element2block_element0block_element4" class="slds-col  slds-p-top_small slds-p-bottom_small  slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#3E3E3C; font-size: 13px;
+font-family: 'Arial';" ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element0block_element4_child"   card={card}  record={record}  merge-field="%3Cdiv%3EEmail%20Opt%20out%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element0block_element5" class="slds-col  slds-p-bottom_x-small slds-p-top_x-small slds-p-left_x-large radioButtonsGap slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-flex-radio-input data-style-id="state0element0block_element2block_element0block_element5_child"   card={card}  record={record}  type="radiogroup.horizontal"  property-obj='\{"options":[{"value":"Yes","imgId":"","label":"Yes","selected":false,"id":0},{"value":"No","imgId":"","label":"No","selected":false,"id":1}],"label":"","radioDisplayValue":"radiogroup.horizontal","controlWidth":"100","controlHeight":"100","imageCountInRow":"3","enabledCaption":"true","name":"BlockContainer-Block-1-clone-0-Radio-7","value":"","disabled":true,"fieldBinding":"{EmailOptedOut}"}'  theme="slds"  ></vlocity_ins-flex-radio-input>
+      </div><div data-style-id="state0element0block_element2block_element0block_element6" class="slds-col  slds-p-top_small slds-p-bottom_small  slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#3E3E3C; font-size: 13px;
+font-family: 'Arial';" ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element0block_element6_child"   card={card}  record={record}  merge-field="%3Cdiv%3EPhone%20Opt%20out%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element0block_element7" class="slds-col  slds-p-top_x-small slds-p-bottom_x-small slds-p-left_x-large radioButtonsGap slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-flex-radio-input data-style-id="state0element0block_element2block_element0block_element7_child"   card={card}  record={record}  type="radiogroup.horizontal"  property-obj='\{"options":[{"value":"Yes","imgId":"","label":"Yes","selected":false,"id":0},{"value":"No","imgId":"","label":"No","selected":false,"id":1}],"label":"","radioDisplayValue":"radiogroup.horizontal","controlWidth":"100","controlHeight":"100","imageCountInRow":"3","enabledCaption":"true","name":"BlockContainer-Block-1-clone-0-Radio-7","value":"","disabled":true,"fieldBinding":"{PersonPhoneOptedOut}"}'  theme="slds"  ></vlocity_ins-flex-radio-input>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element3" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element0block_element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                        </template>
+                      </template>
+                      <template if:false={hasRecords}>
+                            <vlocity_ins-flex-card-state  record={record} data-statue="false"  data-index="0" data-rindex={rindex} class="cf-vlocity-state-0 cf-vlocity-state slds-size_12-of-12 "  tracking-obj={_childCardTrackingObj} >
+      <div if:true={cardLoaded} class="slds-grid slds-wrap " style="      
+         ">
+          <div data-style-id="state0element0" class="slds-col   slds-border_top slds-border_right slds-border_bottom slds-border_left slds-p-around_large PreferenceTabContainer slds-large-size_12-of-12 slds-medium-size_12-of-12 slds-small-size_12-of-12 slds-size_12-of-12  " data-rindex={rindex} style="background-color:#FFFFFF;     border-top: #DDDBDA 1px solid;border-right: #DDDBDA 1px solid;border-bottom: #DDDBDA 1px solid;border-left: #DDDBDA 1px solid; 
+    border-radius:4px;     box-shadow: 0px 2px 2px rgba(0, 0, 0, 0.1);" >
+    <vlocity_ins-block data-style-id="state0element0_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0" class="slds-col   PreferenceTabBlock slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0_child"  card={card}  record={record}  label="Language Preferences"  collapsible="true"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0" class="slds-col   slds-p-left_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element0block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element0block_element0block_element0" class="slds-col  slds-p-top_small slds-p-bottom_small  slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#3E3E3C; font-size: 13px;
+font-family: 'Arial';" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3EWritten%20materials%20and%20plan%20information%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element0block_element0block_element0block_element1_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"     ","type":"combobox","placeholder":"English","fieldBinding":"{PlanInfo}","options":[{"label":"{PlanInfo}","value":"{PlanInfo}","group":"","id":0}],"value":"","readOnly":true}'  styles='\{"value":{"color":"#3E3E3C","fontFamily":"&#39;Arial&#39;","fontSize":"12px","textAlign":""}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element0block_element0block_element0block_element2" class="slds-col  slds-p-top_small slds-p-bottom_small  slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#3E3E3C; font-size: 13px;
+font-family: 'Arial';" ><vlocity_ins-output-field data-style-id="state0element0block_element0block_element0block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%3ESpoken%20or%20over%20the%20phone%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element0block_element0block_element3" class="slds-col   slds-large-size_3-of-12  slds-medium-size_3-of-12  slds-small-size_3-of-12  slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element0block_element0block_element0block_element3_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"    ","type":"combobox","placeholder":"English","fieldBinding":"{OverThePhone}","value":"","options":[{"label":"{OverThePhone}","value":"{OverThePhone}","group":"","id":0}],"readOnly":true}'  styles='\{"value":{"color":"#3E3E3C","fontFamily":"&#39;Arial&#39;","fontSize":"12px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element1" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element0block_element1_child"  card={card}  record={record}  label=""  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element2" class="slds-col   PreferenceTabBlock slds-size_12-of-12  condition-element" data-rindex={rindex} style="      
+         "  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}' >
+    <vlocity_ins-block data-style-id="state0element0block_element2_child"  card={card}  record={record}  label="Communication Preferences"  collapsible="true"  collapsed-by-default="false"  data-conditions='\{"id":"state-condition-object","isParent":true,"group":[]}'  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element2block_element0" class="slds-col   slds-p-left_small  slds-size_12-of-12  " data-rindex={rindex} style="      
+         " >
+    <vlocity_ins-block data-style-id="state0element0block_element2block_element0_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          <div data-style-id="state0element0block_element2block_element0block_element0" class="slds-col  slds-p-top_small slds-p-bottom_small  slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#3E3E3C; font-size: 13px;
+font-family: 'Arial';" ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element0block_element0_child"   card={card}  record={record}  merge-field="%3Cdiv%3EPreferred%20Contact%20Method%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element0block_element1" class="slds-col   slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element0block_element2block_element0block_element1_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"     ","type":"combobox","placeholder":"English","fieldBinding":"{ContactMethod}","value":"","options":[{"label":"{ContactMethod}","value":"{ContactMethod}","group":"","id":0}],"readOnly":true}'  styles='\{"value":{"color":"#3E3E3C","fontFamily":"&#39;Arial&#39;","fontSize":"12px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element0block_element2block_element0block_element2" class="slds-col  slds-p-top_small slds-p-bottom_small  slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#3E3E3C; font-size: 13px;
+font-family: 'Arial';" ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element0block_element2_child"   card={card}  record={record}  merge-field="%3Cdiv%3EPreferred%20Contact%20Time%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element0block_element3" class="slds-col   slds-large-size_3-of-12  slds-medium-size_3-of-12  slds-small-size_3-of-12  slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-base-input-element data-style-id="state0element0block_element2block_element0block_element3_child"   card={card}  record={record}  type="combobox"  property-obj='\{"label":"    ","type":"combobox","placeholder":"Afternoon","fieldBinding":"{ContactTime}","value":"","options":[{"label":"{ContactTime}","value":"{ContactTime}","group":"","id":0}],"readOnly":true}'  styles='\{"value":{"color":"#3E3E3C","fontFamily":"&#39;Arial&#39;","fontSize":"12px"}}'  theme="slds"  ></vlocity_ins-base-input-element>
+      </div><div data-style-id="state0element0block_element2block_element0block_element4" class="slds-col  slds-p-top_small slds-p-bottom_small  slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#3E3E3C; font-size: 13px;
+font-family: 'Arial';" ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element0block_element4_child"   card={card}  record={record}  merge-field="%3Cdiv%3EEmail%20Opt%20out%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element0block_element5" class="slds-col  slds-p-bottom_x-small slds-p-top_x-small slds-p-left_x-large radioButtonsGap slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-flex-radio-input data-style-id="state0element0block_element2block_element0block_element5_child"   card={card}  record={record}  type="radiogroup.horizontal"  property-obj='\{"options":[{"value":"Yes","imgId":"","label":"Yes","selected":false,"id":0},{"value":"No","imgId":"","label":"No","selected":false,"id":1}],"label":"","radioDisplayValue":"radiogroup.horizontal","controlWidth":"100","controlHeight":"100","imageCountInRow":"3","enabledCaption":"true","name":"BlockContainer-Block-1-clone-0-Radio-7","value":"","disabled":true,"fieldBinding":"{EmailOptedOut}"}'  theme="slds"  ></vlocity_ins-flex-radio-input>
+      </div><div data-style-id="state0element0block_element2block_element0block_element6" class="slds-col  slds-p-top_small slds-p-bottom_small  slds-size_5-of-12  " data-rindex={rindex} style="      
+        color:#3E3E3C; font-size: 13px;
+font-family: 'Arial';" ><vlocity_ins-output-field data-style-id="state0element0block_element2block_element0block_element6_child"   card={card}  record={record}  merge-field="%3Cdiv%3EPhone%20Opt%20out%3C/div%3E"  theme="slds"  ></vlocity_ins-output-field>
+      </div><div data-style-id="state0element0block_element2block_element0block_element7" class="slds-col  slds-p-top_x-small slds-p-bottom_x-small slds-p-left_x-large radioButtonsGap slds-size_3-of-12  " data-rindex={rindex} style="      
+         " ><vlocity_ins-flex-radio-input data-style-id="state0element0block_element2block_element0block_element7_child"   card={card}  record={record}  type="radiogroup.horizontal"  property-obj='\{"options":[{"value":"Yes","imgId":"","label":"Yes","selected":false,"id":0},{"value":"No","imgId":"","label":"No","selected":false,"id":1}],"label":"","radioDisplayValue":"radiogroup.horizontal","controlWidth":"100","controlHeight":"100","imageCountInRow":"3","enabledCaption":"true","name":"BlockContainer-Block-1-clone-0-Radio-7","value":"","disabled":true,"fieldBinding":"{PersonPhoneOptedOut}"}'  theme="slds"  ></vlocity_ins-flex-radio-input>
+      </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div><div data-style-id="state0element0block_element3" class="slds-col   slds-p-around_x-small slds-size_12-of-12 " data-rindex={rindex} style="" >
+    <vlocity_ins-block data-style-id="state0element0block_element3_child"  card={card}  record={record}  label="Block"  collapsible="false"  collapsed-by-default="false"  theme="slds"  ><div class="slds-grid slds-wrap">
+          
+        </div></vlocity_ins-block>
+    </div>
+        </div></vlocity_ins-block>
+    </div>
+        </div>
+      </vlocity_ins-flex-card-state>
+                      </template>
+            </template>
+            <template if:true={hasError}>
+            {error}
+            </template>
+            
+      <vlocity_ins-action action-wrapperclass="slds-hide" re-render-flyout class="action-trigger slds-col" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+      
+      </vlocity_ins-action>
+  
+            <vlocity_ins-action class="execute-action" re-render-flyout action-wrapperclass="slds-hide" onupdateos={updateOmniscript} onselectcards={updateSelectedCards} onsetvalue={updateAction} onfireactionevent={actionEvtHandler}>
+            
+            </vlocity_ins-action>
+            </div>
+          </template>

@@ -1,0 +1,128 @@
+:host {
+  display: flex;
+  flex-flow: column;
+  height: 100%;
+}
+
+/* header {
+  background-color: var(--lwc-header-background-color);
+  min-height: 100px;
+} */
+
+section {
+  min-height: calc(100vh);
+  background-color: var(--lwc-section-background-color);
+}
+
+.THIS {
+  display: grid;
+  grid-template-rows: 60px 3fr 1fr 1fr;
+  min-height: 100vh;
+}
+
+.header {
+  width: 100%;
+  grid-row: 1/2;
+  background-color: var(--headerBackground, #3d3d3d);
+  display: flex;
+}
+
+.header-content {
+  margin: 12px 24px;
+}
+
+.main-background {
+  grid-row: 2 / 3;
+  grid-column: 1 / 2;
+  background: hsl(0, 0%, 34%);
+  background-image: url("/sfsites/c/resource/ProviderPortalLoginBackground");
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.footer {
+  grid-row: 3 / -1;
+  grid-column: 1 / 2;
+  background-color: var(--footerColor, hsla(0, 0%, 24%, 1));
+}
+
+.main-content-container {
+  grid-row: 2 / -1;
+  grid-column: 1 / 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.floating-content {
+  margin-bottom: 10px;
+}
+
+.main-content {
+  grid-column: 1 / 2;
+  background: white;
+  border-radius: 5px;
+  min-width: var(--cardMinimumWidth, 450px);
+}
+
+.salesforceIdentityLoginForm2 > div:last-child {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.selfRegister {
+  display: none;
+}
+
+.salesforceIdentityLoginForm2 > div:last-child > span {
+  margin-bottom: 16px;
+}
+
+.salesforceIdentityLoginForm2 > div:last-child > span > a {
+  color: #0c2172; 
+}
+
+.inputContainer {
+  display: flex;
+  align-items: center;
+}
+
+ .inputContainer > .uiInput {
+  width: 100%;
+  margin-right: 24px;
+}
+
+ .inputContainer > .uiInput > .inputBox {
+  width: 100%;
+}
+
+ .main-content-container .cb-section_row > .cb-section_column {
+  padding: 50px 36px 36px 36px;
+}
+
+ .main-content-container .cb-section_row > .cb-section_column > div > div {
+  padding: 0 24px;
+}
+
+ .main-content-container .cb-section_row > .cb-section_column > div > div:last-child {
+  padding: 0;
+}
+
+ /* .main-content-container #sfdc_password_container {
+  margin-bottom: 48px;
+} */
+
+ .joinAction a{
+    min-height: auto !important;
+}
+
+ .floating-content{
+    text-align: center;
+}
+
+ .floating-content img{
+    max-width: 80% !important;
+    margin:auto;
+}

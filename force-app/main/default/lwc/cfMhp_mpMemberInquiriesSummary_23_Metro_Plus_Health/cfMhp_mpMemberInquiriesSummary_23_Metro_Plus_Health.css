@@ -1,0 +1,54 @@
+.resultsTableWrapper .vloc-ins-table-head-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+background-color: #FAFAF9;
+}
+
+.resultsTableWrapper .vloc-ins-table-head .vloc-ins-table-head-cell a{
+    color: #514F4D;
+    font-size: 14px;
+}
+.resultsTableWrapper .vloc-ins-table {
+        table-layout: fixed;
+}
+.resultsTableWrapper [data-label="Subject"]{
+    width: 35%;
+}
+.resultsTableWrapper .vloc-ins-table-head .vloc-ins-table-head-cell a:hover{
+background: #F3F3F3;
+}
+
+.resultsTableWrapper .vloc-ins-table-row-cell[vlocity_ins-insCustomHandlerTable_insCustomHandlerTable]{
+    color: #000000;
+    font-size: 14px;
+}
+.resultsTableWrapper .vloc-ins-table-body .vloc-ins-table-row-cell a{ 
+    color: #760F82;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.resultsTableWrapper  .vloc-ins-table-body .vloc-ins-table-row-cell span{
+    color: #000000;
+    font-size: 14px;
+}
+.resultsTableWrapper button{
+     font-size: 12px;
+}
+.resultsTableWrapper label{
+    color: #000000;
+    font-size: 14px;
+}
+/* border color for table head cell */
+.vloc-ins-table-head .vloc-ins-table-head-cell {
+	   border-top: solid 1px #DDDBDA;
+       border-bottom: solid 1px #DDDBDA;
+}
+.tableRowCell a{
+    color: #760F82 !important;
+}
+.vloc-ins-selected-page[c-mhp_customDataTable_mhp_customDataTable] {
+text-decoration: underline;
+color: #760F82 !important;
+}
+.resultsTableWrapper .vloc-ins-table-row-cell[c-mhp_customDataTable_mhp_customDataTable] {
+    vertical-align: top;
+}
